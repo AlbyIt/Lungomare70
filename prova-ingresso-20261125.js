@@ -1110,3 +1110,32 @@ function renderWoodDailyAlerts(lang){
  renderPersonalHeader=function(lang){previousHeader(lang);renderWoodDailyAlerts(lang);};
  renderWoodDailyAlerts(document.documentElement.lang||'it');
 })();
+
+
+// The same two original photographs explain the shared bidet controls in every room.
+const WOOD_BIDET_DETAILS={"it":[["Accanto al WC trovate un dispenser di sapone intimo.","Accanto al WC trovi un dispenser di sapone intimo."],"Comando a parete del water-bidet","Getto d’acqua integrato nel WC"],"en":[["Next to the toilet, you will find a dispenser of intimate wash.","Next to the toilet, you will find a dispenser of intimate wash."],"Wall-mounted bidet toilet control","Water jet built into the toilet"],"de":[["Neben dem WC findet ihr einen Spender mit Intimwaschlotion.","Neben dem WC findest du einen Spender mit Intimwaschlotion."],"Wandregler für die Bidetfunktion","Im WC integrierter Wasserstrahl"],"fr":[["À côté des WC, vous trouverez un distributeur de savon intime.","À côté des WC, tu trouveras un distributeur de savon intime."],"Commande murale du WC-bidet","Jet d’eau intégré aux WC"],"es":[["Junto al WC encontraréis un dispensador de jabón íntimo.","Junto al WC encontrarás un dispensador de jabón íntimo."],"Mando de pared del WC-bidé","Chorro de agua integrado en el WC"],"nl":[["Naast het toilet vinden jullie een dispenser met intieme wasgel.","Naast het toilet vind je een dispenser met intieme wasgel."],"Wandbediening van het bidettoilet","Waterstraal in de toiletpot"],"pl":[["Obok WC znajdziecie dozownik płynu do higieny intymnej.","Obok WC znajdziesz dozownik płynu do higieny intymnej."],"Ścienny regulator WC z bidetem","Strumień wody wbudowany w muszlę WC"],"ro":[["Lângă WC găsiți un dozator cu săpun intim.","Lângă WC găsești un dozator cu săpun intim."],"Comanda de pe perete a WC-ului cu bideu","Jetul de apă integrat în WC"],"cs":[["Vedle WC najdete dávkovač mýdla pro intimní hygienu.","Vedle WC najdeš dávkovač mýdla pro intimní hygienu."],"Nástěnný ovladač WC s bidetem","Vodní tryska zabudovaná ve WC"],"hu":[["A WC mellett intim mosakodószer-adagolót találtok.","A WC mellett intim mosakodószer-adagolót találsz."],"A bidéfunkciós WC fali szabályozója","A WC-be épített vízsugár"],"bg":[["До тоалетната ще намерите дозатор с интимен сапун.","До тоалетната ще намериш дозатор с интимен сапун."],"Стенен регулатор на тоалетната с биде","Водна струя, вградена в тоалетната"],"ja":[["トイレの横にデリケートゾーン用ソープのディスペンサーがあります。","トイレの横にデリケートゾーン用ソープのディスペンサーがあります。"],"ビデ機能の壁付け操作レバー","便器内に組み込まれた洗浄ノズル"]};
+function renderWoodBidetPhotos(lang){
+ const panel=document.getElementById('area-content');
+ const steps=panel?.querySelector('.bidet-steps');
+ if(!steps)return;
+ // Replace any older generic bathroom gallery: show only the two selected details.
+ document.getElementById('detail-photos').replaceChildren();
+ const copy=WOOD_BIDET_DETAILS[lang]||WOOD_BIDET_DETAILS.it;
+ const script=document.querySelector('script[src*="prova-ingresso-20261125.js"]');
+ const base=script?.src||location.href;
+ for(const [index,file,label] of [[0,'water-bidet-getto-20261128.jpeg',copy[2]],[1,'water-bidet-comando-20261128.jpeg',copy[1]]]){
+  const step=steps.children[index];
+  if(!step||step.querySelector('.bidet-step-photo'))continue;
+  step.classList.add('bidet-photo-step');
+  const photo=document.createElement('a');photo.className='bidet-step-photo';photo.href=new URL('assets/'+file,base).href;photo.target='_blank';photo.rel='noopener';
+  const image=document.createElement('img');image.src=photo.href;image.alt=label;image.width=1536;image.height=1152;image.decoding='async';
+  photo.append(image);step.prepend(photo);
+ }
+ let soap=panel.querySelector('.bidet-soap-note');
+ if(!soap){soap=document.createElement('p');soap.className='bidet-soap-note';panel.append(soap);}
+ soap.textContent=copy[0][woodKnownSolo(guest)?1:0];
+}
+(() => {
+ const previousArea=renderAreaSection;
+ renderAreaSection=function(index,lang){previousArea(index,lang);if(index===6)renderWoodBidetPhotos(lang);};
+})();

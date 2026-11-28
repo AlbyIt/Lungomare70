@@ -195,3 +195,8 @@ Sul tasto Come entrare non mostrare il bollino né la parola Oggi: nel giorno de
 ## Check-out con Oggi — 28 novembre 2026
 
 Nel giorno della partenza, per tutta la data italiana fino alle 23:59:59, evidenziare il tasto Check-out con contorno rosso e bollino Oggi. Nella sezione mantenere il promemoria del giorno di partenza con Oggi al posto della data e l’uscita entro le 10:00, con singolare/plurale e camera/camere corretti. Prima della partenza mostrare la data effettiva senza bollino né contorno rosso. Dal giorno successivo resta la disattivazione già approvata dell’intera guida. Aggiornare anche a pagina/sezione aperta e al cambio lingua, nelle dodici lingue; nessuna evidenziazione con date mancanti o non valide. Ingresso e pulizie conservano le rispettive regole.
+
+
+## Water-bidet: due fotografie comuni e sapone intimo — 28 novembre 2026
+
+Usare soltanto IMG_4120 (comando a parete) e IMG_4127 (getto nel WC), piccole accanto alle rispettive istruzioni e ingrandibili al tocco. Stesse due fotografie per tutte le camere: Alberto ha confermato che il funzionamento è uguale. Conservare gli originali senza ritocchi né aggiungere foto del dispenser o gallerie generiche del bagno nella scheda Water-bidet. Aggiungere «Accanto al WC trovi un dispenser di sapone intimo.», con traduzioni equivalenti nelle dodici lingue. Conservare le istruzioni esistenti e le altre fotografie delle camere/bagni nelle rispettive sezioni.
