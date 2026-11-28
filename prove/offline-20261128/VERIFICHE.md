@@ -18,6 +18,10 @@ Percorso `prove/offline-20261128/`, scope del Service Worker limitato a questo p
 `node tests/daily-alerts.test.cjs`: confini 13:00, 22:00, mezzanotte italiana, ora legale, date invalide, pulizie e check-out; codice di base identico nella prova.
 Questi test usano Node e un ambiente worker simulato: non dimostrano la riapertura di Safari dopo la chiusura del processo, né la persistenza garantita su iOS. Equivalenza linguistica dei nuovi testi verificata nel sorgente; revisione madrelingua non eseguita.
 
+## Verifiche nel browser effettivamente eseguite
+
+Chrome remoto: prima apertura del link di prova, comparsa del messaggio dopo salvataggio verificato; quattro immagini del pannello di ingresso caricate (tre fotografie più targhetta); ingresso aperto in tutte le dodici lingue con codici invariati; check-out e nota bagagli; ricarica e ripristino da URL con solo ID; due guide contemporanee senza scambio di nome/lingua; guida scaduta con solo ringraziamento e rimozione dei codici dall’URL. Il browser remoto non consente la disattivazione della rete tramite i suoi strumenti: il test reale senza rete, la chiusura completa del processo e l’installazione Home non sono stati eseguiti. Anche l’aggiornamento end-to-end su telefono resta da collaudare.
+
 ## Collaudo reale da eseguire da Alberto
 
 1. Aprire il link personalizzato in Safari con connessione e attendere il messaggio «La tua guida è disponibile anche senza connessione». Se non compare, non considerare completato il salvataggio.

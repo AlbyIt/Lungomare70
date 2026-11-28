@@ -62,7 +62,7 @@
  async function checkReady(worker){
   if(!worker||!state.saved||!C.valid(state.hash)||C.expired(state.hash))return;
   const channel=new MessageChannel();
-  const result=await new Promise(resolve=>{const timeout=setTimeout(()=>resolve(false),15000);channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ready===true);channel.port1.close();};worker.postMessage({type:'VERIFY_OFFLINE'},[channel.port2]);});
+  const result=await new Promise(resolve=>{const timeout=setTimeout(()=>resolve(false),15000);channel.port1.onmessage=e=>{clearTimeout(timeout);if(e.data?.ready)document.documentElement.dataset.offlineVersion=e.data.version;resolve(e.data?.ready===true);channel.port1.close();};worker.postMessage({type:'VERIFY_OFFLINE'},[channel.port2]);});
   // Re-read personal storage, not just a marker set before writes completed.
   let personal=false;try{personal=JSON.parse(localStorage.getItem(state.prefix+state.id))?.hash===state.hash;}catch{}
   if(result&&navigator.onLine)worker.postMessage({type:'WARM_IMAGES'});
@@ -74,7 +74,9 @@
   const dialog=document.getElementById('detail');if(dialog?.open){dialog.addEventListener('close',activateWaiting,{once:true});return;}
   updating=true;registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
  }
- navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(updating)location.reload();else checkReady(navigator.serviceWorker.controller);});
+ let hadController=Boolean(navigator.serviceWorker?.controller);
+ function reloadUpdated(){const dialog=document.getElementById('detail');if(dialog?.open){dialog.addEventListener('close',reloadUpdated,{once:true});return;}location.reload();}
+ navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(updating||hadController)reloadUpdated();else{hadController=true;checkReady(navigator.serviceWorker.controller);}});
  async function start(){
   if(starting||!('serviceWorker' in navigator)||!isSecureContext)return;starting=true;
   try{

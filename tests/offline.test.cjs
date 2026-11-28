@@ -26,18 +26,18 @@ const source=fs.readFileSync(dir+'offline.js','utf8');const copy=vm.runInNewCont
 const langs=[...html.matchAll(/<option value="([a-z]+)"/g)].map(x=>x[1]);assert.deepEqual(Object.keys(copy).sort(),langs.sort());for(const entries of Object.values(copy))assert(entries.length===3&&entries.every(s=>s.length>10));
 console.log('PASS: all baseline HTML/styles/scripts preserved, all 12 languages have the three new messages.');
 async function worker(fail=false){
- const handlers={},cacheData=new Map();let manifest;
+ const handlers={},cacheData=new Map([['l70-offline-trial-20261128-previous',new Map()],['other-app-cache',new Map()]]);let manifest;
  const caches={open:async name=>{if(!cacheData.has(name))cacheData.set(name,new Map());const data=cacheData.get(name);return {put:async(k,v)=>data.set(String(k),v),match:async k=>data.get(String(k))};},keys:async()=>[...cacheData.keys()],delete:async n=>cacheData.delete(n)};
  const self={location:{href:'https://example.test/trial/sw.js'},addEventListener:(k,v)=>handlers[k]=v,clients:{claim:async()=>{}},skipWaiting:()=>{}};
  const ctx=vm.createContext({self,URL,Request,Response,crypto:webcrypto,caches,fetch:async request=>{if(fail) return new Response('wrong');return new Response(fs.readFileSync(dir+new URL(request.url).pathname.replace('/trial/','')));},importScripts:()=>{vm.runInContext(fs.readFileSync(dir+'asset-manifest.js','utf8'),ctx);ctx.L70_ASSETS=self.L70_ASSETS;}});
  vm.runInContext(fs.readFileSync(dir+'sw.js','utf8'),ctx);manifest=self.L70_ASSETS;
  let pending;handlers.install({waitUntil:p=>pending=p});
- if(fail){await assert.rejects(pending);assert.equal(cacheData.size,0);return;}
- await pending;assert.equal([...cacheData.values()][0].size,manifest.files.length);
+ if(fail){await assert.rejects(pending);assert.equal(cacheData.size,2);assert(cacheData.has('l70-offline-trial-20261128-previous'));return;}
+ await pending;const current=cacheData.get('l70-offline-trial-20261128-'+manifest.version);assert.equal(current.size,manifest.files.length);handlers.activate({waitUntil:p=>pending=p});await pending;assert(!cacheData.has('l70-offline-trial-20261128-previous'));assert(cacheData.has('other-app-cache'));
  let result;handlers.message({data:{type:'VERIFY_OFFLINE'},ports:[{postMessage:r=>result=r}],waitUntil:p=>pending=p});await pending;assert(result.ready);
  let response;handlers.fetch({request:{method:'GET',mode:'navigate',url:'https://example.test/trial/index.html?guida=other'},respondWith:p=>response=p});assert((await response).ok);
  handlers.fetch({request:{method:'GET',url:'https://example.test/trial/assets/ingresso-tastierino.jpg?v=any'},respondWith:p=>response=p});assert((await response).ok);
- [...cacheData.values()][0].delete('https://example.test/trial/assets/ingresso-tastierino.jpg');handlers.message({data:{type:'VERIFY_OFFLINE'},ports:[{postMessage:r=>result=r}],waitUntil:p=>pending=p});await pending;assert(!result.ready);
+ current.delete('https://example.test/trial/assets/ingresso-tastierino.jpg');handlers.message({data:{type:'VERIFY_OFFLINE'},ports:[{postMessage:r=>result=r}],waitUntil:p=>pending=p});await pending;assert(!result.ready);
  let intercepted=false;handlers.fetch({request:{method:'GET',mode:'navigate',url:'https://example.test/production.html'},respondWith:()=>intercepted=true});assert(!intercepted);
 }
-(async()=>{await worker();await worker(true);console.log('PASS: worker full installation, integrity failure rejection/cleanup, offline navigation, query normalization, readiness fails if keypad photo missing, production outside scope.');})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{await worker();await worker(true);console.log('PASS: worker full installation, integrity failure preserves previous cache, activation cleans only its own old caches, offline navigation, query normalization, readiness fails if keypad photo missing, production outside scope.');})().catch(e=>{console.error(e);process.exitCode=1});
