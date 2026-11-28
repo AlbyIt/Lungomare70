@@ -205,3 +205,8 @@ Usare soltanto IMG_4120 (comando a parete) e IMG_4127 (getto nel WC), piccole ac
 ## Water-bidet semplificato e foto del sapone — ultima scelta del 28 novembre 2026
 
 Eliminare i precedenti punti 3 e 4 («Alla fine chiudi completamente il comando» e richiesta di dimostrazione); mantenere soltanto i primi due punti con le rispettive foto del getto e del comando. Dopo l’elenco mantenere la nota sul dispenser di sapone intimo e affiancarle una terza foto piccola, IMG_4119, ingrandibile al tocco come le altre. La richiesta della terza foto sostituisce il precedente limite di due. Stesso contenuto in tutte le lingue e tutte le camere, singolare/plurale secondo gli ospiti. Le immagini restano originali. Lo screenshot IMG_4163 serve soltanto da riferimento per questa correzione.
+
+
+## Dotazioni camera: ricarica e luci — 28 novembre 2026
+
+Aggiungere dopo il Wi-Fi un solo punto apribile «Ricarica USB e luci regolabili». All’apertura mostrare due brevi spiegazioni con foto piccole e ingrandibili: prese USB-A e USB-C in vari punti per ricaricare telefoni e altri dispositivi (IMG_4118); lampade da comodino con presa USB-A alla base e intensità luminosa regolabile (IMG_4116). Le prese ovali delle foto sono USB-C, non mini-USB; non attribuire USB-C alle lampade. Non inventare una procedura di regolazione della luce, non ancora comunicata. Utilizzare gli stessi contenuti nelle dodici lingue, mantenere le altre dotazioni e il collegamento al water-bidet. Conservare le foto originali senza ritocchi.
