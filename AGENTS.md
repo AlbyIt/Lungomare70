@@ -200,3 +200,8 @@ Nel giorno della partenza, per tutta la data italiana fino alle 23:59:59, eviden
 ## Water-bidet: due fotografie comuni e sapone intimo — 28 novembre 2026
 
 Usare soltanto IMG_4120 (comando a parete) e IMG_4127 (getto nel WC), piccole accanto alle rispettive istruzioni e ingrandibili al tocco. Stesse due fotografie per tutte le camere: Alberto ha confermato che il funzionamento è uguale. Conservare gli originali senza ritocchi né aggiungere foto del dispenser o gallerie generiche del bagno nella scheda Water-bidet. Aggiungere «Accanto al WC trovi un dispenser di sapone intimo.», con traduzioni equivalenti nelle dodici lingue. Conservare le istruzioni esistenti e le altre fotografie delle camere/bagni nelle rispettive sezioni.
+
+
+## Water-bidet semplificato e foto del sapone — ultima scelta del 28 novembre 2026
+
+Eliminare i precedenti punti 3 e 4 («Alla fine chiudi completamente il comando» e richiesta di dimostrazione); mantenere soltanto i primi due punti con le rispettive foto del getto e del comando. Dopo l’elenco mantenere la nota sul dispenser di sapone intimo e affiancarle una terza foto piccola, IMG_4119, ingrandibile al tocco come le altre. La richiesta della terza foto sostituisce il precedente limite di due. Stesso contenuto in tutte le lingue e tutte le camere, singolare/plurale secondo gli ospiti. Le immagini restano originali. Lo screenshot IMG_4163 serve soltanto da riferimento per questa correzione.
