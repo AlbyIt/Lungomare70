@@ -180,3 +180,8 @@ Base approvata senza foto: commit 57b699d, ripristinato e riconfermato da Albert
 ## Richiami di oggi nel menu — 28 novembre 2026
 
 Sui tasti mantenere un bollino rosso «Oggi», tradotto nelle dodici lingue, e un bordo rosso sobrio, senza lampeggiamenti o sovrapposizioni. In Pulizie e biancheria compare soltanto nella data italiana di un intervento Pulire/Rifare previsto tra arrivo e partenza; rimane per tutta la giornata e scompare dalla mezzanotte successiva, senza certificare l’esecuzione. In Come entrare compare soltanto nel giorno del check-in e fino alle 20:59:59; dalle 21:00 resta il passaggio già approvato a Entrare e uscire. Aggiornare al cambio lingua, al rientro nella pagina e durante la consultazione; con date mancanti, invalide o soggiorno concluso non mostrare richiami. Conservare titoli, icone, fotografie e comportamenti delle altre sezioni.
+
+
+## Pulizie: richiamo fino alle 13:00 — scelta aggiornata del 28 novembre 2026
+
+Questa regola prevale sulla precedente permanenza per tutta la giornata. Nella data della pulizia, fino alle 12:59:59 Europe/Rome, mostrare il bollino Oggi e nella sezione «Oggi è prevista la pulizia della camera.» (camere se più di una), con «Oggi» al posto della data dell’intervento. Dalle 13:00 togliere sia il bollino sia l’intervento odierno dal programma visibile: mostrare gli interventi successivi o che non sono previste altre pulizie. Mantenere sempre la frase approvata sugli asciugamani puliti su richiesta. Nessuna certificazione dell’esecuzione né modifica dei calendari. Applicare alle dodici lingue, al cambio lingua, al rientro e a sezione già aperta. Le simulazioni con orologio fisso restano isolate dalla guida reale.

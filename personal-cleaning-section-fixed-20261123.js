@@ -198,6 +198,7 @@ const CLEANING_TIME_COPY={
   "新しいタオルが必要な場合は、いつでもお申し付けください。"
  ]
 };
+const CLEANING_TODAY_COPY={"it":["Oggi","Oggi è prevista la pulizia della camera.","Oggi è prevista la pulizia delle camere."],"en":["Today","Your room is scheduled to be cleaned today.","Your rooms are scheduled to be cleaned today."],"de":["Heute","Heute ist die Reinigung des Zimmers vorgesehen.","Heute ist die Reinigung der Zimmer vorgesehen."],"fr":["Aujourd’hui","Le ménage de la chambre est prévu aujourd’hui.","Le ménage des chambres est prévu aujourd’hui."],"es":["Hoy","Hoy está prevista la limpieza de la habitación.","Hoy está prevista la limpieza de las habitaciones."],"nl":["Vandaag","De kamer wordt volgens de planning vandaag schoongemaakt.","De kamers worden volgens de planning vandaag schoongemaakt."],"pl":["Dzisiaj","Na dzisiaj zaplanowano sprzątanie pokoju.","Na dzisiaj zaplanowano sprzątanie pokoi."],"ro":["Astăzi","Astăzi este prevăzută curățenia camerei.","Astăzi este prevăzută curățenia camerelor."],"cs":["Dnes","Na dnešek je naplánován úklid pokoje.","Na dnešek je naplánován úklid pokojů."],"hu":["Ma","A szoba takarítása mára van betervezve.","A szobák takarítása mára van betervezve."],"bg":["Днес","За днес е предвидено почистване на стаята.","За днес е предвидено почистване на стаите."],"ja":["本日","本日はお部屋の清掃を予定しています。","本日は各お部屋の清掃を予定しています。"]};
 function cleaningValidDate(value){
  return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;
 }
@@ -206,7 +207,10 @@ function cleaningScheduleState(g,now=new Date()){
  const all=String(g?.cleaning||'').split(',').map(x=>x.split(':')).filter(x=>x.length===2&&cleaningValidDate(x[0])&&['pulire','rifare'].includes(x[1])).sort((a,b)=>a[0].localeCompare(b[0]));
  const dated=cleaningValidDate(g?.arrival)&&cleaningValidDate(g?.departure)&&g.arrival<g.departure;
  const started=dated&&today>=g.arrival;
- return {all,items:started?all.filter(([day])=>day>=today):all,started,today};
+ const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hourCycle:'h23'}).format(now));
+ const items=started?all.filter(([day])=>day>today||(day===today&&hour<13)):all;
+ const hasToday=started&&items.some(([day])=>day===today);
+ return {all,items,started,today,hasToday};
 }
 function cleaningKnownSolo(g,hash=location.hash){
  if(typeof woodKnownSolo==='function')return woodKnownSolo(g,hash);
@@ -251,7 +255,9 @@ function renderPersonalSection(index,lang) {
   const timeCopy=CLEANING_TIME_COPY[lang]||CLEANING_TIME_COPY.it;
   const solo=cleaningKnownSolo(guest);
   const section=document.createElement('section');section.className='personal-cleaning';
-  const heading=document.createElement('h3');heading.textContent=schedule.started&&items.length?timeCopy[items.length===1?0:1]:tr.title;section.append(heading);
+  const todayCopy=CLEANING_TODAY_COPY[lang]||CLEANING_TODAY_COPY.it;
+  const heading=document.createElement('h3');heading.textContent=schedule.started&&items.length&&!schedule.hasToday?timeCopy[items.length===1?0:1]:tr.title;section.append(heading);
+  if(schedule.hasToday){const note=document.createElement('p');note.className='cleaning-today-note';note.textContent=todayCopy[guest.rooms?.length>1?2:1];section.append(note);}
   if(!items.length&&schedule.all.length){
    const note=document.createElement('p');note.textContent=timeCopy[solo?3:2];section.append(note);
   }
@@ -274,7 +280,7 @@ function renderPersonalSection(index,lang) {
    if(lang==='it'&&solo)note.textContent=note.textContent.replace('Se avete bisogno','Se hai bisogno').replace('non esitate a chiederlo','non esitare a chiederlo');
    section.append(note);
   }
-  if(items.length){const list=document.createElement('ul');for(const [day,kind] of items){const d=new Date(day+'T12:00:00');if(Number.isNaN(d.getTime()))continue;const li=document.createElement('li');const date=document.createElement('strong');date.textContent=lang==='ja'?japaneseDate(d):new Intl.DateTimeFormat(lang,{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);date.textContent+=' — '+cleaningNames[lang][kind];const description=document.createElement('p');description.textContent=tr[kind];li.append(date,description);list.append(li);}section.append(list);}
+  if(items.length){const list=document.createElement('ul');for(const [day,kind] of items){const d=new Date(day+'T12:00:00');if(Number.isNaN(d.getTime()))continue;const li=document.createElement('li');const date=document.createElement('strong');date.textContent=schedule.hasToday&&day===schedule.today?todayCopy[0]:(lang==='ja'?japaneseDate(d):new Intl.DateTimeFormat(lang,{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d));date.textContent+=' — '+cleaningNames[lang][kind];const description=document.createElement('p');description.textContent=tr[kind];li.append(date,description);list.append(li);}section.append(list);}
   if(schedule.all.length || !(guest.arrival&&guest.departure&&Math.round((new Date(guest.departure+'T12:00:00')-new Date(guest.arrival+'T12:00:00'))/86400000)===4)){const towels=document.createElement('p');towels.textContent=timeCopy[solo?5:4];section.append(towels);}
   document.getElementById('detail-text').textContent='';
   document.getElementById('detail-text').after(section);

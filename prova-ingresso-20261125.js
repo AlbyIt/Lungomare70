@@ -1084,7 +1084,7 @@ function woodDailyAlerts(g,now=new Date()){
  const schedule=cleaningScheduleState(g,now);
  return {
   entry:schedule.today===g.arrival&&!woodGateCompact(g,now),
-  cleaning:schedule.all.some(([day])=>day===schedule.today&&day>g.arrival&&day<g.departure)
+  cleaning:schedule.hasToday&&schedule.items.some(([day])=>day===schedule.today&&day>g.arrival&&day<g.departure)
  };
 }
 function renderWoodDailyAlerts(lang){
