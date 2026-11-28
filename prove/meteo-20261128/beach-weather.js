@@ -70,7 +70,7 @@
   }
   let status='',mode='';
   if(!navigator.onLine){status=has?c.offline:c.empty;mode='offline';}
-  else if(Object.keys(pending).some(k=>pending[k])&&!has){status=c.loading;mode='loading';}
+  else if(Object.keys(pending).some(k=>pending[k])){status=c.loading;mode='loading';}
   else if(errors.weather||errors.marine||has&&(!w||!m)||[w,m].some(r=>r&&now-r.savedAt>TTL)){status=c.error;mode='stale';}
   else if(!has){status=c.empty;mode='empty';}
   panel.dataset.status=mode;
