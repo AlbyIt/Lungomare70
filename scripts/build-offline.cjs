@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const root='prove/offline-20261128';
+const root=process.argv[2]||'prove/offline-20261128';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);}
 const files=walk(root).filter(p=>!['sw.js','asset-manifest.js','VERIFICHE.md'].includes(path.basename(p))).map(p=>({path:path.relative(root,p).split(path.sep).join('/'),sha256:sha(fs.readFileSync(p))})).sort((a,b)=>a.path.localeCompare(b.path));

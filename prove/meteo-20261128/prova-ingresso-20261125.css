@@ -1,0 +1,284 @@
+/* Separate variant: dominant entry action and a handwritten farewell. */
+/* Compact only the menu vertically; preserve artwork scale and bottom anchor. */
+html.wood-preview #cards.cards{grid-auto-rows:minmax(79.2px,auto)}
+html.wood-preview #cards>.card{min-height:79.2px;padding-top:5.6px;padding-bottom:5.6px}
+html.wood-preview #cards>.entry-card[hidden]{display:none!important}
+html.wood-preview .hero>.gate-shortcut{position:absolute;right:5%;bottom:7%;z-index:3;display:flex;align-items:center;gap:7px;max-width:155px;min-height:32px;padding:5px 10px;background:var(--wood) center/cover;border:1px solid #fffaf2;border-radius:12px;box-shadow:inset 0 0 0 1px #d7c0a2,0 3px 5px #29455555;color:#123e57;font:500 1rem/1.1 Georgia,serif;text-align:center}
+html.wood-preview .gate-shortcut svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.wood-preview .gate-shortcut:focus-visible{outline:3px solid #175571;outline-offset:3px}
+html.wood-preview #detail.gate-only #detail-text{display:none}
+@media(max-width:600px){html.wood-preview #cards.cards{grid-auto-rows:minmax(55.8px,auto)}html.wood-preview #cards>.card{min-height:55.8px;padding-top:3.9px;padding-bottom:3.9px}html.wood-preview .hero>.gate-shortcut{font-size:.82rem;gap:5px;padding:4px 7px}}
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat-handwriting.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap}
+html.wood-preview #cards>.card.entry-card{grid-column:1/-1;justify-content:center}
+html.wood-preview #cards>.card.entry-card>span:not(.wood-icon){font-size:1.85rem}
+html.wood-preview #cards>.card:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch;justify-content:flex-start}
+html.wood-preview .coastal-signature>p{font-family:'Caveat','Segoe Print',cursive;font-style:normal;font-weight:500;font-size:1.9rem;line-height:1.05}
+html.wood-preview .coastal-signature .signature-names{font-size:1.05em}
+@media(max-width:600px){
+ html.wood-preview #cards>.card.entry-card>span:not(.wood-icon){font-size:1.3rem}
+ html.wood-preview .coastal-signature>p{font-size:1.6rem}
+}
+/* Smaller, softer signature kept within the clear central area. */
+html.wood-preview .guide>.coastal-signature{min-height:clamp(126px,23vw,245px);padding-top:12px;padding-bottom:30px}
+html.wood-preview body{background-position:center calc(100% - 15px)}
+html.wood-preview .coastal-signature>p{font-size:1.55rem;font-weight:400;color:#557d91;max-width:100%;line-height:1.08}
+html.wood-preview .coastal-signature .signature-intro{white-space:nowrap}
+html.wood-preview #area-content .place-disclosure.visit-with-thumbnail>summary{grid-template-columns:56px minmax(0,1fr) auto 12px;gap:10px;min-height:72px}
+html.wood-preview .visit-thumbnail{display:block;width:56px;height:46px;object-fit:cover;border-radius:7px;border:1px solid #e1d3bf}
+html.wood-preview .visit-with-thumbnail .place-name{min-width:0}
+@media(max-width:600px){
+ html.wood-preview .coastal-signature>p{font-size:1.3rem}
+ html.wood-preview #area-content .place-disclosure.visit-with-thumbnail>summary{grid-template-columns:48px minmax(0,1fr) auto 12px;gap:8px;min-height:66px}
+ html.wood-preview .visit-thumbnail{width:48px;height:40px}
+}
+/* Compact event rows: photograph, title, date and venue remain visible when collapsed. */
+html.wood-preview #stay-events .stay-event-summary{grid-template-columns:56px minmax(0,1fr) 12px;gap:12px;align-items:center;padding:14px 0;min-height:96px}
+html.wood-preview .stay-event-thumbnail{display:grid;place-items:center;width:56px;height:60px;border-radius:7px;overflow:hidden;background:#e7eef0;color:#557d91}
+html.wood-preview .stay-event-thumbnail>img{display:block;width:100%;height:100%;object-fit:cover}
+html.wood-preview .stay-event-thumbnail>svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+html.wood-preview .stay-event-summary-copy{display:grid;gap:4px;min-width:0}
+html.wood-preview .stay-event-name{font-size:1rem;font-weight:600;line-height:1.3;color:#244e60}
+html.wood-preview .stay-event-date{font-size:.875rem;font-weight:600;line-height:1.4;color:#3d6e81}
+html.wood-preview .stay-event-venue{font-size:.875rem;line-height:1.4;color:#53696d}
+html.wood-preview #stay-events .stay-event-disclosure .place-expanded{padding-bottom:18px}
+@media(max-width:600px){html.wood-preview #stay-events .stay-event-summary{grid-template-columns:48px minmax(0,1fr) 12px;gap:9px}html.wood-preview .stay-event-thumbnail{width:48px;height:54px}}
+/* Image and title form the first line; dates and venue span the full row below. */
+html.wood-preview #stay-events .stay-event-summary{grid-template-columns:40px minmax(0,1fr) 12px;column-gap:10px;row-gap:5px;align-items:center;padding:11px 0;min-height:0}
+html.wood-preview #stay-events .stay-event-summary-copy{display:contents}
+html.wood-preview #stay-events .stay-event-thumbnail{grid-column:1;grid-row:1;align-self:start;width:40px;height:40px}
+html.wood-preview #stay-events .stay-event-name{grid-column:2;grid-row:1;min-width:0}
+html.wood-preview #stay-events .stay-event-summary::after{grid-column:3;grid-row:1;align-self:center}
+html.wood-preview #stay-events .stay-event-date{grid-column:1/-1;grid-row:2}
+html.wood-preview #stay-events .stay-event-venue{grid-column:1/-1;grid-row:3}
+
+/* Approved 26 November: subtitle in the existing signature's handwriting. */
+html.wood-preview .hero-text>#subtitle{
+ font-family:'Caveat','Segoe Print',cursive;font-style:normal;font-weight:400;
+ font-size:clamp(1.1rem,4.1vw,1.75rem);line-height:1.12;letter-spacing:0;
+ max-width:100%;margin:.5rem 0 0;overflow-wrap:normal;
+}
+/* The wooden section heading replaces the brand in the existing sticky bar. */
+html.wood-preview .coastal-signature .signature-intro{white-space:normal;text-wrap:balance}
+html.wood-preview #detail{overflow-y:auto;overscroll-behavior:contain}
+html.wood-preview #detail>.dialog-bar{
+ position:sticky;top:0;z-index:5;gap:12px;padding:10px 14px;
+ background:#f9f2e8;align-items:center;
+}
+html.wood-preview #detail>.dialog-bar>#detail-title,
+html.wood-preview #detail.breakfast-section>.dialog-bar>#detail-title{
+ flex:1;min-width:0;margin:0;font-size:1.4rem;padding:12px 16px;
+}
+html.wood-preview #detail>.dialog-bar>#close{flex:0 0 44px;margin-left:0}
+@media(max-width:600px){
+ html.wood-preview #detail>.dialog-bar{gap:8px;padding:8px 10px}
+ html.wood-preview #detail>.dialog-bar>#detail-title,
+ html.wood-preview #detail.breakfast-section>.dialog-bar>#detail-title{
+  font-size:1.12rem;padding:10px 12px;gap:8px;
+ }
+ html.wood-preview #detail>.dialog-bar .section-title-icon{flex-basis:24px}
+ html.wood-preview #detail>.dialog-bar .section-title-icon svg{width:24px;height:24px}
+}
+
+/* Small refinements requested 26 November; only the banner tries a new font. */
+@font-face{font-family:'Patrick Hand';src:url('assets/fonts/patrick-hand-regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+html.wood-preview .hero-text>#subtitle{
+ font-family:'Patrick Hand','Caveat','Segoe Print',cursive;
+ font-size:clamp(1.1rem,3.8vw,1.65rem);line-height:1.12;
+}
+html.wood-preview .hero-text>#subtitle .stay-subtitle-line{display:block}
+html.wood-preview:lang(it) .hero-text>#subtitle .stay-subtitle-line{white-space:nowrap}
+html.wood-preview .guide>.coastal-signature{padding-top:20px}
+html.wood-preview #detail .room-identity-row{
+ display:flex;align-items:center;gap:12px;margin:0 0 10px;line-height:1.3;
+}
+html.wood-preview #detail .room-identity-row>strong{font-weight:700;font-size:1.05rem}
+html.wood-preview #detail .room-identity-sign{
+ display:block;flex:0 0 auto;width:64px;height:58px;object-fit:contain;
+}
+html.wood-preview #detail .partner-legend{
+ font-size:.83rem!important;line-height:1.35;gap:.4rem!important;
+}
+html.wood-preview #detail .partner-legend .partner-shell{width:20px!important;height:20px!important}
+html.wood-preview #detail>.dialog-bar{
+ background-color:#f9f2e8;
+ background-image:linear-gradient(#fffaf2c9,#fffaf2c9),url('assets/coastal-plaster-20261125.webp');
+ background-position:center,center bottom;background-size:auto,100% auto;background-repeat:no-repeat;
+}
+
+/* Restaurant previews use their own existing credited photo, leaving expanded figures intact. */
+html.wood-preview #area-content .food-with-thumbnail>summary{align-items:center}
+html.wood-preview #area-content .restaurant-thumbnail{width:56px;height:56px;object-fit:cover;object-position:center}
+@media(max-width:600px){html.wood-preview #area-content .restaurant-thumbnail{width:48px;height:48px}}
+
+/* Approved short holiday slogan: small single line at the bottom of the photograph. */
+html.wood-preview .hero>#subtitle{
+ position:absolute;left:5%;right:5%;bottom:16%;z-index:2;
+ width:90%;max-width:none;margin:0;padding:0;
+ font:400 clamp(1.05rem,3.25vw,1.42rem)/1.2 'Caveat','Segoe Print',cursive;
+ color:#fffaf2;letter-spacing:0;white-space:nowrap;text-align:left;
+ text-shadow:0 1px 4px #092d3bcc;
+}
+html.wood-preview .hero-shade,html.wood-preview .personal-mode .hero-shade{
+ background:linear-gradient(0deg,#092f4673 0%,#092f4600 35%),linear-gradient(90deg,#12465be8 0%,#15526db8 27%,#15526d00 63%);
+}
+
+/* Small, decorative house-rule icons; rules and accordion behavior stay unchanged. */
+html.wood-preview #area-content .house-rule-summary{
+ display:flex;align-items:center;gap:10px;list-style:none;
+}
+html.wood-preview #area-content .house-rule-summary::-webkit-details-marker{display:none}
+html.wood-preview #area-content .house-rule-summary::marker{content:''}
+html.wood-preview #area-content .house-rule-summary::after{
+ content:'+';margin-left:auto;color:#53696d;font-weight:400;flex-shrink:0;
+}
+html.wood-preview #area-content details[open]>.house-rule-summary::after{content:'−'}
+html.wood-preview #area-content .house-rule-label{flex:1;min-width:0}
+html.wood-preview #area-content .house-rule-icon{
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;
+ width:32px;height:32px;border-radius:9px;background:#eaf0ee;color:#185873;
+}
+html.wood-preview #area-content .house-rule-icon svg{
+ display:block;width:23px;height:23px;fill:none;stroke:currentColor;
+ stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* Full guide through checkout day; farewell and direct contacts from next Rome day. */
+#post-stay-message{display:none}
+html.post-stay main>:not(#post-stay-message),html.post-stay body>footer,html.post-stay .map-shortcut,html.post-stay #detail{display:none!important}
+html.post-stay main>#post-stay-message{display:block;margin:clamp(2rem,8vh,5rem) auto;max-width:640px;padding:clamp(1.5rem,5vw,3rem);background:transparent;border:0;border-radius:0;box-shadow:none;text-align:center;color:#244e60}
+html.post-stay #post-stay-title{font-family:'Caveat','Segoe Print',cursive;font-size:clamp(2rem,6vw,2.8rem);font-weight:500;line-height:1.15;margin:0 0 1.25rem}
+html.post-stay .post-stay-invite{font-size:1.1rem;line-height:1.65;margin:0 0 1.5rem}
+html.post-stay .post-stay-signature{font-family:'Caveat','Segoe Print',cursive;font-size:1.8rem;margin:0 0 1.5rem}
+html.post-stay .post-stay-contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+html.post-stay .post-stay-contacts a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:120px;padding:.65rem 1.2rem;border-radius:12px;border:1px solid #c9d9dc;color:#174e67;background:#edf3f1;text-decoration:none;font-size:1rem;font-weight:600}
+html.post-stay .post-stay-contacts a:focus-visible{outline:3px solid #bc8543;outline-offset:3px}
+
+/* Continuous full-page farewell background and compact spacing. */
+html.wood-preview.post-stay body{min-height:100vh;min-height:100svh;display:block;background-position:center top;background-repeat:no-repeat;background-size:100% 100%}
+html.wood-preview.post-stay .topbar{margin:0 auto;background:transparent}
+html.wood-preview.post-stay main{width:100%;margin:0 auto;padding:0 0 clamp(120px,25vw,220px)}
+html.wood-preview.post-stay main>#post-stay-message{margin:0 auto;padding:clamp(20px,4vh,36px) clamp(24px,5vw,48px) 20px}
+
+/* Same slogan font and size; allow the two operational reminders to wrap. */
+html.wood-preview .hero>#subtitle.stay-day-reminder{white-space:normal;text-wrap:balance}
+
+/* Farewell contact actions use the guide's approved wooden buttons. */
+html.wood-preview.post-stay .post-stay-contacts a{gap:10px;min-width:145px;background:var(--wood) center/cover;color:#123e57;border:1px solid #fffaf2;border-radius:22px;box-shadow:inset 0 0 0 2px #d7c0a2,inset 0 3px 3px #ffffffcc,0 4px 2px #b49e8244,0 7px 9px #29455538;font:500 1.15rem/1.2 Georgia,serif;text-shadow:0 1px #fff9eb}
+html.wood-preview.post-stay .post-contact-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px}
+html.wood-preview.post-stay .post-contact-icon svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.wood-preview.post-stay .post-stay-contacts a:hover{filter:brightness(1.025)}
+
+/* Header initial: original logo pixels, clipped without modifying the source image. */
+html.wood-preview .topbar .brand-logo-initial{
+ display:inline-block;width:1.52em;height:1.52em;vertical-align:-.36em;
+ margin-left:-.1em;margin-right:-.58em;overflow:hidden;mix-blend-mode:multiply;
+}
+
+/* Header 70: the original blue lettering from the same official logo. */
+html.wood-preview .topbar .brand-logo-number{
+ display:inline-block;width:1.18em;height:.93em;vertical-align:-.08em;
+ transform:skewX(-8deg);transform-origin:50% 75%;
+ overflow:hidden;mix-blend-mode:multiply;
+}
+
+/* Joined Lungomare70 wordmark; zero is 88% of the original digit in the SVG. */
+html.wood-preview .topbar .brand-number{margin-left:-.05em;letter-spacing:0}
+
+/* Keep the tagline closer to the wordmark. */
+html.wood-preview .topbar .brand small{margin-top:0;position:relative;top:-4px;margin-bottom:-4px}
+
+html.wood-preview .gate-shortcut::before{content:"";position:absolute;inset:-6px 0}
+
+/* Keep the smaller access plaque below the slogan on every screen and language. */
+html.wood-preview .hero>.gate-shortcut{right:2%;bottom:6%;max-width:128px;min-height:26px;gap:4px;padding:3px 6px;border-radius:9px;font-size:.8rem}
+html.wood-preview .gate-shortcut svg{width:14px;height:14px}
+html.wood-preview .gate-shortcut::before{inset:-9px 0}
+html.wood-preview .hero:has(>.gate-shortcut)>#subtitle{bottom:calc(6% + 44px);white-space:normal;text-wrap:balance}
+@media(max-width:600px){html.wood-preview .hero>.gate-shortcut{max-width:112px;font-size:.7rem;gap:3px;padding:3px 5px}}
+
+/* Small map control aligned right, matching the home map icon. */
+html.wood-preview #personal-access .entry-map-shortcut{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;box-sizing:border-box;margin:8px 0 12px auto;padding:0;border-radius:13px}
+html.wood-preview #personal-access .entry-map-shortcut svg{width:25px;height:25px}
+html.wood-preview #personal-access .entry-call-button{max-width:100%;box-sizing:border-box;white-space:normal;text-align:center}
+
+/* Keep the bold address beside the small map action without a separate map row. */
+html.wood-preview #personal-access .entry-location-row{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+html.wood-preview #personal-access .entry-location-row>strong{flex:1;min-width:0}
+html.wood-preview #personal-access .entry-location-row>.entry-map-shortcut{flex:0 0 44px;margin:0}
+
+/* Gate-code validity is secondary information, below the main entry instruction. */
+html.wood-preview #personal-access .gate-validity-note{font-size:.875rem;line-height:1.45}
+
+/* Reuse the original room plaques beside the key collection label. */
+html.wood-preview #personal-access .entry-keyring-identity{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+html.wood-preview #personal-access .entry-keyring-signs{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px}
+html.wood-preview #personal-access .entry-keyring-sign{display:block;width:64px;height:58px;object-fit:contain;margin:0;flex:0 0 auto}
+
+/* Access refinements approved 28 November: secondary remote note and separate help action. */
+html.wood-preview #personal-access .gate-remote-note,
+html.wood-preview #personal-access .entry-remote-note{
+ font-size:.875rem!important;line-height:1.4;hyphens:none;text-wrap:balance;
+}
+html.wood-preview #personal-access .entry-assistance{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ gap:10px 14px;margin:18px 0 6px;background:transparent;border:0;box-shadow:none;
+}
+html.wood-preview #personal-access .entry-assistance-prompt{font-size:1rem;line-height:1.4}
+html.wood-preview #personal-access .entry-assistance .entry-call-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ width:auto;min-height:44px;margin:0;padding:10px 16px;
+}
+html.wood-preview #personal-access .entry-call-button svg{
+ width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;
+ stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* The remote explanation is a note below the list, aligned with its introduction. */
+html.wood-preview #personal-access .entry-remote-note{margin:12px 0 0;text-align:left}
+
+/* Add small photos only. Keep approved headings, codes, text and lists unchanged. */
+html.wood-preview #personal-access .access-code-photo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0}
+html.wood-preview #personal-access .access-code-photo>.access-code,
+html.wood-preview #personal-access .access-code-photo>.access-missing{margin:0;min-width:0}
+html.wood-preview #personal-access .access-thumb{display:block;flex:0 0 80px;width:80px;height:112px;overflow:hidden;border-radius:8px}
+html.wood-preview #personal-access .access-thumb img{display:block;width:100%;height:100%;max-height:none;margin:0;border-radius:0;object-fit:cover}
+html.wood-preview #personal-access .access-thumb-0 img{object-position:44% center}
+html.wood-preview #personal-access .access-thumb-1 img{transform:scale(1.65);transform-origin:54% 44%}
+html.wood-preview #personal-access .access-thumb-2{width:176px;max-width:100%;height:132px;margin-top:12px}
+html.wood-preview #personal-access .access-thumb-2 img{object-fit:contain;transform:none}
+
+/* Today's reminders: static, readable, and inside the existing button layout. */
+html.wood-preview #cards>.card.has-today-alert{border-color:#a83630}
+html.wood-preview #cards>.card.has-today-alert:not(:focus-visible){outline:2px solid #a83630;outline-offset:-2px}
+html.wood-preview #cards>.card>span:not(.wood-icon)>.today-badge{display:table;margin-top:4px;padding:2px 9px;border-radius:999px;background:#a83630;color:#fff;font:600 .875rem/1.2 system-ui,sans-serif;text-shadow:none;letter-spacing:normal;white-space:normal}
+html.wood-preview #cards>.entry-card>span:not(.wood-icon)>.today-badge{margin-inline:auto}
+
+/* Compact original details, identical for every assigned room. */
+html.wood-preview .bidet-photo-step{display:list-item;min-height:94px;margin-block:12px}
+html.wood-preview .bidet-step-photo{float:right;width:110px;margin:0 0 8px 12px;border:1px solid #d7c9b5;border-radius:10px;overflow:hidden;background:#fff}
+html.wood-preview .bidet-step-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+html.wood-preview .bidet-step-photo:focus-visible{outline:3px solid #185873;outline-offset:3px}
+html.wood-preview .bidet-soap-note{display:flow-root;min-height:94px;margin-top:24px}
+@media(max-width:360px){html.wood-preview .bidet-photo-step,html.wood-preview .bidet-soap-note{min-height:84px}html.wood-preview .bidet-step-photo{width:96px;margin-left:10px}}
+
+/* Keep the room list compact; open two illustrated explanations on demand. */
+html.wood-preview .room-power-details>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;color:var(--sea);list-style:none}
+html.wood-preview .room-power-details>summary::-webkit-details-marker{display:none}
+html.wood-preview .room-power-details>summary>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+html.wood-preview .room-power-details>summary>svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+html.wood-preview .room-power-details[open]>summary>svg{transform:rotate(90deg)}
+html.wood-preview .room-power-details>summary:focus-visible{outline:3px solid #185873;outline-offset:3px;border-radius:4px}
+html.wood-preview .room-power-body{padding:4px 0 8px}
+html.wood-preview .room-power-row{display:flow-root;padding:12px 0}
+html.wood-preview .room-power-row+section{border-top:1px solid #d7c9b5}
+html.wood-preview .room-power-row h4{margin:0 0 6px;font:600 1rem/1.35 system-ui,sans-serif;color:var(--ink)}
+html.wood-preview .room-power-row p{margin:0;font-size:.95rem;line-height:1.5}
+html.wood-preview .room-power-photo{float:right;width:110px;margin:0 0 10px 12px;border:1px solid #d7c9b5;border-radius:10px;overflow:hidden;background:#fff}
+html.wood-preview .room-power-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+html.wood-preview .room-power-photo:focus-visible{outline:3px solid #185873;outline-offset:3px}
+@media(max-width:360px){html.wood-preview .room-power-photo{width:96px;margin-left:10px}}
+
+/* Match the charging disclosure chevron on the existing water-bidet action. */
+html.wood-preview #room-amenities .room-bidet-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;max-width:100%;font-weight:inherit;text-align:start}
+html.wood-preview #room-amenities .room-bidet-link>span{flex:1;min-width:0;white-space:normal}
+html.wood-preview #room-amenities .room-bidet-chevron{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8}
