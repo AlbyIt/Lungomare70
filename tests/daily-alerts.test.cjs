@@ -17,8 +17,9 @@ const guest={arrival:'2026-11-28',departure:'2026-12-06',cleaning:'2026-12-02:pu
 const check=(g,date,entry,cleaning)=>{const state=context.alerts(g,new Date(date));assert.equal(state.entry,entry,date+' entry');assert.equal(state.cleaning,cleaning,date+' cleaning');};
 check(guest,'2026-11-27T22:59:59Z',false,false);
 check(guest,'2026-11-27T23:00:00Z',true,false);
-check(guest,'2026-11-28T19:59:59Z',true,false);
-check(guest,'2026-11-28T20:00:00Z',false,false);
+check(guest,'2026-11-28T20:00:00Z',true,false);
+check(guest,'2026-11-28T20:59:59Z',true,false);
+check(guest,'2026-11-28T21:00:00Z',false,false);
 check(guest,'2026-12-01T23:00:00Z',false,true);
 check(guest,'2026-12-02T08:00:00Z',false,true);
 check(guest,'2026-12-02T11:59:59Z',false,true);
@@ -34,7 +35,8 @@ check({...guest,cleaning:'2026-11-28:pulire'},'2026-11-28T08:00:00Z',true,false)
 check({...guest,cleaning:'2026-12-06:rifare'},'2026-12-06T08:00:00Z',false,false);
 const summer={arrival:'2027-07-01',departure:'2027-07-09',cleaning:'2027-07-05:rifare'};
 check(summer,'2027-06-30T22:00:00Z',true,false);
-check(summer,'2027-07-01T19:00:00Z',false,false);
+check(summer,'2027-07-01T19:59:59Z',true,false);
+check(summer,'2027-07-01T20:00:00Z',false,false);
 check(summer,'2027-07-04T22:00:00Z',false,true);
 check(summer,'2027-07-05T10:59:59Z',false,true);
 check(summer,'2027-07-05T11:00:00Z',false,false);
@@ -43,7 +45,7 @@ const html=readFileSync('prova-ingresso-20261125.html','utf8');
 const languages=[...html.matchAll(/<option value="([a-z]+)"/g)].map(m=>m[1]);
 assert.deepEqual(Object.keys(context.copy).sort(),languages.sort());
 assert.match(readFileSync('app.js','utf8'),/button.dataset.section=String\(i\)/);
-console.log('PASS: daily alerts, Italian midnight and 21:00, summer time, cleaning types, invalid data, all 12 languages.');
+console.log('PASS: daily alerts, Italian midnight and 22:00, summer time, cleaning types, invalid data, all 12 languages.');
 
 const nextGuest={...guest,cleaning:'2026-12-02:rifare,2026-12-04:pulire'};
 const before=context.schedule(nextGuest,new Date('2026-12-02T11:59:59Z'));

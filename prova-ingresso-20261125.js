@@ -811,7 +811,7 @@ function applyItalianOccupancy(root){
  render();
 })();
 
-// Arrival instructions remain prominent until 21:00 on the arrival day in Rome.
+// Arrival instructions remain prominent until 22:00 on the arrival day in Rome.
 // All subsequent stay days use the compact wooden gate action within the photograph.
 const WOOD_GATE_COPY={
  it:['Entrare e uscire','Digita le 6 cifre seguite da #.','In alternativa, per aprire il cancello basta avvicinare il mini-telecomando alla tastiera.','Per uscire, premi il pulsante quadrato sul lato interno della colonna della veranda.','Dopo aver ritirato le chiavi, richiudi la cassaforte.','Il codice è valido per tutto il soggiorno.'],
@@ -832,7 +832,7 @@ function woodGateCompact(g=guest,now=new Date()){
  const phase=woodStayPhase(g,now);
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(now);
  const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hourCycle:'h23'}).format(now));
- return (phase==='during'||phase==='departure')&&(today>g.arrival||(today===g.arrival&&hour>=21));
+ return (phase==='during'||phase==='departure')&&(today>g.arrival||(today===g.arrival&&hour>=22));
 }
 // Physical access actions address the person operating the controls, regardless of occupancy.
 function woodGateText(lang){
@@ -1094,7 +1094,7 @@ function renderWoodDailyAlerts(lang){
   if(!card)continue;
   card.classList.toggle('has-today-alert',enabled);
   let badge=card.querySelector('.today-badge');
-  if(!enabled){badge?.remove();continue;}
+  if(!enabled||section===0){badge?.remove();continue;}
   if(!badge){
    badge=document.createElement('span');badge.className='today-badge';
    // Keep the reminder in normal flow so it cannot cover the title or icon.

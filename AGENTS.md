@@ -185,3 +185,8 @@ Sui tasti mantenere un bollino rosso «Oggi», tradotto nelle dodici lingue, e u
 ## Pulizie: richiamo fino alle 13:00 — scelta aggiornata del 28 novembre 2026
 
 Questa regola prevale sulla precedente permanenza per tutta la giornata. Nella data della pulizia, fino alle 12:59:59 Europe/Rome, mostrare il bollino Oggi e nella sezione «Oggi è prevista la pulizia della camera.» (camere se più di una), con «Oggi» al posto della data dell’intervento. Dalle 13:00 togliere sia il bollino sia l’intervento odierno dal programma visibile: mostrare gli interventi successivi o che non sono previste altre pulizie. Mantenere sempre la frase approvata sugli asciugamani puliti su richiesta. Nessuna certificazione dell’esecuzione né modifica dei calendari. Applicare alle dodici lingue, al cambio lingua, al rientro e a sezione già aperta. Le simulazioni con orologio fisso restano isolate dalla guida reale.
+
+
+## Ingresso senza bollino e fino alle 22:00 — ultima scelta del 28 novembre 2026
+
+Sul tasto Come entrare non mostrare il bollino né la parola Oggi: nel giorno del check-in mantenere soltanto il contorno rosso, dall’inizio della giornata fino alle 21:59:59 Europe/Rome. Alle 22:00 nascondere il tasto grande e mostrare Entrare e uscire nella parte bassa destra del banner; mantenere il comportamento per i giorni successivi. Questa indicazione sostituisce il precedente limite delle 21:00 e il bollino d’ingresso. Nessuna modifica all’alert Oggi delle pulizie né al suo termine alle 13:00. Applicare a tutte le lingue e aggiornare al rientro e durante la consultazione.
