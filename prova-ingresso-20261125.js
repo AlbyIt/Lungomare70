@@ -1074,3 +1074,38 @@ function renderWoodGateInstructions(lang){
  openSection=function(index){previousOpen(index);renderWoodGateInstructions(document.documentElement.lang||'it');};
  render();
 })();
+
+
+// Calendar reminders describe scheduled activity, never certify that it was done.
+const WOOD_TODAY_COPY={it:'Oggi',en:'Today',de:'Heute',fr:'Aujourd’hui',es:'Hoy',nl:'Vandaag',pl:'Dzisiaj',ro:'Astăzi',cs:'Dnes',hu:'Ma',bg:'Днес',ja:'本日'};
+function woodDailyAlerts(g,now=new Date()){
+ const phase=woodStayPhase(g,now);
+ if(!g||g.invalid||!phase||phase==='before'||phase==='after')return {entry:false,cleaning:false};
+ const schedule=cleaningScheduleState(g,now);
+ return {
+  entry:schedule.today===g.arrival&&!woodGateCompact(g,now),
+  cleaning:schedule.all.some(([day])=>day===schedule.today&&day>g.arrival&&day<g.departure)
+ };
+}
+function renderWoodDailyAlerts(lang){
+ const state=woodDailyAlerts(guest);
+ for(const [section,enabled] of [[0,state.entry],[4,state.cleaning]]){
+  const card=document.querySelector('#cards>.card[data-section="'+section+'"]');
+  if(!card)continue;
+  card.classList.toggle('has-today-alert',enabled);
+  let badge=card.querySelector('.today-badge');
+  if(!enabled){badge?.remove();continue;}
+  if(!badge){
+   badge=document.createElement('span');badge.className='today-badge';
+   // Keep the reminder in normal flow so it cannot cover the title or icon.
+   card.querySelector(':scope > span:not(.wood-icon)').append(badge);
+  }
+  const text=WOOD_TODAY_COPY[lang]||WOOD_TODAY_COPY.it;
+  if(badge.textContent!==text)badge.textContent=text;
+ }
+}
+(() => {
+ const previousHeader=renderPersonalHeader;
+ renderPersonalHeader=function(lang){previousHeader(lang);renderWoodDailyAlerts(lang);};
+ renderWoodDailyAlerts(document.documentElement.lang||'it');
+})();

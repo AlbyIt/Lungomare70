@@ -1,0 +1,42 @@
+'use strict';
+const {readFileSync}=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const wood=readFileSync('prova-ingresso-20261125.js','utf8');
+const cleaning=readFileSync('personal-cleaning-section-fixed-20261123.js','utf8');
+function between(source,start,end){return source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));}
+const context=vm.createContext({Intl,Date});
+vm.runInContext([
+ between(wood,'function woodStayDate(','function woodKnownSolo('),
+ between(cleaning,'function cleaningValidDate(','function cleaningKnownSolo('),
+ between(wood,'function woodGateCompact(','// Physical access actions'),
+ between(wood,'const WOOD_TODAY_COPY=','function renderWoodDailyAlerts('),
+ 'this.alerts=woodDailyAlerts;this.copy=WOOD_TODAY_COPY;'
+].join('\n'),context);
+const guest={arrival:'2026-11-28',departure:'2026-12-06',cleaning:'2026-12-02:pulire'};
+const check=(g,date,entry,cleaning)=>{const state=context.alerts(g,new Date(date));assert.equal(state.entry,entry,date+' entry');assert.equal(state.cleaning,cleaning,date+' cleaning');};
+check(guest,'2026-11-27T22:59:59Z',false,false);
+check(guest,'2026-11-27T23:00:00Z',true,false);
+check(guest,'2026-11-28T19:59:59Z',true,false);
+check(guest,'2026-11-28T20:00:00Z',false,false);
+check(guest,'2026-12-01T23:00:00Z',false,true);
+check(guest,'2026-12-02T08:00:00Z',false,true);
+check(guest,'2026-12-02T22:59:59Z',false,true);
+check(guest,'2026-12-02T23:00:00Z',false,false);
+check(guest,'2026-12-06T08:00:00Z',false,false);
+check(guest,'2026-12-07T08:00:00Z',false,false);
+check({...guest,cleaning:'2026-12-02:rifare'},'2026-12-02T08:00:00Z',false,true);
+for(const g of [null,{...guest,invalid:true},{...guest,arrival:''},{...guest,arrival:'2026-02-30'},{...guest,departure:guest.arrival}])check(g,'2026-12-02T08:00:00Z',false,false);
+for(const cleaning of ['', '2026-12-02:checkout', 'bad:pulire','2026-12-02:unknown'])check({...guest,cleaning},'2026-12-02T08:00:00Z',false,false);
+check({...guest,cleaning:'2026-11-28:pulire'},'2026-11-28T08:00:00Z',true,false);
+check({...guest,cleaning:'2026-12-06:rifare'},'2026-12-06T08:00:00Z',false,false);
+const summer={arrival:'2027-07-01',departure:'2027-07-09',cleaning:'2027-07-05:rifare'};
+check(summer,'2027-06-30T22:00:00Z',true,false);
+check(summer,'2027-07-01T19:00:00Z',false,false);
+check(summer,'2027-07-04T22:00:00Z',false,true);
+check(summer,'2027-07-05T22:00:00Z',false,false);
+const html=readFileSync('prova-ingresso-20261125.html','utf8');
+const languages=[...html.matchAll(/<option value="([a-z]+)"/g)].map(m=>m[1]);
+assert.deepEqual(Object.keys(context.copy).sort(),languages.sort());
+assert.match(readFileSync('app.js','utf8'),/button.dataset.section=String\(i\)/);
+console.log('PASS: daily alerts, Italian midnight and 21:00, summer time, cleaning types, invalid data, all 12 languages.');

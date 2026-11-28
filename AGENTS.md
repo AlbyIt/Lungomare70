@@ -175,3 +175,8 @@ Nella sezione completa Come entrare, collocare la spiegazione del mini-telecoman
 ## Tre fotografie di accesso — 28 novembre 2026
 
 Base approvata senza foto: commit 57b699d, ripristinato e riconfermato da Alberto. Aggiungere soltanto una foto piccola del tastierino (IMG_4092), una della cassaforte (IMG_4098) e una del pulsante (IMG_4095), senza riscrivere testi, modificare dimensione dei codici, ordine delle istruzioni o elenchi. Foto tastierino e cassaforte accanto ai rispettivi codici; pulsante dopo la sua istruzione. Originali apribili al tocco; ritaglio soltanto in visualizzazione CSS. Stesso schema nelle dodici lingue. Nella sezione compatta mantenere solo tastierino e pulsante, come le relative istruzioni. Conservare il collegamento Alberto approvato con i parametri presenti: non consegnare link abbreviati che perdono codici e arrivo.
+
+
+## Richiami di oggi nel menu — 28 novembre 2026
+
+Sui tasti mantenere un bollino rosso «Oggi», tradotto nelle dodici lingue, e un bordo rosso sobrio, senza lampeggiamenti o sovrapposizioni. In Pulizie e biancheria compare soltanto nella data italiana di un intervento Pulire/Rifare previsto tra arrivo e partenza; rimane per tutta la giornata e scompare dalla mezzanotte successiva, senza certificare l’esecuzione. In Come entrare compare soltanto nel giorno del check-in e fino alle 20:59:59; dalle 21:00 resta il passaggio già approvato a Entrare e uscire. Aggiornare al cambio lingua, al rientro nella pagina e durante la consultazione; con date mancanti, invalide o soggiorno concluso non mostrare richiami. Conservare titoli, icone, fotografie e comportamenti delle altre sezioni.
