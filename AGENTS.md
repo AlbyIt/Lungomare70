@@ -232,3 +232,13 @@ Anche prima della partenza usare un promemoria gentile («Vi chiediamo di lascia
 
 Prima di ogni intervento leggere `docs/BASELINE-1.0.md`. La versione approvata è il tag `baseline-1.0`, commit `d84693ccf325f50823d3bf943df008585d8c6962`; sicurezza `backup/baseline-1.0-20261128`. Non spostare o eliminare questi riferimenti.
 Nessun elemento estetico, strutturale o funzionale approvato può essere modificato senza richiesta esplicita di Alberto. Limitare ogni intervento a quanto richiesto, preservando integralmente grafica, logo, caratteri, impaginazione, menu, pulsanti, fotografie, testi, personalizzazioni, comportamenti nelle cinque fasi, traduzioni e prove Home. Estendere automaticamente ogni modifica autorizzata a tutte le lingue disponibili e verificare regressioni prima della pubblicazione. Queste disposizioni si applicano a ogni futura sessione e conversazione che opera sul repository. La funzionalità offline si sviluppa in prova separata; pubblicazione definitiva soltanto dopo il collaudo e l'approvazione di Alberto. Principio: migliorare senza alterare ciò che è già stato approvato.
+
+## Messaggio di accompagnamento: apertura prima della partenza e uso offline — 28 novembre 2026
+
+Alberto ha approvato l’aggiunta permanente dell’invito all’apertura preventiva della guida nel messaggio che accompagna il link personale e i contatti. Inserire automaticamente questa frase nel modello di benvenuto approvato, senza doverglielo ricordare:
+
+«Apri la guida prima di partire e attendi la conferma del salvataggio: potrai consultarla anche senza connessione, comprese le istruzioni per entrare.»
+
+Per più ospiti: «Aprite la guida prima di partire e attendete la conferma del salvataggio: potrete consultarla anche senza connessione, comprese le istruzioni per entrare.» Usare il singolare soltanto per un ospite solo verificato; altrimenti il plurale. Tradurre con lo stesso significato nella lingua dell’ospite, per qualunque lingua disponibile. L’aggiunta alla schermata Home resta facoltativa: non presentarla come requisito per l’uso offline. Conservare il resto del modello, i contatti, il giorno/data d’arrivo e il P.S. documenti esclusivamente per Booking.
+
+Usare l’invito con un collegamento per cui la funzionalità offline è effettivamente attiva. Finché l’offline resta solo nel percorso di prova, l’aggiunta è registrata per il modello definitivo ma non va usata per promettere l’offline ai destinatari di link alla versione ancora priva della funzione. Questa registrazione non costituisce pubblicazione definitiva dell’offline né autorizzazione a inviare messaggi agli ospiti.
