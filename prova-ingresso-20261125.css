@@ -277,3 +277,8 @@ html.wood-preview .room-power-photo{float:right;width:110px;margin:0 0 10px 12px
 html.wood-preview .room-power-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 html.wood-preview .room-power-photo:focus-visible{outline:3px solid #185873;outline-offset:3px}
 @media(max-width:360px){html.wood-preview .room-power-photo{width:96px;margin-left:10px}}
+
+/* Match the charging disclosure chevron on the existing water-bidet action. */
+html.wood-preview #room-amenities .room-bidet-link{display:inline-flex;align-items:center;gap:6px;max-width:100%;vertical-align:baseline}
+html.wood-preview #room-amenities .room-bidet-link>span{min-width:0}
+html.wood-preview #room-amenities .room-bidet-chevron{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8}

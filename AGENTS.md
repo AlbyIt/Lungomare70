@@ -210,3 +210,8 @@ Eliminare i precedenti punti 3 e 4 («Alla fine chiudi completamente il comando�
 ## Dotazioni camera: ricarica e luci — 28 novembre 2026
 
 Aggiungere dopo il Wi-Fi un solo punto apribile «Ricarica USB e luci regolabili». All’apertura mostrare due brevi spiegazioni con foto piccole e ingrandibili: prese USB-A e USB-C in vari punti per ricaricare telefoni e altri dispositivi (IMG_4118); lampade da comodino con presa USB-A alla base e intensità luminosa regolabile (IMG_4116). Le prese ovali delle foto sono USB-C, non mini-USB; non attribuire USB-C alle lampade. Non inventare una procedura di regolazione della luce, non ancora comunicata. Utilizzare gli stessi contenuti nelle dodici lingue, mantenere le altre dotazioni e il collegamento al water-bidet. Conservare le foto originali senza ritocchi.
+
+
+## Freccetta anche sul water-bidet — 28 novembre 2026
+
+Nelle dotazioni della camera, affiancare al collegamento water-bidet la stessa freccetta verso destra della voce Ricarica USB e luci regolabili, per rendere evidente che il testo è apribile. Conservare testi, istruzioni, fotografie e azione del collegamento. Icona decorativa esclusa dalla lettura assistita; stessa modifica nelle dodici lingue e per tutte le camere.

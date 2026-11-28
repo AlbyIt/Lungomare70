@@ -1160,6 +1160,13 @@ function renderWoodRoomPower(lang){
  const label=document.createElement('span');label.textContent=copy[0];
  const chevron=document.createElementNS('http://www.w3.org/2000/svg','svg');chevron.setAttribute('viewBox','0 0 16 16');chevron.setAttribute('aria-hidden','true');chevron.setAttribute('focusable','false');chevron.innerHTML='<path d="m5 3 5 5-5 5"/>';
  summary.append(label,chevron);
+ // Use the same disclosure cue on the existing water-bidet link in the room list.
+ const bidet=list.querySelector('.inline-bidet-link');
+ if(bidet&&!bidet.querySelector('.room-bidet-chevron')){
+  const text=document.createElement('span');text.textContent=bidet.textContent;
+  const arrow=chevron.cloneNode(true);arrow.classList.add('room-bidet-chevron');
+  bidet.replaceChildren(text,arrow);bidet.classList.add('room-bidet-link');bidet.setAttribute('aria-haspopup','dialog');
+ }
  const body=document.createElement('div');body.className='room-power-body';
  const base=document.querySelector('script[src*="prova-ingresso-20261125.js"]')?.src||location.href;
  for(const [title,text,file,alt] of [[copy[1],copy[guest.rooms?.length>1?7:2],'camera-prese-usb-20261128.jpeg',copy[5]],[copy[3],copy[4],'camera-lampada-usb-20261128.jpeg',copy[6]]]){
