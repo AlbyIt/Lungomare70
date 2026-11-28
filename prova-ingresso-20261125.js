@@ -1080,16 +1080,17 @@ function renderWoodGateInstructions(lang){
 const WOOD_TODAY_COPY={it:'Oggi',en:'Today',de:'Heute',fr:'Aujourd’hui',es:'Hoy',nl:'Vandaag',pl:'Dzisiaj',ro:'Astăzi',cs:'Dnes',hu:'Ma',bg:'Днес',ja:'本日'};
 function woodDailyAlerts(g,now=new Date()){
  const phase=woodStayPhase(g,now);
- if(!g||g.invalid||!phase||phase==='before'||phase==='after')return {entry:false,cleaning:false};
+ if(!g||g.invalid||!phase||phase==='before'||phase==='after')return {entry:false,cleaning:false,checkout:false};
  const schedule=cleaningScheduleState(g,now);
  return {
   entry:schedule.today===g.arrival&&!woodGateCompact(g,now),
+  checkout:phase==='departure',
   cleaning:schedule.hasToday&&schedule.items.some(([day])=>day===schedule.today&&day>g.arrival&&day<g.departure)
  };
 }
 function renderWoodDailyAlerts(lang){
  const state=woodDailyAlerts(guest);
- for(const [section,enabled] of [[0,state.entry],[4,state.cleaning]]){
+ for(const [section,enabled] of [[0,state.entry],[4,state.cleaning],[10,state.checkout]]){
   const card=document.querySelector('#cards>.card[data-section="'+section+'"]');
   if(!card)continue;
   card.classList.toggle('has-today-alert',enabled);

@@ -54,3 +54,14 @@ assert.equal(before.hasToday,true);assert.equal(before.items.length,2);
 assert.equal(after.hasToday,false);assert.equal(after.items.length,1);assert.equal(after.items[0][0],'2026-12-04');
 assert.equal(context.schedule(guest,new Date('2026-12-02T12:00:00Z')).items.length,0);
 console.log('PASS: 13:00 cutoff removes today from the section and preserves the next cleaning.');
+
+for(const [instant,expected] of [
+ ['2026-12-05T22:59:59Z',false],['2026-12-05T23:00:00Z',true],
+ ['2026-12-06T08:59:59Z',true],['2026-12-06T09:00:00Z',true],
+ ['2026-12-06T22:59:59Z',true],['2026-12-06T23:00:00Z',false]
+])assert.equal(context.alerts(guest,new Date(instant)).checkout,expected,instant);
+assert.equal(context.alerts({...guest,invalid:true},new Date('2026-12-06T08:00:00Z')).checkout,false);
+assert.equal(context.alerts({...guest,departure:''},new Date('2026-12-06T08:00:00Z')).checkout,false);
+assert.equal(context.alerts(summer,new Date('2027-07-08T22:00:00Z')).checkout,true);
+assert.equal(context.alerts(summer,new Date('2027-07-09T22:00:00Z')).checkout,false);
+console.log('PASS: checkout reminder for the entire Italian departure date, winter/summer and invalid dates.');

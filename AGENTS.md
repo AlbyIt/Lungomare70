@@ -190,3 +190,8 @@ Questa regola prevale sulla precedente permanenza per tutta la giornata. Nella d
 ## Ingresso senza bollino e fino alle 22:00 — ultima scelta del 28 novembre 2026
 
 Sul tasto Come entrare non mostrare il bollino né la parola Oggi: nel giorno del check-in mantenere soltanto il contorno rosso, dall’inizio della giornata fino alle 21:59:59 Europe/Rome. Alle 22:00 nascondere il tasto grande e mostrare Entrare e uscire nella parte bassa destra del banner; mantenere il comportamento per i giorni successivi. Questa indicazione sostituisce il precedente limite delle 21:00 e il bollino d’ingresso. Nessuna modifica all’alert Oggi delle pulizie né al suo termine alle 13:00. Applicare a tutte le lingue e aggiornare al rientro e durante la consultazione.
+
+
+## Check-out con Oggi — 28 novembre 2026
+
+Nel giorno della partenza, per tutta la data italiana fino alle 23:59:59, evidenziare il tasto Check-out con contorno rosso e bollino Oggi. Nella sezione mantenere il promemoria del giorno di partenza con Oggi al posto della data e l’uscita entro le 10:00, con singolare/plurale e camera/camere corretti. Prima della partenza mostrare la data effettiva senza bollino né contorno rosso. Dal giorno successivo resta la disattivazione già approvata dell’intera guida. Aggiornare anche a pagina/sezione aperta e al cambio lingua, nelle dodici lingue; nessuna evidenziazione con date mancanti o non valide. Ingresso e pulizie conservano le rispettive regole.
