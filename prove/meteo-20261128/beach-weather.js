@@ -91,16 +91,40 @@
   }catch{errors[kind]=true;}finally{clearTimeout(timeout);pending[kind]=false;paint();}
  }
  function refresh(){if(document.getElementById('beach-weather')){paint();load('weather');load('marine');}}
- function mount(lang){
-  const area=document.getElementById('area-content');if(!area)return;
+ function mount(lang,area){
+  if(!area)return;
   const c=COPY[lang]||COPY.it,panel=el('section','beach-weather');panel.id='beach-weather';panel.dataset.lang=lang;panel.setAttribute('aria-labelledby','beach-weather-title');
-  const head=el('div','beach-weather__head'),emblem=el('span','beach-weather__emblem');emblem.append(icon('emblem'));const titles=el('div');titles.append(el('div','beach-weather__place','Marzocca'),el('h3','beach-weather__title',c.title));titles.lastChild.id='beach-weather-title';head.append(emblem,titles);panel.append(head,el('p','beach-weather__intro',c.intro));
+  const head=el('div','beach-weather__head'),emblem=el('span','beach-weather__emblem');emblem.append(icon('emblem'));const titles=el('div');titles.append(el('h3','beach-weather__title','Marzocca'));titles.lastChild.id='beach-weather-title';head.append(emblem,titles);panel.append(head,el('p','beach-weather__intro',c.intro));
   const table=el('table','beach-weather__table');table.setAttribute('aria-label',c.intro);table.createTHead().insertRow();table.createTBody();panel.append(table);
   const status=el('p','beach-weather__status');status.setAttribute('role','status');panel.append(status,el('p','beach-weather__foot',c.note));
-  const sources=el('span','beach-weather__sources');for(const [i,name,url] of [[0,'Open-Meteo','https://open-meteo.com/'],[1,'DWD · ICON / EWAM','https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html']]){if(i)sources.append(document.createTextNode(' · '));const a=el('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a);}panel.append(sources);area.prepend(panel);refresh();
+  const sources=el('span','beach-weather__sources');for(const [i,name,url] of [[0,'Open-Meteo','https://open-meteo.com/'],[1,'DWD · ICON / EWAM','https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html']]){if(i)sources.append(document.createTextNode(' · '));const a=el('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a);}panel.append(sources);area.append(panel);refresh();
+ }
+ function closeWeather(){const win=document.getElementById('beach-weather-dialog');if(win?.open)win.close();}
+ function openWeather(lang){
+  let win=document.getElementById('beach-weather-dialog');
+  if(!win){
+   win=el('dialog','beach-weather-window');win.id='beach-weather-dialog';win.setAttribute('aria-labelledby','beach-weather-dialog-title');
+   const bar=el('div','dialog-bar'),title=el('h2');title.id='beach-weather-dialog-title';
+   const close=el('button','beach-weather-close','×');close.type='button';close.addEventListener('click',closeWeather);bar.append(title,close);
+   const body=el('div','beach-weather-window__body');win.append(bar,body);document.body.append(win);
+   win.addEventListener('close',()=>{if(!win.open)body.replaceChildren();});
+  }
+  win.querySelector('h2').textContent=(COPY[lang]||COPY.it).title;
+  win.querySelector('.beach-weather-close').setAttribute('aria-label',GUIDE[lang]?.close||GUIDE.it.close);
+  const body=win.querySelector('.beach-weather-window__body');body.replaceChildren();
+  win.showModal();mount(lang,body);
+ }
+ function mountLauncher(lang){
+  const area=document.getElementById('area-content');if(!area)return;
+  const row=el('div','beach-weather-launch-row'),button=el('button','beach-weather-launch');button.type='button';
+  button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','beach-weather-dialog');
+  button.append(icon('emblem'),el('span','',(COPY[lang]||COPY.it).title));button.addEventListener('click',()=>openWeather(lang));
+  row.append(button);area.append(row);
  }
  const previous=renderAreaSection;
- renderAreaSection=function(index,lang){previous(index,lang);if(index===15)mount(lang);};
+ renderAreaSection=function(index,lang){closeWeather();previous(index,lang);if(index===15)mountLauncher(lang);};
+ document.getElementById('detail').addEventListener('close',closeWeather);
+ new MutationObserver(()=>{if(document.documentElement.classList.contains('post-stay'))closeWeather();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  window.addEventListener('online',()=>{attempts.weather=attempts.marine=0;refresh();});window.addEventListener('offline',paint);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});
  setInterval(()=>{if(document.visibilityState==='visible')refresh();},60000);

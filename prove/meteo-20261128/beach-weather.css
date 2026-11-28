@@ -23,3 +23,16 @@
 .beach-weather__sources{display:block;margin-top:7px;font-size:.875rem}
 .beach-weather__sources a{color:var(--weather-ink);text-underline-offset:3px}
 @media(max-width:370px){.beach-weather{padding:14px 10px}.beach-weather__metric{gap:4px}.beach-weather__metric svg{width:17px;height:17px}.beach-weather__table th,.beach-weather__table td{padding-left:2px;padding-right:2px}.beach-weather__table tbody th{font-size:.875rem}}
+/* Spiaggia keeps its original contents: only this small launcher is appended. */
+.beach-weather-launch-row{margin-top:18px;padding-top:14px;border-top:1px solid rgba(31,81,100,.12)}
+.beach-weather-launch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #bacbcd;border-radius:9px;background:#faf7ef;color:#194b61;font:inherit;font-size:.9375rem;line-height:1.35;cursor:pointer}
+.beach-weather-launch svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.beach-weather-launch:hover{background:#eef3f0}
+.beach-weather-launch:focus-visible{outline:2px solid #194b61;outline-offset:3px}
+.beach-weather-window{max-width:580px;background:#f9f5ed;overscroll-behavior:contain}
+.beach-weather-window>.dialog-bar{padding:10px 14px;background:#f9f5ed;gap:12px}
+.beach-weather-window>.dialog-bar>h2{font:inherit;font-size:1.2rem;font-weight:600;margin:0;min-width:0;color:#194b61}
+.beach-weather-window>.dialog-bar>button{flex:0 0 44px}
+.beach-weather-window__body{padding:14px}
+.beach-weather-window .beach-weather{margin:0}
+html.post-stay .beach-weather-window{display:none!important}

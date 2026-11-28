@@ -4,7 +4,7 @@ Aggiunta autorizzata da Alberto: dati sintetici, senza webcam e senza nuovi puls
 
 ## Risultato
 
-Riquadro chiaro avorio/blu dentro Spiaggia, subito dopo l’introduzione: temperature, probabilità di pioggia, vento in km/h con provenienza e altezza significativa prevista delle onde in metri. Tre orari: prima ora intera successiva, +3 e +6 ore. Date e orari Europe/Rome, comprese mezzanotte e ora legale; dati richiesti con timestamp UTC per non disallineare meteo e mare. Tutti i testi in dodici lingue, numeri localizzati. Simboli decorativi, tabella accessibile, niente animazioni o grafici pesanti.
+Piccolo tasto Meteo e mare in fondo a Spiaggia. All’apertura mostra una finestra separata, chiara avorio/blu, con: temperature, probabilità di pioggia, vento in km/h con provenienza e altezza significativa prevista delle onde in metri. Tre orari: prima ora intera successiva, +3 e +6 ore. Date e orari Europe/Rome, comprese mezzanotte e ora legale; dati richiesti con timestamp UTC per non disallineare meteo e mare. Tutti i testi in dodici lingue, numeri localizzati. Simboli decorativi, tabella accessibile, niente animazioni o grafici pesanti.
 
 ## Fonte e licenza
 
@@ -34,3 +34,9 @@ Fonti verificate:
 Rigenerare il pacchetto dopo ogni modifica: `node scripts/build-offline.cjs prove/meteo-20261128`.
 
 Controllo browser finale: aperta Spiaggia in tutte le dodici lingue dentro un viewport largo 390 px. Quattro righe di dati presenti, titoli tradotti, numeri coerenti e nessuno scorrimento orizzontale del riquadro. Temperatura abbreviata solo visivamente, con etichetta completa accessibile. Nessuna revisione madrelingua esterna eseguita.
+
+## Correzione richiesta da Alberto: solo tasto in fondo
+
+Il riquadro inline è stato rifiutato perché troppo invasivo. L'ultima versione lascia Spiaggia identica, aggiungendo soltanto il piccolo tasto Meteo e mare in fondo. Il tasto apre un dialogo separato, con chiusura accessibile e ritorno alla Spiaggia sottostante nella posizione conservata. Nessuna richiesta API all'apertura di Spiaggia: il caricamento inizia soltanto aprendo la finestra meteo. La chiusura della Spiaggia o la fase post-soggiorno chiudono anche il meteo. Tutte le lingue usano lo stesso comportamento. La disponibilità di una fonte gratuita definitiva adatta al B&B è ancora da risolvere; il provider attuale resta una prova, nessun abbonamento autorizzato.
+
+Verifica browser dopo la correzione: nessun riquadro meteo fra i contenuti di Spiaggia, due fotografie originali conservate, tasto come ultimo elemento. Apertura al clic e da tastiera, chiusura con Spiaggia ancora aperta e posizione di scorrimento conservata. Finestra verificata nelle dodici lingue a larghezza mobile senza overflow orizzontale.

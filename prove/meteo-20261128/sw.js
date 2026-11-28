@@ -1,4 +1,4 @@
-// Package version: 56734df58c663c8ba722
+// Package version: fabba201794021a6c7d3
 'use strict';
 importScripts('./asset-manifest.js');
 const PREFIX='l70-meteo-trial-20261128-',CACHE=PREFIX+L70_ASSETS.version;
