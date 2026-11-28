@@ -12,7 +12,7 @@ const spec=W.SPECS.weather,data={hourly:{time:slots.flatMap(t=>[t,t+3600,t+7200]
 for(let i=0;i<spec.fields.length;i++){data.hourly[spec.fields[i]]=data.hourly.time.map(()=>null);data.hourly_units[spec.fields[i]]=spec.units[i];}
 assert(W.validData(data,'weather'));const bad=structuredClone(data);bad.hourly.precipitation_probability[0]=200;assert(!W.validData(bad,'weather'));bad.hourly.precipitation_probability[0]=null;bad.hourly.time[0]=1e20;assert(!W.validData(bad,'weather'));assert(!W.validData({...data,hourly_units:{...data.hourly_units,temperature_2m:'°F'}},'weather'));assert(!W.validData({...data,hourly:{...data.hourly,time:[1,2]}},'weather'));
 const record={data};assert.equal(W.valueAt(record,'temperature_2m',slots[0]),null);data.hourly.temperature_2m[0]=0;assert.equal(W.valueAt(record,'temperature_2m',slots[0]),0);assert.equal(W.valueAt(record,'temperature_2m',1),null);
-const baseline=fs.readFileSync('prove/offline-20261128/index.html','utf8');assert.equal(html.replace('<link rel="stylesheet" href="beach-weather.css">\n<script defer src="beach-weather.js"></script>\n',''),baseline);
+const baseline=fs.readFileSync('prove/offline-20261128/index.html','utf8');assert.equal(html.replaceAll('?v=20261128-button1','').replace('<link rel="stylesheet" href="beach-weather.css">\n<script defer src="beach-weather.js"></script>\n',''),baseline);
 for(const f of fs.readdirSync('.').filter(x=>/\.(js|css)$/.test(x)))assert(fs.readFileSync(f).equals(fs.readFileSync('prove/meteo-20261128/'+f)),f);
 assert(fs.readFileSync('prove/meteo-20261128/offline-boot.js','utf8').includes('l70-meteo-trial:guide:'));
 assert(fs.readFileSync('prove/meteo-20261128/sw.js','utf8').includes('l70-meteo-trial-20261128-'));
