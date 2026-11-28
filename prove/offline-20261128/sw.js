@@ -1,3 +1,4 @@
+// Package version: 3faf23d669f521992b77
 'use strict';
 importScripts('./asset-manifest.js');
 const PREFIX='l70-offline-trial-20261128-',CACHE=PREFIX+L70_ASSETS.version;
