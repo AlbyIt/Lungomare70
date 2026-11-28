@@ -1188,3 +1188,55 @@ function renderWoodRoomPower(lang){
  const previousPersonal=renderPersonalSection;
  renderPersonalSection=function(index,lang){previousPersonal(index,lang);if(index===3)renderWoodRoomPower(lang);};
 })();
+
+
+// Friendly departure-day copy; luggage help is visible from the start of the stay.
+const WOOD_CHECKOUT_WELCOME={"it":{"sad":"Peccato doverci già salutare!","leave":["Oggi ti chiediamo di lasciare {room} entro le 10:00.","Oggi vi chiediamo di lasciare {room} entro le 10:00."],"rooms":[["la camera","le camere"],["la camera","le camere"]],"bags":["Se vuoi goderti ancora un po’ la giornata in zona, chiedici pure di tenerti i bagagli: lo faremo volentieri!","Se volete godervi ancora un po’ la giornata in zona, chiedeteci pure di tenervi i bagagli: lo faremo volentieri!"],"before":"Il giorno della partenza, ","future":["Ti chiediamo di lasciare {room} {date} entro le 10:00.","Vi chiediamo di lasciare {room} {date} entro le 10:00."]},"en":{"sad":"It's a shame we have to say goodbye already!","leave":["Today, we kindly ask you to vacate {room} by 10:00.","Today, we kindly ask you to vacate {room} by 10:00."],"rooms":[["your room","your rooms"],["your room","your rooms"]],"bags":["If you'd like to enjoy a little more time in the area, just ask us to look after your bags: we'll be happy to!","If you'd like to enjoy a little more time in the area, just ask us to look after your bags: we'll be happy to!"],"before":"On your departure day, ","future":["We kindly ask you to vacate {room} on {date} by 10:00.","We kindly ask you to vacate {room} on {date} by 10:00."]},"de":{"sad":"Schade, dass wir uns schon verabschieden müssen!","leave":["Heute bitten wir dich, {room} bis 10:00 Uhr zu verlassen.","Heute bitten wir euch, {room} bis 10:00 Uhr zu verlassen."],"rooms":[["dein Zimmer","deine Zimmer"],["euer Zimmer","eure Zimmer"]],"bags":["Wenn du noch etwas Zeit in der Umgebung verbringen möchtest, frag uns einfach, ob wir dein Gepäck aufbewahren können: Das machen wir gern!","Wenn ihr noch etwas Zeit in der Umgebung verbringen möchtet, fragt uns einfach, ob wir euer Gepäck aufbewahren können: Das machen wir gern!"],"before":"Am Abreisetag, ","future":["Wir bitten dich, {room} am {date} bis 10:00 Uhr zu verlassen.","Wir bitten euch, {room} am {date} bis 10:00 Uhr zu verlassen."]},"fr":{"sad":"Quel dommage de devoir déjà se dire au revoir !","leave":["Aujourd’hui, nous te demandons de libérer {room} avant 10 h.","Aujourd’hui, nous vous demandons de libérer {room} avant 10 h."],"rooms":[["ta chambre","tes chambres"],["votre chambre","vos chambres"]],"bags":["Si tu souhaites profiter encore un peu des environs, demande-nous de garder tes bagages : nous le ferons avec plaisir !","Si vous souhaitez profiter encore un peu des environs, demandez-nous de garder vos bagages : nous le ferons avec plaisir !"],"before":"Le jour du départ, ","future":["Nous te demandons de libérer {room} le {date} avant 10 h.","Nous vous demandons de libérer {room} le {date} avant 10 h."]},"es":{"sad":"¡Qué pena tener que despedirnos ya!","leave":["Hoy te pedimos que dejes {room} antes de las 10:00.","Hoy os pedimos que dejéis {room} antes de las 10:00."],"rooms":[["la habitación","las habitaciones"],["la habitación","las habitaciones"]],"bags":["Si quieres disfrutar un poco más de la zona, pídenos que te guardemos el equipaje: ¡lo haremos encantados!","Si queréis disfrutar un poco más de la zona, pedidnos que os guardemos el equipaje: ¡lo haremos encantados!"],"before":"El día de la salida, ","future":["Te pedimos que dejes {room} el {date} antes de las 10:00.","Os pedimos que dejéis {room} el {date} antes de las 10:00."]},"nl":{"sad":"Jammer dat we alweer afscheid moeten nemen!","leave":["Vandaag vragen we je om {room} uiterlijk om 10:00 uur te verlaten.","Vandaag vragen we jullie om {room} uiterlijk om 10:00 uur te verlaten."],"rooms":[["je kamer","je kamers"],["jullie kamer","jullie kamers"]],"bags":["Als je nog wat langer in de omgeving wilt blijven, vraag ons dan gerust om je bagage te bewaren: dat doen we graag!","Als jullie nog wat langer in de omgeving willen blijven, vraag ons dan gerust om jullie bagage te bewaren: dat doen we graag!"],"before":"Op de dag van vertrek, ","future":["We vragen je om {room} op {date} uiterlijk om 10:00 uur te verlaten.","We vragen jullie om {room} op {date} uiterlijk om 10:00 uur te verlaten."]},"pl":{"sad":"Szkoda, że już musimy się pożegnać!","leave":["Dziś prosimy Cię o opuszczenie {room} do godziny 10:00.","Dziś prosimy Was o opuszczenie {room} do godziny 10:00."],"rooms":[["pokoju","pokoi"],["pokoju","pokoi"]],"bags":["Jeśli chcesz spędzić jeszcze trochę czasu w okolicy, poproś nas o przechowanie bagażu: chętnie to zrobimy!","Jeśli chcecie spędzić jeszcze trochę czasu w okolicy, poproście nas o przechowanie bagażu: chętnie to zrobimy!"],"before":"W dniu wyjazdu, ","future":["Prosimy Cię o opuszczenie {room} do godziny 10:00. Dzień wyjazdu: {date}.","Prosimy Was o opuszczenie {room} do godziny 10:00. Dzień wyjazdu: {date}."]},"ro":{"sad":"Ne pare rău că a venit deja momentul să ne luăm rămas-bun!","leave":["Astăzi te rugăm să eliberezi {room} până la ora 10:00.","Astăzi vă rugăm să eliberați {room} până la ora 10:00."],"rooms":[["camera","camerele"],["camera","camerele"]],"bags":["Dacă vrei să te mai bucuri puțin de împrejurimi, ne poți cere să îți păstrăm bagajele: o vom face cu plăcere!","Dacă vreți să vă mai bucurați puțin de împrejurimi, ne puteți cere să vă păstrăm bagajele: o vom face cu plăcere!"],"before":"În ziua plecării, ","future":["Te rugăm să eliberezi {room} până la ora 10:00 în ziua de {date}.","Vă rugăm să eliberați {room} până la ora 10:00 în ziua de {date}."]},"cs":{"sad":"Škoda, že už se musíme rozloučit!","leave":["Dnes tě prosíme o uvolnění {room} do 10:00.","Dnes vás prosíme o uvolnění {room} do 10:00."],"rooms":[["pokoje","pokojů"],["pokoje","pokojů"]],"bags":["Pokud chceš ještě chvíli zůstat v okolí, klidně nás požádej o úschovu zavazadel: rádi je pohlídáme!","Pokud chcete ještě chvíli zůstat v okolí, klidně nás požádejte o úschovu zavazadel: rádi je pohlídáme!"],"before":"V den odjezdu, ","future":["Prosíme tě o uvolnění {room} do 10:00. Den odjezdu: {date}.","Prosíme vás o uvolnění {room} do 10:00. Den odjezdu: {date}."]},"hu":{"sad":"Kár, hogy máris búcsúznunk kell!","leave":["Ma arra kérünk, hogy {room} 10:00 óráig hagyd el.","Ma arra kérünk, hogy {room} 10:00 óráig hagyjátok el."],"rooms":[["a szobát","a szobákat"],["a szobát","a szobákat"]],"bags":["Ha még szeretnél egy kicsit a környéken maradni, kérj meg minket bátran, hogy vigyázzunk a csomagjaidra: szívesen megtesszük!","Ha még szeretnétek egy kicsit a környéken maradni, kérjetek meg minket bátran, hogy vigyázzunk a csomagjaitokra: szívesen megtesszük!"],"before":"Az elutazás napján, ","future":["Kérünk, hogy {room} 10:00 óráig hagyd el. Az elutazás napja: {date}.","Kérünk, hogy {room} 10:00 óráig hagyjátok el. Az elutazás napja: {date}."]},"bg":{"sad":"Жалко, че вече трябва да се сбогуваме!","leave":["Днес те молим да освободиш {room} до 10:00 ч.","Днес ви молим да освободите {room} до 10:00 ч."],"rooms":[["стаята","стаите"],["стаята","стаите"]],"bags":["Ако искаш да останеш още малко в района, спокойно ни помоли да съхраним багажа ти: ще го направим с удоволствие!","Ако искате да останете още малко в района, спокойно ни помолете да съхраним багажа ви: ще го направим с удоволствие!"],"before":"В деня на заминаването, ","future":["Молим те да освободиш {room} на {date} до 10:00 ч.","Молим ви да освободите {room} на {date} до 10:00 ч."]},"ja":{"sad":"もうお別れかと思うと寂しいです。","leave":["本日は10:00までに{room}をお空けください。","本日は10:00までに{room}をお空けください。"],"rooms":[["お部屋","各お部屋"],["お部屋","各お部屋"]],"bags":["もう少し周辺で過ごされる場合は、お荷物のお預かりをお気軽にお申し付けください。喜んでお預かりします！","もう少し周辺で過ごされる場合は、お荷物のお預かりをお気軽にお申し付けください。喜んでお預かりします！"],"before":"ご出発日に、","future":["{date}の10:00までに{room}をお空けください。","{date}の10:00までに{room}をお空けください。"]}};
+function woodCheckoutWelcome(g,lang,now=new Date()){
+ const copy=WOOD_CHECKOUT_WELCOME[lang]||WOOD_CHECKOUT_WELCOME.it;
+ const person=woodKnownSolo(g)?0:1,room=g?.rooms?.length>1?1:0;
+ const today=woodStayPhase(g,now)==='departure';
+ const bags=copy.bags[person];
+ return {
+  today,
+  intro:copy.sad+' '+copy.leave[person].replace('{room}',copy.rooms[person][room]),
+  future:copy.future[person].replace('{room}',copy.rooms[person][room]),
+  bags:today?bags:copy.before+bags.charAt(0).toLocaleLowerCase(lang)+bags.slice(1)
+ };
+}
+(() => {
+ const previousDeparture=renderDepartureSection;
+ renderDepartureSection=function(lang){
+  previousDeparture(lang);
+  if(!guest||guest.invalid||woodStayPhase(guest)==='after')return;
+  const text=document.getElementById('detail-text');
+  const copy=woodCheckoutWelcome(guest,lang);
+  if(copy.today){
+   const paragraphs=text.textContent.split('\n\n');
+   paragraphs[0]=copy.intro;paragraphs.splice(1,0,copy.bags);
+   const content=paragraphs.join('\n\n');
+   const clock=content.match(/10:00|10 h/);
+   if(clock){
+    const time=document.createElement('strong');time.textContent=clock[0];
+    text.replaceChildren(document.createTextNode(content.slice(0,clock.index)),time,document.createTextNode(content.slice(clock.index+clock[0].length)));
+   }else text.textContent=content;
+  }else if(woodStayDate(guest.departure)){
+   const date=new Date(guest.departure+'T12:00:00Z');
+   const formatted=lang==='ja'?japaneseDate(date):new Intl.DateTimeFormat(lang,{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);
+   const [before,after]=copy.future.split('{date}');
+   const paragraphs=text.textContent.split('\n\n').slice(1);
+   paragraphs.unshift(copy.bags);
+   const emphasized=document.createElement('strong');emphasized.textContent=formatted;
+   text.replaceChildren(document.createTextNode(before),emphasized,document.createTextNode(after+'\n\n'+paragraphs.join('\n\n')));
+  }else{
+   // With no valid date, keep the existing general reminder and add only luggage help.
+   const walker=document.createTreeWalker(text,NodeFilter.SHOW_TEXT);
+   let node,inserted=false;
+   while((node=walker.nextNode())){
+    if(!node.textContent.includes('\n\n'))continue;
+    node.textContent=node.textContent.replace('\n\n','\n\n'+copy.bags+'\n\n');inserted=true;break;
+   }
+   if(!inserted)text.append(document.createTextNode('\n\n'+copy.bags));
+  }
+ };
+})();

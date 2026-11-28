@@ -220,3 +220,10 @@ Nelle dotazioni della camera, affiancare al collegamento water-bidet la stessa f
 ## Riga del bagno e freccia all’estrema destra — 28 novembre 2026
 
 Mantenere integralmente «Bagno privato con doccia e water-bidet». Rendere apribile l’intera voce, con freccia all’estrema destra allineata alla freccia della voce USB; il testo può occupare due o più righe senza spostare la freccia vicino alla parola water-bidet. Conservare il normale peso del testo dell’elenco, il collegamento alle istruzioni e tutte le lingue. Questa scelta sostituisce la freccia subito dopo la sola parola water-bidet.
+
+
+## Check-out amichevole e bagagli fin dall’inizio — 28 novembre 2026
+
+Nel giorno della partenza aprire la sezione con «Peccato doverci già salutare! Oggi vi chiediamo di lasciare la camera entro le 10:00.», adattando ti/vi e camera/camere ai dati verificati. Subito dopo: «Se volete godervi ancora un po’ la giornata in zona, chiedeteci pure di tenervi i bagagli: lo faremo volentieri!». La nota sui bagagli va mostrata nella sezione Check-out fin dall’inizio, anche prima dell’arrivo e durante il soggiorno, anteponendo «Il giorno della partenza, se...». Prima della data di partenza conservare la data effettiva e non usare Oggi per il check-out. Mantenere istruzioni delle chiavi, eventuali saldi, saluto finale e firma. Il banner superiore conserva il suo promemoria breve: non aggiungervi l’intero testo né la nota sui bagagli. Tradurre nelle dodici lingue con singolare/plurale e camera/camere corretti, aggiornando anche a sezione aperta.
+
+Anche prima della partenza usare un promemoria gentile («Vi chiediamo di lasciare la camera ... entro le 10:00»), mantenendo la data effettiva evidenziata; evitare Dovrai/Dovrete e tradurre con la stessa cortesia.
