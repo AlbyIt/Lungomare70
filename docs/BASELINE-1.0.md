@@ -26,7 +26,7 @@ Script attivi: `content.js` (contenuti e immagini), `personal-cleaning-section-f
 
 Dodici lingue effettive: cs, de, en, es, fr, it, hu, nl, pl, ro, bg, ja. Selettore con nomi originali. Ogni nuova modifica va applicata a tutte, comprese singolare/plurale e camera/camere.
 
-Menu: ingresso, parcheggio, spiaggia, camera/camere, Wi-Fi, colazione, regole della casa, pulizie e biancheria, dove mangiare, servizi utili, da visitare, eventi e spettacoli, check-out, contatti (l'ordine esatto e il numero risultano dal codice e cambiano per fase). Contatti centrato se il totale visibile è dispari. Tasti e titoli in legno, sfondo pesci/conchiglie, foto reale, logo e caratteri locali approvati. Dettagli apribili in dialoghi, foto ingrandibili, camere multiple e dotazioni USB/luci/water-bidet.
+Menu: ingresso, parcheggio, camera/camere, Wi-Fi, colazione, pulizie e biancheria, spiaggia, beach tennis, dove mangiare, servizi utili, da visitare, eventi e spettacoli, regole della casa, check-out, contatti (l'ordine esatto e il numero risultano dal codice e cambiano per fase). Contatti centrato se il totale visibile è dispari. Tasti e titoli in legno, sfondo pesci/conchiglie, foto reale, logo e caratteri locali approvati. Dettagli apribili in dialoghi, foto ingrandibili, camere multiple e dotazioni USB/luci/water-bidet.
 
 ## Personalizzazione
 
