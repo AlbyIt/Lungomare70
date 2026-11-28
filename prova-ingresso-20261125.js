@@ -1163,9 +1163,11 @@ function renderWoodRoomPower(lang){
  // Use the same disclosure cue on the existing water-bidet link in the room list.
  const bidet=list.querySelector('.inline-bidet-link');
  if(bidet&&!bidet.querySelector('.room-bidet-chevron')){
-  const text=document.createElement('span');text.textContent=bidet.textContent;
+  const row=bidet.closest('li');
+  const text=document.createElement('span');text.textContent=row.textContent;
   const arrow=chevron.cloneNode(true);arrow.classList.add('room-bidet-chevron');
   bidet.replaceChildren(text,arrow);bidet.classList.add('room-bidet-link');bidet.setAttribute('aria-haspopup','dialog');
+  row.replaceChildren(bidet);
  }
  const body=document.createElement('div');body.className='room-power-body';
  const base=document.querySelector('script[src*="prova-ingresso-20261125.js"]')?.src||location.href;

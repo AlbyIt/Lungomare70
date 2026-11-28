@@ -215,3 +215,8 @@ Aggiungere dopo il Wi-Fi un solo punto apribile «Ricarica USB e luci regolabili
 ## Freccetta anche sul water-bidet — 28 novembre 2026
 
 Nelle dotazioni della camera, affiancare al collegamento water-bidet la stessa freccetta verso destra della voce Ricarica USB e luci regolabili, per rendere evidente che il testo è apribile. Conservare testi, istruzioni, fotografie e azione del collegamento. Icona decorativa esclusa dalla lettura assistita; stessa modifica nelle dodici lingue e per tutte le camere.
+
+
+## Riga del bagno e freccia all’estrema destra — 28 novembre 2026
+
+Mantenere integralmente «Bagno privato con doccia e water-bidet». Rendere apribile l’intera voce, con freccia all’estrema destra allineata alla freccia della voce USB; il testo può occupare due o più righe senza spostare la freccia vicino alla parola water-bidet. Conservare il normale peso del testo dell’elenco, il collegamento alle istruzioni e tutte le lingue. Questa scelta sostituisce la freccia subito dopo la sola parola water-bidet.
