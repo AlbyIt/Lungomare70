@@ -1,0 +1,38 @@
+/* Scoped exclusively to the new panel inside Spiaggia. */
+.beach-weather{--weather-ink:#194b61;--weather-line:rgba(31,81,100,.15);margin:18px 0 24px;padding:18px 16px 13px;border:1px solid var(--weather-line);border-radius:17px;background:linear-gradient(145deg,rgba(255,253,246,.96),rgba(231,242,243,.8));box-shadow:0 4px 16px rgba(23,66,81,.05);color:var(--weather-ink);font-size:1rem;line-height:1.45}
+.beach-weather__head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.beach-weather__emblem{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid var(--weather-line)}
+.beach-weather svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.beach-weather__emblem svg{width:28px;height:28px}
+.beach-weather__place{font-size:.875rem;letter-spacing:.09em;text-transform:uppercase;color:#52717b}
+.beach-weather .beach-weather__title{margin:1px 0 0!important;font-size:1.2rem!important;line-height:1.2;font-weight:600}
+.beach-weather .beach-weather__intro{margin:0 0 12px;font-size:.9375rem;color:#496674}
+.beach-weather__table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.beach-weather__table th,.beach-weather__table td{border-bottom:1px solid var(--weather-line);padding:11px 4px;vertical-align:middle;text-align:center;overflow-wrap:anywhere}
+.beach-weather__table thead th{padding-top:4px;font-weight:500;font-size:.875rem;color:#496674}
+.beach-weather__table thead th:first-child{width:31%;text-align:left}
+.beach-weather__table thead time span{display:block;font-size:.875rem;font-weight:400}
+.beach-weather__table thead time strong{display:block;font-size:1rem;font-weight:600;color:var(--weather-ink)}
+.beach-weather__table tbody th{text-align:left;font-weight:400;font-size:.9375rem}
+.beach-weather__metric{display:flex;gap:6px;align-items:center}
+.beach-weather__table td{font-size:1.0625rem;font-weight:600}
+.beach-weather__unit{display:block;font-size:.875rem;font-weight:400;white-space:normal;color:#496674;line-height:1.25}
+.beach-weather .beach-weather__status{margin:11px 0 6px;font-size:.875rem;color:#496674;line-height:1.4}
+.beach-weather[data-status="offline"] .beach-weather__status,.beach-weather[data-status="stale"] .beach-weather__status{color:#795b36}
+.beach-weather .beach-weather__foot{margin:6px 0 0;font-size:.875rem;line-height:1.4;color:#496674}
+.beach-weather__sources{display:block;margin-top:7px;font-size:.875rem}
+.beach-weather__sources a{color:var(--weather-ink);text-underline-offset:3px}
+@media(max-width:370px){.beach-weather{padding:14px 10px}.beach-weather__metric{gap:4px}.beach-weather__metric svg{width:17px;height:17px}.beach-weather__table th,.beach-weather__table td{padding-left:2px;padding-right:2px}.beach-weather__table tbody th{font-size:.875rem}}
+/* Spiaggia keeps its original contents: only this small launcher is appended. */
+.beach-weather-launch-row{margin-top:18px;padding-top:14px;border-top:1px solid rgba(31,81,100,.12)}
+.beach-weather-launch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #bacbcd;border-radius:9px;background:#faf7ef;color:#194b61;font:inherit;font-size:.9375rem;line-height:1.35;cursor:pointer}
+.beach-weather-launch svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.beach-weather-launch:hover{background:#eef3f0}
+.beach-weather-launch:focus-visible{outline:2px solid #194b61;outline-offset:3px}
+.beach-weather-window{max-width:580px;background:#f9f5ed;overscroll-behavior:contain}
+.beach-weather-window>.dialog-bar{padding:10px 14px;background:#f9f5ed;gap:12px}
+.beach-weather-window>.dialog-bar>h2{font:inherit;font-size:1.2rem;font-weight:600;margin:0;min-width:0;color:#194b61}
+.beach-weather-window>.dialog-bar>button{flex:0 0 44px}
+.beach-weather-window__body{padding:14px}
+.beach-weather-window .beach-weather{margin:0}
+html.post-stay .beach-weather-window{display:none!important}

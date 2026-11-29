@@ -23,7 +23,16 @@ const html=fs.readFileSync('prova-ingresso-20261125.html','utf8');
 assert(html.includes('<script src="offline-core.js"></script>'));
 assert(html.includes('<script src="offline-boot.js"></script>'));
 assert(/<script defer src="offline\.js(?:\?[^"]*)?"><\/script>/.test(html));
-for(const file of fs.readdirSync('.').filter(f=>/\.css$/.test(f))){const before=fs.readFileSync('prove/offline-20261128/'+file,'utf8'),after=fs.readFileSync(file,'utf8');if(file==='prova-ingresso-20261125.css')assert(after.startsWith(before),file);else assert.equal(after,before,file);}
+for(const file of fs.readdirSync('.').filter(f=>/\.css$/.test(f))){
+ const after=fs.readFileSync(file,'utf8');
+ if(file==='beach-weather.css'){assert.equal(after,fs.readFileSync('prove/meteo-20261128/'+file,'utf8'));continue;}
+ const before=fs.readFileSync('prove/offline-20261128/'+file,'utf8');
+ if(file==='prova-ingresso-20261125.css'){
+  // Only the explicitly approved room-name/plaque alignment changes the baseline prefix.
+  const normalized=after.replace('justify-content:space-between;gap:12px;margin:0 0 10px','gap:12px;margin:0 0 10px').replace('.room-identity-row>strong{order:-1;','.room-identity-row>strong{');
+  assert(normalized.startsWith(before),file);
+ }else assert.equal(after,before,file);
+}
 const source=fs.readFileSync(dir+'offline.js','utf8');const copy=vm.runInNewContext('('+source.split('const COPY=')[1].split(';\n const copy=')[0]+')');
 const langs=[...html.matchAll(/<option value="([a-z]+)"/g)].map(x=>x[1]);assert.deepEqual(Object.keys(copy).sort(),langs.sort());for(const entries of Object.values(copy))assert(entries.length===3&&entries.every(s=>s.length>10));
 console.log('PASS: shared page loads offline support, baseline styles preserved, all 12 languages have offline messages.');

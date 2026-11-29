@@ -274,3 +274,10 @@ Sotto la foto principale non mostrare la didascalia ripetuta numero/nome (es. 3 
 
 ## Galleria Perla — selezione autorizzata il 29 novembre 2026
 Alberto ha selezionato le foto 1 (IMG_9298.jpeg) e 6 (IMG_9292-Modifica.jpeg) del giro di revisione per la galleria della camera 4 Perla. Mostrare il richiamo discreto «Galleria» sovrapposto in basso a destra alla foto principale, senza occupare spazio verticale; aprire le due fotografie complete in una finestra separata con chiusura accessibile, preservando la posizione nella camera; conservare la foto principale approvata. Le due immagini originali sono locali, apribili dalla galleria e incluse offline. Applicare alle dodici lingue e alle guide singole/multiple contenenti Perla. Le altre foto del giro non sono autorizzate per la guida; in particolare 13 e 14 escluse.
+
+
+## Approvazioni definitive del 29 novembre 2026 — meteo e camere
+
+Alberto ha approvato il piccolo tasto Meteo e mare in fondo a Spiaggia e la finestra separata come parte della guida comune, non più soltanto della prova. Portare il modulo approvato nelle dodici lingue senza sostituire la guida corrente con la vecchia prova. La selezione di una fonte gratuita definitiva è rimandata: la fonte esistente resta provvisoria, nessun abbonamento è autorizzato. Questa autorizzazione supera il precedente rinvio dell’integrazione del tasto.
+
+Confermati anche il tasto Galleria piccolo e trasparente all’85% sulla foto di Perla e, per tutte le camere, numero/nome a sinistra con targhetta in legno all’estrema destra della stessa riga. Conservare le parti già approvate; intervenire soltanto sulle modifiche richieste. Quando Alberto approva l’applicazione di una modifica, integrarla nella guida comune e registrarne l’approvazione, preservando il recupero delle versioni precedenti.

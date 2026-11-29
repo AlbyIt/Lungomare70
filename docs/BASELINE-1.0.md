@@ -62,3 +62,10 @@ La Baseline 1.0 storica resta immutata e recuperabile. Nella guida corrente sono
 Questa autorizzazione sostituisce il precedente vincolo che confinava l’offline alla sola prova. La pagina deve essere aperta una prima volta con connessione e completare il salvataggio sul dispositivo; mappe, collegamenti esterni e nuovi dati richiedono la rete. Conservare i controlli delle fasi, la disattivazione dopo il check-out e l’isolamento dei dati tra guide personali. Rigenerare il pacchetto con `node scripts/build-offline.cjs .` dopo ogni aggiornamento dei file comuni.
 
 Aggiunta approvata nella stessa conversazione: Camera si apre con la fotografia principale dell’interno come primo contenuto scorrevole sotto il titolo fisso. Seguono targhetta, numero/nome e dotazioni; nessuna fotografia aggiuntiva del balcone in questa sezione. Per più camere una foto principale per ciascuna.
+
+
+## Approvazioni definitive del 29 novembre 2026 — meteo e camere
+
+Alberto ha approvato il piccolo tasto Meteo e mare in fondo a Spiaggia e la finestra separata come parte della guida comune, non più soltanto della prova. Portare il modulo approvato nelle dodici lingue senza sostituire la guida corrente con la vecchia prova. La selezione di una fonte gratuita definitiva è rimandata: la fonte esistente resta provvisoria, nessun abbonamento è autorizzato. Questa autorizzazione supera il precedente rinvio dell’integrazione del tasto.
+
+Confermati anche il tasto Galleria piccolo e trasparente all’85% sulla foto di Perla e, per tutte le camere, numero/nome a sinistra con targhetta in legno all’estrema destra della stessa riga. Conservare le parti già approvate; intervenire soltanto sulle modifiche richieste. Quando Alberto approva l’applicazione di una modifica, integrarla nella guida comune e registrarne l’approvazione, preservando il recupero delle versioni precedenti.
