@@ -301,3 +301,8 @@ Alberto ha approvato cinque fotografie originali singole: vista completa con arm
 ## Galleria Onda — selezione approvata il 29 novembre 2026
 
 Cinque fotografie approvate in questo ordine: IMG_9144-Modifica.jpg (letto e comodino), IMG_9250-Modifica.jpg (TV, finestra e quadro, senza pianta), IMG_9251.jpg (testate e quadro), IMG_9143.jpg (doccia e WC), IMG_9141.jpg (lavabo e specchio). Copie originali assets/onda-gallery-01.jpg fino a 05.jpg. Conservare foto principale, altre gallerie e grafica; stessa selezione nelle dodici lingue e guide con più camere.
+
+
+## Galleria Stella — selezione approvata il 29 novembre 2026
+
+Cinque foto approvate in ordine: Camera_1 letto.jpg (versione ritoccata approvata con portabiti bianco/grucce celesti, letto bianco, piedi argento, lampada ricostruita e dominante attenuata), IMG_9145-Modifica.jpg (balcone e mare), Camera_1 settimino.jpg (versione ritoccata con settimino, scrivania e sgabello), IMG_9248-Modifica.jpg (lavabo/pianta/specchio), IMG_9245.jpg (doccia/WC). Copie assets/stella-gallery-01.jpg fino a 05.jpg. Non alterare foto principale né altre gallerie. Stesse immagini e ordine in tutte le dodici lingue, guide singole e multiple, incluse offline.

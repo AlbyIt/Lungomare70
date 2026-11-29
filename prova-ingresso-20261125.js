@@ -1315,7 +1315,7 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
 // Shared gallery control for every room; only approved photographs are listed.
 (() => {
  const labels={it:['Galleria','Chiudi'],en:['Gallery','Close'],de:['Bildergalerie','Schließen'],fr:['Galerie','Fermer'],es:['Galería','Cerrar'],nl:['Fotogalerij','Sluiten'],pl:['Galeria','Zamknij'],ro:['Galerie','Închide'],cs:['Fotogalerie','Zavřít'],hu:['Galéria','Bezárás'],bg:['Галерия','Затвори'],ja:['フォトギャラリー','閉じる']};
- const roomPhotos={1:[],2:['assets/duna-gallery-01.jpg','assets/duna-gallery-02.jpg','assets/duna-gallery-03.jpg','assets/duna-gallery-04.jpg','assets/duna-gallery-05.jpg'],3:['assets/onda-gallery-01.jpg','assets/onda-gallery-02.jpg','assets/onda-gallery-03.jpg','assets/onda-gallery-04.jpg','assets/onda-gallery-05.jpg'],4:['assets/perla-gallery-01.jpg','assets/perla-gallery-06.jpg']};
+ const roomPhotos={1:['assets/stella-gallery-01.jpg','assets/stella-gallery-02.jpg','assets/stella-gallery-03.jpg','assets/stella-gallery-04.jpg','assets/stella-gallery-05.jpg'],2:['assets/duna-gallery-01.jpg','assets/duna-gallery-02.jpg','assets/duna-gallery-03.jpg','assets/duna-gallery-04.jpg','assets/duna-gallery-05.jpg'],3:['assets/onda-gallery-01.jpg','assets/onda-gallery-02.jpg','assets/onda-gallery-03.jpg','assets/onda-gallery-04.jpg','assets/onda-gallery-05.jpg'],4:['assets/perla-gallery-01.jpg','assets/perla-gallery-06.jpg']};
  let popup=null;
  function dismiss(){if(popup){if(popup.open)popup.close();popup.remove();popup=null;}}
  document.getElementById('detail').addEventListener('close',dismiss);
