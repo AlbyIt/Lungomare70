@@ -66,7 +66,7 @@
   // Re-read personal storage, not just a marker set before writes completed.
   let personal=false;try{personal=JSON.parse(localStorage.getItem(state.prefix+state.id))?.hash===state.hash;}catch{}
   if(result&&navigator.onLine)worker.postMessage({type:'WARM_IMAGES'});
-  if(result&&personal&&!announced){announced=true;document.documentElement.dataset.offlineReady='true';toast(0);}
+  if(result&&personal&&!announced){announced=true;document.documentElement.dataset.offlineReady='true';document.documentElement.dataset.offlineState='ready';toast(0);}
  }
  let updating=false;
  function activateWaiting(){
@@ -78,15 +78,16 @@
  function reloadUpdated(){const dialog=document.getElementById('detail');if(dialog?.open){dialog.addEventListener('close',reloadUpdated,{once:true});return;}location.reload();}
  navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(updating||hadController)reloadUpdated();else{hadController=true;checkReady(navigator.serviceWorker.controller);}});
  async function start(){
-  if(starting||!('serviceWorker' in navigator)||!isSecureContext)return;starting=true;
+  if(starting||!('serviceWorker' in navigator)||!isSecureContext)return;starting=true;document.documentElement.dataset.offlineState='starting';
   try{
    registration=await navigator.serviceWorker.register(new URL('sw.js',state.base),{scope:state.base,updateViaCache:'none'});
+   document.documentElement.dataset.offlineState='saving';
    registration.addEventListener('updatefound',()=>{const w=registration.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&registration.waiting)activateWaiting();});});
    if(registration.waiting)activateWaiting();
    if(navigator.onLine)registration.update().catch(()=>{});
    const ready=await navigator.serviceWorker.ready;await checkReady(ready.active);
    navigator.storage?.persist?.().catch(()=>{});
-  }catch{/* Unsupported/private/storage full: no false success message. */}finally{starting=false;}
+  }catch(error){document.documentElement.dataset.offlineState='unavailable';document.documentElement.dataset.offlineError=error.message;}finally{starting=false;}
  }
  start();
 })();

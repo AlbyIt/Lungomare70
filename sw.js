@@ -1,12 +1,13 @@
-// Package version: 034f4051c064f3ec50d7
+// Package version: 7a3ee3f74bc9c387764b
 'use strict';
-importScripts('./asset-manifest.js');
+importScripts('./asset-manifest.js?v=7a3ee3f74bc9c387764b');
 const PREFIX='l70-guide-',CACHE=PREFIX+L70_ASSETS.version;
 const optionalCache=CACHE+'-images';
 const optionalImages=new Set(L70_ASSETS.externalImages||[]);
 const base=new URL('./',self.location.href);
 const absolute=p=>new URL(p,base).href;
 const assets=new Map(L70_ASSETS.files.map(f=>[absolute(f.path),f]));
+const freshRequest=url=>{const fresh=new URL(url);fresh.searchParams.set('_l70_package',L70_ASSETS.version);return new Request(fresh,{cache:'reload',credentials:'same-origin'});};
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -16,7 +17,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const results=await Promise.allSettled(Array.from({length:4},async()=>{
    while(queue.length){
     const item=queue.shift(),url=absolute(item.path);
-    const response=await fetch(new Request(url,{cache:'reload',credentials:'same-origin'}));
+    const response=await fetch(freshRequest(url));
     if(!response.ok||response.type==='opaque')throw new Error('Incomplete offline package');
     const bytes=await response.clone().arrayBuffer();
     if(hex(await crypto.subtle.digest('SHA-256',bytes))!==item.sha256)throw new Error('Offline integrity mismatch');
@@ -60,7 +61,7 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(CACHE),cached=await cache.match(canonical);
   if(cached)return cached;
   // Repair an evicted asset only after checking its expected hash.
-  const response=await fetch(new Request(canonical,{cache:'reload'}));
+  const response=await fetch(freshRequest(canonical));
   if(response.ok&&hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))===assets.get(canonical).sha256){await cache.put(canonical,response.clone());return response;}
   return Response.error();
  })());
