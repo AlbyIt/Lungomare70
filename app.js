@@ -102,10 +102,9 @@ function renderBreakfastSection(index,lang){
  }[lang]||null;
  if(!copy)return;
  const body=document.querySelector('.dialog-body');
- const eyebrow=document.createElement('p');eyebrow.id='breakfast-eyebrow';eyebrow.textContent=copy[0];body.append(eyebrow);
  const hours=document.createElement('div');hours.id='breakfast-hours';
  hours.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>7:30 – 9:30</span>';body.append(hours);
- document.getElementById('detail-text').textContent=copy[1];
+ document.getElementById('detail-text').textContent=copy[1].replace(lang==='ja'?'。':'. ',lang==='ja'?'。\n':'.\n').replace('buffet:', 'buffet,');
  const signature=document.createElement('p');signature.id='breakfast-signature';signature.textContent='Cinzia & Alberto';body.append(signature);
 }
 
