@@ -1058,9 +1058,8 @@ function renderWoodGateInstructions(lang){
  const photoLabels=photoNames[lang]||photoNames.it;
  for(const [box,file,index] of [[gate,'ingresso-tastierino.jpg',0],[safe,'ingresso-cassaforte.jpg',1],[exit,'uscita-pulsante-mano-estate.png?v=20261128-exit-context1',2]]){
   if(!box||!panel.contains(box))continue;
-  const photo=document.createElement('a');photo.className='access-thumb access-thumb-'+index;
-  photo.href='assets/'+file;photo.target='_blank';photo.rel='noopener';
-  const image=document.createElement('img');image.src=photo.href;image.alt=photoLabels[index];
+  const photo=document.createElement('div');photo.className='access-thumb access-thumb-'+index;
+  const image=document.createElement('img');image.src='assets/'+file;image.alt=photoLabels[index];
   image.width=1152;image.height=1536;image.loading='lazy';image.decoding='async';photo.append(image);
   const code=box.querySelector('.access-code,.access-missing');
   if(code){const row=document.createElement('div');row.className='access-code-photo';code.before(row);row.append(code,photo);}
@@ -1129,15 +1128,15 @@ function renderWoodBidetPhotos(lang){
   const step=steps.children[index];
   if(!step||step.querySelector('.bidet-step-photo'))continue;
   step.classList.add('bidet-photo-step');
-  const photo=document.createElement('a');photo.className='bidet-step-photo';photo.href=new URL('assets/'+file,base).href;photo.target='_blank';photo.rel='noopener';
-  const image=document.createElement('img');image.src=photo.href;image.alt=label;image.width=1536;image.height=1152;image.decoding='async';
+  const photo=document.createElement('div');photo.className='bidet-step-photo';
+  const image=document.createElement('img');image.src=new URL('assets/'+file,base).href;image.alt=label;image.width=1536;image.height=1152;image.decoding='async';
   photo.append(image);step.prepend(photo);
  }
  let soap=panel.querySelector('.bidet-soap-note');
  if(!soap){soap=document.createElement('p');soap.className='bidet-soap-note';panel.append(soap);}
  soap.textContent=copy[0][woodKnownSolo(guest)?1:0];
- const photo=document.createElement('a');photo.className='bidet-step-photo';photo.href=new URL('assets/water-bidet-sapone-20261128.jpeg',base).href;photo.target='_blank';photo.rel='noopener';
- const image=document.createElement('img');image.src=photo.href;image.alt=copy[3];image.width=1536;image.height=1152;image.decoding='async';
+ const photo=document.createElement('div');photo.className='bidet-step-photo';
+ const image=document.createElement('img');image.src=new URL('assets/water-bidet-sapone-20261128.jpeg',base).href;image.alt=copy[3];image.width=1536;image.height=1152;image.decoding='async';
  photo.append(image);soap.prepend(photo);
 }
 (() => {
@@ -1174,8 +1173,8 @@ function renderWoodRoomPower(lang){
  for(const [title,text,file,alt] of [[copy[1],copy[guest.rooms?.length>1?7:2],'camera-prese-usb-20261128.jpeg',copy[5]],[copy[3],copy[4],'camera-lampada-usb-20261128.jpeg',copy[6]]]){
   const row=document.createElement('section');row.className='room-power-row';
   const heading=document.createElement('h4');heading.textContent=title;
-  const photo=document.createElement('a');photo.className='room-power-photo';photo.href=new URL('assets/'+file,base).href;photo.target='_blank';photo.rel='noopener';
-  const image=document.createElement('img');image.src=photo.href;image.alt=alt;image.width=1536;image.height=1152;image.decoding='async';photo.append(image);
+  const photo=document.createElement('div');photo.className='room-power-photo';
+  const image=document.createElement('img');image.src=new URL('assets/'+file,base).href;image.alt=alt;image.width=1536;image.height=1152;image.decoding='async';photo.append(image);
   const paragraph=document.createElement('p');paragraph.textContent=text;
   row.append(photo,heading,paragraph);body.append(row);
  }
