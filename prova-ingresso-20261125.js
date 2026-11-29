@@ -1312,33 +1312,37 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
 })();
 
 
-// Additional photographs selected by Alberto for Perla, opened over the room view.
+// Shared gallery control for every room; only approved photographs are listed.
 (() => {
  const labels={it:['Galleria','Chiudi'],en:['Gallery','Close'],de:['Bildergalerie','Schließen'],fr:['Galerie','Fermer'],es:['Galería','Cerrar'],nl:['Fotogalerij','Sluiten'],pl:['Galeria','Zamknij'],ro:['Galerie','Închide'],cs:['Fotogalerie','Zavřít'],hu:['Galéria','Bezárás'],bg:['Галерия','Затвори'],ja:['フォトギャラリー','閉じる']};
+ const roomPhotos={1:[],2:[],3:[],4:['assets/perla-gallery-01.jpg','assets/perla-gallery-06.jpg']};
  let popup=null;
  function dismiss(){if(popup){if(popup.open)popup.close();popup.remove();popup=null;}}
  document.getElementById('detail').addEventListener('close',dismiss);
  const previousOpen=openSection;
  openSection=function(index){
   dismiss();previousOpen(index);
-  if(index!==3||!guest||guest.invalid||!guest.rooms.includes(4))return;
+  if(index!==3||!guest||guest.invalid)return;
   const gallery=document.getElementById('detail-photos');
-  const figure=[...gallery.children].filter(el=>el.tagName==='FIGURE')[guest.rooms.indexOf(4)];
-  if(!figure)return;
+  const figures=[...gallery.children].filter(el=>el.tagName==='FIGURE');
   const copy=labels[selected]||labels.it;
+  guest.rooms.forEach((room,position)=>{
+  const figure=figures[position];if(!figure)return;
+  const identity=room+' · '+ROOM_NAMES[room-1];
   const button=document.createElement('button');button.type='button';button.className='room-gallery-button';button.setAttribute('aria-haspopup','dialog');
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4l2-2h4l2 2h4v14H4z"/><circle cx="12" cy="12" r="4"/></svg>';
   const label=document.createElement('span');label.textContent=copy[0];button.append(label);
   button.addEventListener('click',()=>{
    dismiss();popup=document.createElement('dialog');popup.className='room-gallery-dialog';popup.setAttribute('aria-labelledby','room-gallery-heading');
    const bar=document.createElement('div');bar.className='room-gallery-bar';
-   const heading=document.createElement('h2');heading.id='room-gallery-heading';heading.textContent=copy[0]+' · 4 · Perla';
+   const heading=document.createElement('h2');heading.id='room-gallery-heading';heading.textContent=copy[0]+' · '+identity;
    const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',copy[1]);close.addEventListener('click',dismiss);
    const photos=document.createElement('div');photos.className='room-gallery-images';
-   for(const number of ['01','06']){const img=document.createElement('img');img.src='assets/perla-gallery-'+number+'.jpg';img.alt='4 · Perla';photos.append(img);}
+   for(const source of roomPhotos[room]||[]){const img=document.createElement('img');img.src=source;img.alt=identity;photos.append(img);}
    bar.append(heading,close);popup.append(bar,photos);document.body.append(popup);
    popup.addEventListener('cancel',event=>{event.preventDefault();dismiss();});popup.showModal();
   });
   figure.classList.add('has-room-gallery');figure.append(button);
+  });
  };
 })();

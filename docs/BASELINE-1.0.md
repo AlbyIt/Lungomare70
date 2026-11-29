@@ -74,3 +74,8 @@ Confermati anche il tasto Galleria piccolo e trasparente all’85% sulla foto di
 ## Spiaggia: fotografie prima delle descrizioni — approvato il 29 novembre 2026
 
 In tutte le lingue mantenere i testi approvati: titolo Spiaggia libera, foto pertinente senza didascalia, descrizione; titolo Stabilimento balneare vicino, foto pertinente senza didascalia, descrizione Euro Beach; infine Ombrellone e lettini organizzati da noi e relativa descrizione. Conservare introduzione, immagini originali e dimensioni, collegamenti e tasto Meteo e mare in fondo.
+
+
+## Tasto Galleria per tutte le camere — approvato il 29 novembre 2026
+
+Estendere il tasto Galleria semitrasparente approvato a tutte e quattro le camere, nella stessa posizione in basso a destra sulla foto principale, senza cambiare lo stile. Ogni tasto apre la galleria della rispettiva camera, anche nelle guide con più camere. Per Stella, Duna e Onda la finestra resta per ora senza foto: Alberto le sceglierà in seguito. Conservare soltanto le due foto già autorizzate per Perla; non inventare né riutilizzare altre immagini. Stesso comportamento nelle dodici lingue e nei link esistenti.
