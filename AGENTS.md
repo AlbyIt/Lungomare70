@@ -268,3 +268,5 @@ Alberto ha approvato come definitive e vincolanti le seguenti estensioni della B
 ## Foto principale all’inizio della camera — approvato il 29 novembre 2026
 
 Nella sezione Camera lasciare fisso il titolo in legno e il pulsante di chiusura. Il primo contenuto scorrevole è una sola fotografia principale dell’interno della camera, quella già presente; subito dopo targhetta originale, numero/nome e dotazioni. Per la Stella non mostrare qui la foto aggiuntiva del balcone. Non modificare le fotografie originali, la loro dimensione o le altre sezioni. Per guide di più camere conservare una foto principale per ogni camera assegnata. Applicare a tutte le camere, lingue e link esistenti, rigenerando il pacchetto offline.
+
+Sotto la foto principale non mostrare la didascalia ripetuta numero/nome (es. 3 · Onda): restano la targhetta in legno e la riga identificativa successiva, come richiesto il 29 novembre 2026.

@@ -1,4 +1,4 @@
-// Package version: 0e4b0ef0c2fb0fa49bba
+// Package version: 034f4051c064f3ec50d7
 'use strict';
 importScripts('./asset-manifest.js');
 const PREFIX='l70-guide-',CACHE=PREFIX+L70_ASSETS.version;
