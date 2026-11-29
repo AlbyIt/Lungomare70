@@ -19,12 +19,13 @@ assert.notEqual(boot('https://example.test/prove/index.html?guida='+first.state.
 assert.equal(boot(first.url.href).state.id,first.state.id);
 assert(!boot('https://example.test/prove/index.html#'+guest.replace(/2026/g,'2020')).state.hash.includes('cancello'));
 console.log('PASS: per-guide storage, reopening, collision isolation, no last-guest fallback, expiry, Italian midnight/DST, all code aliases scrubbed.');
-const html=fs.readFileSync(dir+'index.html','utf8'),original=fs.readFileSync('prova-ingresso-20261125.html','utf8');
-const strip=html.replace('<script defer src="offline.js"></script>\n','').replace(/\n<script src="offline-core.js"><\/script>\n<script src="offline-boot.js"><\/script>\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Guida Lungomare 70">\n<link rel="apple-touch-icon" href="assets\/logo-ufficiale-lungomare70-20261124.png">/,'').replace('href="index.html"','href="prova-ingresso-20261125.html"');assert.equal(strip,original);
-for(const file of fs.readdirSync('.').filter(f=>/\.(js|css)$/.test(f)))assert(fs.readFileSync(dir+file).equals(fs.readFileSync(file)),file);
+// This historical trial is an immutable snapshot, not a copy of current production.
+const html=fs.readFileSync(dir+'index.html','utf8');
+const fixture=vm.runInNewContext(fs.readFileSync(dir+'asset-manifest.js','utf8')+'; self.L70_ASSETS',{self:{}});
+for(const item of fixture.files){const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync(dir+item.path)).digest('hex');assert.equal(digest,item.sha256,item.path);}
 const source=fs.readFileSync(dir+'offline.js','utf8');const copy=vm.runInNewContext('('+source.split('const COPY=')[1].split(';\n const copy=')[0]+')');
 const langs=[...html.matchAll(/<option value="([a-z]+)"/g)].map(x=>x[1]);assert.deepEqual(Object.keys(copy).sort(),langs.sort());for(const entries of Object.values(copy))assert(entries.length===3&&entries.every(s=>s.length>10));
-console.log('PASS: all baseline HTML/styles/scripts preserved, all 12 languages have the three new messages.');
+console.log('PASS: historical trial package integrity preserved; all 12 languages have offline messages.');
 async function worker(fail=false){
  const handlers={},cacheData=new Map([['l70-offline-trial-20261128-previous',new Map()],['other-app-cache',new Map()]]);let manifest;
  const caches={open:async name=>{if(!cacheData.has(name))cacheData.set(name,new Map());const data=cacheData.get(name);return {put:async(k,v)=>data.set(String(k),v),match:async k=>data.get(String(k))};},keys:async()=>[...cacheData.keys()],delete:async n=>cacheData.delete(n)};

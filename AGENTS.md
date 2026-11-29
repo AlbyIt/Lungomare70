@@ -250,3 +250,16 @@ Alberto ha autorizzato un riquadro elegante e compatto dentro Spiaggia con tempe
 ### Meteo apribile, non visibile dentro Spiaggia — correzione del 28 novembre 2026
 
 Il riquadro direttamente visibile è stato rifiutato da Alberto perché invasivo. Spiaggia deve restare identica alla Baseline, salvo un piccolo tasto «Meteo e mare» in fondo, dopo i contenuti e collegamenti esistenti. Il tasto apre una finestra separata; chiudendola si torna alla Spiaggia senza perdere la posizione. Non caricare dati meteo prima dell'apertura della finestra. Applicare nelle dodici lingue e mantenere separata la prova. Condizione per l'uso definitivo: individuare una fonte gratuita adatta anche all'uso del B&B; non proporre la soluzione corrente a pagamento come requisito accettato e non attivare abbonamenti. Per ora il fornitore presente serve esclusivamente alla valutazione della finestra.
+
+
+## Base approvata comune — autorizzazione definitiva del 29 novembre 2026
+
+Alberto ha approvato come definitive e vincolanti le seguenti estensioni della Baseline 1.0. Prevalgono sulle indicazioni storiche in conflitto; nessuna modifica successiva senza sua richiesta esplicita. Conservare il tag e il backup originali della Baseline 1.0.
+
+- Le miniature operative di tastierino, cassaforte, uscita, prese USB, lampade, water-bidet e sapone restano piccole nelle posizioni e dimensioni approvate. Non sono collegamenti e non si aprono al tocco.
+- In Camera, sia la voce completa del bagno con water-bidet sia Ricarica USB e luci regolabili si espandono nella stessa sezione, con la stessa freccia all’estrema destra. Il water-bidet non cambia più sezione. Conservare testi, due istruzioni, nota e tre foto.
+- La consultazione offline è approvata per la guida comune, inclusi i link personali già creati e salvati sulla Home. La prima apertura con Internet deve completare il salvataggio di pagina, script, stili, immagini locali e dati personali sul solo dispositivo prima della conferma. Mappe, siti esterni e aggiornamenti in tempo reale richiedono Internet. Non promettere la disponibilità di immagini esterne non salvate.
+- Mantenere una sola implementazione comune per le guide attive: non limitare le correzioni definitive a prove o nuovi link. Le prove storiche restano isolate; i dati personali nel frammento non cambiano centralmente.
+- Dopo modifiche ai file della guida eseguire `node scripts/build-offline.cjs .` per rigenerare versione, digest e pacchetto offline; verificare `node tests/offline-production.test.cjs` e i test temporali richiesti. Pubblicare insieme file modificati, worker e manifest. Gli aggiornamenti attendono la chiusura di una sezione aperta.
+- Una pagina già aperta prima dell’introduzione del controllo aggiornamenti può richiedere una prima ricarica: non dichiarare di aver aggiornato da remoto la memoria dell’iPhone. La vecchia icona resta valida.
+- Applicare tutto alle dodici lingue e a tutte le camere, conservando singolare/plurale e le fasi del soggiorno. Segnalare ad Alberto differenze funzionali o incoerenze rilevanti e proporre le correzioni prima di introdurre cambiamenti non richiesti.

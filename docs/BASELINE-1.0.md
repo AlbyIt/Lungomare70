@@ -53,3 +53,10 @@ Home: esperimenti isolati in `prove/home-20261127/`, manifest e istruzioni per p
 ## Controlli obbligatori
 
 Confrontare digest degli originali, script e CSS; verificare tutte le fasi, confini 13:00 e 22:00, mezzanotte e ora legale, una/più persone e camere, lingue e sezioni, foto complete/compatte, pulizie, check-out e Home. Eseguire `node tests/daily-alerts.test.cjs` e i test pertinenti. Nessuna pubblicazione definitiva offline prima di collaudo reale e approvazione di Alberto. Migliorare senza alterare ciò che è già stato approvato.
+
+
+## Estensioni definitive autorizzate il 29 novembre 2026
+
+La Baseline 1.0 storica resta immutata e recuperabile. Nella guida corrente sono approvati come nuova base vincolante: miniature operative senza apertura al tocco; water-bidet e USB/luci entrambi espandibili dentro la camera; consultazione offline nella pagina comune con conferma soltanto dopo il salvataggio completo. Sono modifiche generali per tutte le lingue e per i collegamenti personali esistenti. Nessuna ulteriore modifica senza richiesta esplicita di Alberto.
+
+Questa autorizzazione sostituisce il precedente vincolo che confinava l’offline alla sola prova. La pagina deve essere aperta una prima volta con connessione e completare il salvataggio sul dispositivo; mappe, collegamenti esterni e nuovi dati richiedono la rete. Conservare i controlli delle fasi, la disattivazione dopo il check-out e l’isolamento dei dati tra guide personali. Rigenerare il pacchetto con `node scripts/build-offline.cjs .` dopo ogni aggiornamento dei file comuni.

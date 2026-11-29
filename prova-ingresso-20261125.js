@@ -1263,6 +1263,7 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
  const runningVersion=new URL(runningScript.src).searchParams.get('v');
  let checking=false,lastCheck=0;
  async function checkGuideUpdate(){
+  if(navigator.serviceWorker?.controller)return;
   if(checking||document.visibilityState==='hidden'||!navigator.onLine||Date.now()-lastCheck<15000)return;
   checking=true;lastCheck=Date.now();
   try{

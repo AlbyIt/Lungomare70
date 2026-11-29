@@ -1,9 +1,11 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const root=process.argv[2]||'prove/offline-20261128';
+const root=process.argv[2]||'.';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);}
-const files=walk(root).filter(p=>!['sw.js','asset-manifest.js','VERIFICHE.md'].includes(path.basename(p))).map(p=>({path:path.relative(root,p).split(path.sep).join('/'),sha256:sha(fs.readFileSync(p))})).sort((a,b)=>a.path.localeCompare(b.path));
+const production=root==='.';
+const candidates=production?[...fs.readdirSync('.').filter(p=>/\.(js|css)$/.test(p)),...walk('assets'),'index.html','prova-ingresso-20261125.html','prova-legno-20261125.html','anteprima-mare-20261123.html']:walk(root);
+const files=candidates.filter(p=>!['sw.js','asset-manifest.js','VERIFICHE.md'].includes(path.basename(p))).map(p=>({path:path.relative(root,p).split(path.sep).join('/'),sha256:sha(fs.readFileSync(p))})).sort((a,b)=>a.path.localeCompare(b.path));
 const externalImages=[...new Set(['local-guide-color-icons-20261123.js','stay-events.js'].flatMap(p=>fs.readFileSync(p,'utf8').match(/https?:[^\s"'<>]+/g)||[]).filter(u=>/\.(jpg|jpeg|png|webp)(\?|$)/i.test(u)))];
 const workerPath=root+'/sw.js',workerSource=fs.readFileSync(workerPath,'utf8').replace(/^\/\/ Package version:.*\n/m,'');
 const version=sha(JSON.stringify(files)+workerSource).slice(0,20);
