@@ -23,10 +23,11 @@ for(const lang of langs)for(const rooms of [[1],[2],[3],[4],[1,2,3,4],[4,2]]){
   const button=figure.children[0];assert.equal(button.className,'room-gallery-button');assert(button.children[0].textContent);
   button.events.click();assert.equal(body.children.length,1);
   const popup=body.children[0];assert(popup.open);assert(popup.children[0].children[0].textContent.endsWith(room+' · '+context.ROOM_NAMES[room-1]));
-  assert.equal(popup.children[1].children.length,room===4?2:0);
+  assert.equal(popup.children[1].children.length,room===2?5:room===4?2:0);
+  if(room===2)assert.deepEqual(popup.children[1].children.map(img=>img.src),Array.from({length:5},(_,i)=>'assets/duna-gallery-0'+(i+1)+'.jpg'));
   if(room===4)assert.deepEqual(popup.children[1].children.map(img=>img.src),['assets/perla-gallery-01.jpg','assets/perla-gallery-06.jpg']);
   popup.children[0].children[1].events.click();assert.equal(body.children.length,0);
  });
  detail.events.close();assert.equal(body.children.length,0);
 }
-console.log('PASS: gallery launchers and correct titles for all 4 rooms in all 12 languages; empty galleries for rooms 1–3; approved Perla photos retained; multi-room association and accessible close.');
+console.log('PASS: gallery launchers and correct titles for all 4 rooms in all 12 languages; approved five-photo Duna gallery; empty galleries for rooms 1 and 3; approved Perla photos retained; multi-room association and accessible close.');

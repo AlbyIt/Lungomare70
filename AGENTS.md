@@ -291,3 +291,8 @@ In tutte le lingue mantenere i testi approvati: titolo Spiaggia libera, foto per
 ## Tasto Galleria per tutte le camere — approvato il 29 novembre 2026
 
 Estendere il tasto Galleria semitrasparente approvato a tutte e quattro le camere, nella stessa posizione in basso a destra sulla foto principale, senza cambiare lo stile. Ogni tasto apre la galleria della rispettiva camera, anche nelle guide con più camere. Per Stella, Duna e Onda la finestra resta per ora senza foto: Alberto le sceglierà in seguito. Conservare soltanto le due foto già autorizzate per Perla; non inventare né riutilizzare altre immagini. Stesso comportamento nelle dodici lingue e nei link esistenti.
+
+
+## Galleria Duna — selezione approvata il 29 novembre 2026
+
+Alberto ha approvato cinque fotografie originali singole: vista completa con armadio/frigorifero/scrivania (58B3069F), frontale dei due letti (6619BEAC), dettaglio comodino fra i letti (001C2149), dettaglio specchio/lampada (80EA7AB2), bagno ordinato senza persone con lavabo, WC e doccia riflessa (IMG_9301). Ordine assets/duna-gallery-01.jpg fino a 05.jpg. Non usare il collage né le foto alternative. Conservare foto principale e controllo Galleria; selezione condivisa nelle dodici lingue e nelle guide con una o più camere.
