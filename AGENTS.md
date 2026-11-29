@@ -263,3 +263,8 @@ Alberto ha approvato come definitive e vincolanti le seguenti estensioni della B
 - Dopo modifiche ai file della guida eseguire `node scripts/build-offline.cjs .` per rigenerare versione, digest e pacchetto offline; verificare `node tests/offline-production.test.cjs` e i test temporali richiesti. Pubblicare insieme file modificati, worker e manifest. Gli aggiornamenti attendono la chiusura di una sezione aperta.
 - Una pagina già aperta prima dell’introduzione del controllo aggiornamenti può richiedere una prima ricarica: non dichiarare di aver aggiornato da remoto la memoria dell’iPhone. La vecchia icona resta valida.
 - Applicare tutto alle dodici lingue e a tutte le camere, conservando singolare/plurale e le fasi del soggiorno. Segnalare ad Alberto differenze funzionali o incoerenze rilevanti e proporre le correzioni prima di introdurre cambiamenti non richiesti.
+
+
+## Foto principale all’inizio della camera — approvato il 29 novembre 2026
+
+Nella sezione Camera lasciare fisso il titolo in legno e il pulsante di chiusura. Il primo contenuto scorrevole è una sola fotografia principale dell’interno della camera, quella già presente; subito dopo targhetta originale, numero/nome e dotazioni. Per la Stella non mostrare qui la foto aggiuntiva del balcone. Non modificare le fotografie originali, la loro dimensione o le altre sezioni. Per guide di più camere conservare una foto principale per ogni camera assegnata. Applicare a tutte le camere, lingue e link esistenti, rigenerando il pacchetto offline.

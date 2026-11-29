@@ -282,3 +282,6 @@ html.wood-preview .room-power-photo:focus-visible{outline:3px solid #185873;outl
 html.wood-preview #room-amenities .room-bidet-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;max-width:100%;font-weight:inherit;text-align:start}
 html.wood-preview #room-amenities .room-bidet-link>span{flex:1;min-width:0;white-space:normal}
 html.wood-preview #room-amenities .room-bidet-chevron{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* Main room photograph is the first scrolling content under the fixed title. */
+html.wood-preview #detail-photos.room-leading-photos{margin-top:0;margin-bottom:24px}

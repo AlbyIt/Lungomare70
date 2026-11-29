@@ -1291,3 +1291,22 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkGuideUpdate();});
  setInterval(checkGuideUpdate,60000);
 })();
+
+
+// Lead each room section with its existing main photograph, before the room sign.
+(() => {
+ const previousOpen=openSection;
+ openSection=function(index){
+  const gallery=document.getElementById('detail-photos');
+  if(gallery?.classList.contains('room-leading-photos')){
+   gallery.classList.remove('room-leading-photos');
+   document.getElementById('detail-links').after(gallery);
+  }
+  previousOpen(index);
+  if(index!==3||!guest||guest.invalid)return;
+  // A single room has only its main interior photo; multi-room guides keep one per room.
+  if(guest.rooms.length===1)for(const extra of [...gallery.children].slice(1))extra.remove();
+  gallery.classList.add('room-leading-photos');
+  document.querySelector('.dialog-body').prepend(gallery);
+ };
+})();
