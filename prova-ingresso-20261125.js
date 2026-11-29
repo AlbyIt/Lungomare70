@@ -1113,14 +1113,13 @@ function renderWoodDailyAlerts(lang){
 
 // Shared original photographs explain the bidet and intimate-wash dispenser in every room.
 const WOOD_BIDET_DETAILS={"it":[["Accanto al WC trovate un dispenser di sapone intimo.","Accanto al WC trovi un dispenser di sapone intimo."],"Comando a parete del water-bidet","Getto d’acqua integrato nel WC","Dispenser del sapone intimo"],"en":[["Next to the toilet, you will find a dispenser of intimate wash.","Next to the toilet, you will find a dispenser of intimate wash."],"Wall-mounted bidet toilet control","Water jet built into the toilet","Intimate wash dispenser"],"de":[["Neben dem WC findet ihr einen Spender mit Intimwaschlotion.","Neben dem WC findest du einen Spender mit Intimwaschlotion."],"Wandregler für die Bidetfunktion","Im WC integrierter Wasserstrahl","Spender mit Intimwaschlotion"],"fr":[["À côté des WC, vous trouverez un distributeur de savon intime.","À côté des WC, tu trouveras un distributeur de savon intime."],"Commande murale du WC-bidet","Jet d’eau intégré aux WC","Distributeur de savon intime"],"es":[["Junto al WC encontraréis un dispensador de jabón íntimo.","Junto al WC encontrarás un dispensador de jabón íntimo."],"Mando de pared del WC-bidé","Chorro de agua integrado en el WC","Dispensador de jabón íntimo"],"nl":[["Naast het toilet vinden jullie een dispenser met intieme wasgel.","Naast het toilet vind je een dispenser met intieme wasgel."],"Wandbediening van het bidettoilet","Waterstraal in de toiletpot","Dispenser met intieme wasgel"],"pl":[["Obok WC znajdziecie dozownik płynu do higieny intymnej.","Obok WC znajdziesz dozownik płynu do higieny intymnej."],"Ścienny regulator WC z bidetem","Strumień wody wbudowany w muszlę WC","Dozownik płynu do higieny intymnej"],"ro":[["Lângă WC găsiți un dozator cu săpun intim.","Lângă WC găsești un dozator cu săpun intim."],"Comanda de pe perete a WC-ului cu bideu","Jetul de apă integrat în WC","Dozator de săpun intim"],"cs":[["Vedle WC najdete dávkovač mýdla pro intimní hygienu.","Vedle WC najdeš dávkovač mýdla pro intimní hygienu."],"Nástěnný ovladač WC s bidetem","Vodní tryska zabudovaná ve WC","Dávkovač mýdla pro intimní hygienu"],"hu":[["A WC mellett intim mosakodószer-adagolót találtok.","A WC mellett intim mosakodószer-adagolót találsz."],"A bidéfunkciós WC fali szabályozója","A WC-be épített vízsugár","Intim mosakodószer-adagoló"],"bg":[["До тоалетната ще намерите дозатор с интимен сапун.","До тоалетната ще намериш дозатор с интимен сапун."],"Стенен регулатор на тоалетната с биде","Водна струя, вградена в тоалетната","Дозатор с интимен сапун"],"ja":[["トイレの横にデリケートゾーン用ソープのディスペンサーがあります。","トイレの横にデリケートゾーン用ソープのディスペンサーがあります。"],"ビデ機能の壁付け操作レバー","便器内に組み込まれた洗浄ノズル","デリケートゾーン用ソープのディスペンサー"]};
-function renderWoodBidetPhotos(lang){
- const panel=document.getElementById('area-content');
+function renderWoodBidetPhotos(lang,panel=document.getElementById('area-content'),clearGallery=true){
  const steps=panel?.querySelector('.bidet-steps');
  if(!steps)return;
  // Keep only the two approved instructions in every language.
  for(const step of [...steps.children].slice(2))step.remove();
  // Replace any older generic bathroom gallery: show only the two selected details.
- document.getElementById('detail-photos').replaceChildren();
+ if(clearGallery)document.getElementById('detail-photos').replaceChildren();
  const copy=WOOD_BIDET_DETAILS[lang]||WOOD_BIDET_DETAILS.it;
  const script=document.querySelector('script[src*="prova-ingresso-20261125.js"]');
  const base=script?.src||location.href;
@@ -1148,6 +1147,7 @@ function renderWoodBidetPhotos(lang){
 // One compact room-amenity disclosure, with the same verified features in every language.
 const WOOD_ROOM_POWER={"it":["Ricarica USB e luci regolabili","Prese USB-A e USB-C","Prese USB-A e USB-C disponibili in vari punti della camera per ricaricare telefoni e altri dispositivi.","Lampade da comodino","Anche alla base delle lampade da comodino è presente una presa USB-A. Le lampade hanno intensità luminosa regolabile.","Prese USB-A e USB-C a parete","Lampada da comodino con presa USB-A","Prese USB-A e USB-C disponibili in vari punti delle camere per ricaricare telefoni e altri dispositivi."],"en":["USB charging and dimmable lights","USB-A and USB-C ports","USB-A and USB-C ports are available at various points in the room for charging phones and other devices.","Bedside lamps","There is also a USB-A port in the base of each bedside lamp. The lamps have adjustable brightness.","Wall-mounted USB-A and USB-C ports","Bedside lamp with a USB-A port","USB-A and USB-C ports are available at various points in the rooms for charging phones and other devices."],"de":["USB-Ladeanschlüsse und dimmbare Lampen","USB-A- und USB-C-Anschlüsse","An verschiedenen Stellen im Zimmer stehen USB-A- und USB-C-Anschlüsse zum Laden von Handys und anderen Geräten zur Verfügung.","Nachttischlampen","Auch am Fuß der Nachttischlampen befindet sich ein USB-A-Anschluss. Die Helligkeit der Lampen ist einstellbar.","USB-A- und USB-C-Wandanschlüsse","Nachttischlampe mit USB-A-Anschluss","An verschiedenen Stellen in den Zimmern stehen USB-A- und USB-C-Anschlüsse zum Laden von Handys und anderen Geräten zur Verfügung."],"fr":["Recharge USB et éclairage réglable","Ports USB-A et USB-C","Des ports USB-A et USB-C sont disponibles à différents endroits de la chambre pour recharger les téléphones et autres appareils.","Lampes de chevet","La base des lampes de chevet comporte également un port USB-A. Leur intensité lumineuse est réglable.","Ports USB-A et USB-C muraux","Lampe de chevet avec port USB-A","Des ports USB-A et USB-C sont disponibles à différents endroits des chambres pour recharger les téléphones et autres appareils."],"es":["Carga USB y luces regulables","Puertos USB-A y USB-C","Hay puertos USB-A y USB-C en varios puntos de la habitación para cargar teléfonos y otros dispositivos.","Lámparas de mesilla","La base de las lámparas de mesilla también dispone de un puerto USB-A. La intensidad de la luz es regulable.","Puertos USB-A y USB-C en la pared","Lámpara de mesilla con puerto USB-A","Hay puertos USB-A y USB-C en varios puntos de las habitaciones para cargar teléfonos y otros dispositivos."],"nl":["USB-oplaadpunten en dimbare lampen","USB-A- en USB-C-poorten","Op verschillende plekken in de kamer zijn USB-A- en USB-C-poorten beschikbaar om telefoons en andere apparaten op te laden.","Bedlampjes","Ook in de voet van de bedlampjes zit een USB-A-poort. De lichtsterkte van de lampjes is instelbaar.","USB-A- en USB-C-poorten aan de muur","Bedlampje met USB-A-poort","Op verschillende plekken in de kamers zijn USB-A- en USB-C-poorten beschikbaar om telefoons en andere apparaten op te laden."],"pl":["Ładowanie USB i regulowane lampki","Porty USB-A i USB-C","W różnych miejscach pokoju dostępne są porty USB-A i USB-C do ładowania telefonów i innych urządzeń.","Lampki nocne","W podstawie lampek nocnych znajduje się również port USB-A. Jasność lampek jest regulowana.","Porty USB-A i USB-C na ścianie","Lampka nocna z portem USB-A","W różnych miejscach pokoi dostępne są porty USB-A i USB-C do ładowania telefonów i innych urządzeń."],"ro":["Încărcare USB și lumini reglabile","Porturi USB-A și USB-C","În diferite locuri din cameră sunt disponibile porturi USB-A și USB-C pentru încărcarea telefoanelor și a altor dispozitive.","Lămpi de noptieră","La baza lămpilor de noptieră se găsește și un port USB-A. Intensitatea luminii este reglabilă.","Porturi USB-A și USB-C pe perete","Lampă de noptieră cu port USB-A","În diferite locuri din camere sunt disponibile porturi USB-A și USB-C pentru încărcarea telefoanelor și a altor dispozitive."],"cs":["USB nabíjení a stmívatelné lampičky","Porty USB-A a USB-C","Na různých místech v pokoji jsou k dispozici porty USB-A a USB-C pro nabíjení telefonů a dalších zařízení.","Noční lampičky","Také v základně nočních lampiček je port USB-A. Jas lampiček je nastavitelný.","Nástěnné porty USB-A a USB-C","Noční lampička s portem USB-A","Na různých místech v pokojích jsou k dispozici porty USB-A a USB-C pro nabíjení telefonů a dalších zařízení."],"hu":["USB-töltés és szabályozható lámpák","USB-A- és USB-C-csatlakozók","A szoba több pontján USB-A- és USB-C-csatlakozók állnak rendelkezésre telefonok és más készülékek töltéséhez.","Éjjeliszekrény-lámpák","Az éjjeliszekrény-lámpák talpán is található USB-A-csatlakozó. A lámpák fényereje szabályozható.","Fali USB-A- és USB-C-csatlakozók","Éjjeliszekrény-lámpa USB-A-csatlakozóval","A szobák több pontján USB-A- és USB-C-csatlakozók állnak rendelkezésre telefonok és más készülékek töltéséhez."],"bg":["USB зареждане и регулируеми лампи","USB-A и USB-C портове","На различни места в стаята има USB-A и USB-C портове за зареждане на телефони и други устройства.","Нощни лампи","В основата на нощните лампи също има USB-A порт. Яркостта на лампите се регулира.","USB-A и USB-C портове на стената","Нощна лампа с USB-A порт","На различни места в стаите има USB-A и USB-C портове за зареждане на телефони и други устройства."],"ja":["USB充電と調光できるライト","USB-A・USB-Cポート","お部屋の各所に、スマートフォンなどの機器を充電できるUSB-A・USB-Cポートがあります。","ベッドサイドランプ","ベッドサイドランプの台座にもUSB-Aポートがあります。ランプの明るさは調節できます。","壁付けのUSB-A・USB-Cポート","USB-Aポート付きベッドサイドランプ","各お部屋の各所に、スマートフォンなどの機器を充電できるUSB-A・USB-Cポートがあります。"]};
 let woodRoomPowerOpen=false;
+let woodRoomBidetOpen=false;
 function renderWoodRoomPower(lang){
  const list=document.querySelector('#room-amenities .room-amenities-list');
  if(!list)return;
@@ -1159,14 +1159,27 @@ function renderWoodRoomPower(lang){
  const label=document.createElement('span');label.textContent=copy[0];
  const chevron=document.createElementNS('http://www.w3.org/2000/svg','svg');chevron.setAttribute('viewBox','0 0 16 16');chevron.setAttribute('aria-hidden','true');chevron.setAttribute('focusable','false');chevron.innerHTML='<path d="m5 3 5 5-5 5"/>';
  summary.append(label,chevron);
- // Use the same disclosure cue on the existing water-bidet link in the room list.
+ // Both room instructions expand in place with the same summary and arrow.
  const bidet=list.querySelector('.inline-bidet-link');
- if(bidet&&!bidet.querySelector('.room-bidet-chevron')){
+ if(bidet){
   const row=bidet.closest('li');
+  const disclosure=document.createElement('details');
+  disclosure.className='room-power-details room-bidet-details';
+  disclosure.open=woodRoomBidetOpen;
+  const heading=document.createElement('summary');
   const text=document.createElement('span');text.textContent=row.textContent;
-  const arrow=chevron.cloneNode(true);arrow.classList.add('room-bidet-chevron');
-  bidet.replaceChildren(text,arrow);bidet.classList.add('room-bidet-link');bidet.setAttribute('aria-haspopup','dialog');
-  row.replaceChildren(bidet);
+  heading.append(text,chevron.cloneNode(true));
+  const instructions=document.createElement('div');instructions.className='room-power-body room-bidet-body';
+  const intro=document.createElement('p');intro.textContent=AREA_UI[lang].bathIntro;
+  const steps=document.createElement('ol');steps.className='bidet-steps';
+  for(const instruction of AREA_UI[lang].bathSteps.slice(0,2)){
+   const step=document.createElement('li');step.textContent=instruction;steps.append(step);
+  }
+  instructions.append(intro,steps);
+  renderWoodBidetPhotos(lang,instructions,false);
+  disclosure.append(heading,instructions);
+  disclosure.addEventListener('toggle',()=>{if(disclosure.isConnected)woodRoomBidetOpen=disclosure.open;});
+  row.replaceChildren(disclosure);
  }
  const body=document.createElement('div');body.className='room-power-body';
  const base=document.querySelector('script[src*="prova-ingresso-20261125.js"]')?.src||location.href;
@@ -1238,4 +1251,42 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
    if(!inserted)text.append(document.createTextNode('\n\n'+copy.bags));
   }
  };
+})();
+
+
+// Refresh a restored Home-screen guide when the published script version changes.
+// The original icon and every personal URL parameter remain valid.
+(() => {
+ const scriptName='prova-ingresso-20261125.js';
+ const runningScript=document.querySelector('script[src*="'+scriptName+'"]');
+ if(!runningScript)return;
+ const runningVersion=new URL(runningScript.src).searchParams.get('v');
+ let checking=false,lastCheck=0;
+ async function checkGuideUpdate(){
+  if(checking||document.visibilityState==='hidden'||!navigator.onLine||Date.now()-lastCheck<15000)return;
+  checking=true;lastCheck=Date.now();
+  try{
+   const request=new URL(location.href);request.hash='';
+   request.searchParams.set('_guide_check',String(Date.now()));
+   const response=await fetch(request,{cache:'no-store'});
+   if(!response.ok)return;
+   const page=new DOMParser().parseFromString(await response.text(),'text/html');
+   const published=page.querySelector('script[src*="'+scriptName+'"]');
+   if(!published)return;
+   const publishedVersion=new URL(published.getAttribute('src'),response.url).searchParams.get('v');
+   if(publishedVersion&&publishedVersion!==runningVersion){
+    const updated=new URL(location.href);
+    if(updated.searchParams.get('_guide_update')===publishedVersion)return;
+    updated.searchParams.set('_guide_update',publishedVersion);
+    location.replace(updated.href);
+   }
+  }catch(error){
+   // Keep the personal guide usable when the network is unavailable.
+  }finally{checking=false;}
+ }
+ window.addEventListener('pageshow',checkGuideUpdate);
+ window.addEventListener('focus',checkGuideUpdate);
+ window.addEventListener('online',checkGuideUpdate);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkGuideUpdate();});
+ setInterval(checkGuideUpdate,60000);
 })();
