@@ -296,3 +296,8 @@ Estendere il tasto Galleria semitrasparente approvato a tutte e quattro le camer
 ## Galleria Duna — selezione approvata il 29 novembre 2026
 
 Alberto ha approvato cinque fotografie originali singole: vista completa con armadio/frigorifero/scrivania (58B3069F), frontale dei due letti (6619BEAC), dettaglio comodino fra i letti (001C2149), dettaglio specchio/lampada (80EA7AB2), bagno ordinato senza persone con lavabo, WC e doccia riflessa (IMG_9301). Ordine assets/duna-gallery-01.jpg fino a 05.jpg. Non usare il collage né le foto alternative. Conservare foto principale e controllo Galleria; selezione condivisa nelle dodici lingue e nelle guide con una o più camere.
+
+
+## Galleria Onda — selezione approvata il 29 novembre 2026
+
+Cinque fotografie approvate in questo ordine: IMG_9144-Modifica.jpg (letto e comodino), IMG_9250-Modifica.jpg (TV, finestra e quadro, senza pianta), IMG_9251.jpg (testate e quadro), IMG_9143.jpg (doccia e WC), IMG_9141.jpg (lavabo e specchio). Copie originali assets/onda-gallery-01.jpg fino a 05.jpg. Conservare foto principale, altre gallerie e grafica; stessa selezione nelle dodici lingue e guide con più camere.
