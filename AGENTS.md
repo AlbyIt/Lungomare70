@@ -270,3 +270,7 @@ Alberto ha approvato come definitive e vincolanti le seguenti estensioni della B
 Nella sezione Camera lasciare fisso il titolo in legno e il pulsante di chiusura. Il primo contenuto scorrevole è una sola fotografia principale dell’interno della camera, quella già presente; subito dopo targhetta originale, numero/nome e dotazioni. Per la Stella non mostrare qui la foto aggiuntiva del balcone. Non modificare le fotografie originali, la loro dimensione o le altre sezioni. Per guide di più camere conservare una foto principale per ogni camera assegnata. Applicare a tutte le camere, lingue e link esistenti, rigenerando il pacchetto offline.
 
 Sotto la foto principale non mostrare la didascalia ripetuta numero/nome (es. 3 · Onda): restano la targhetta in legno e la riga identificativa successiva, come richiesto il 29 novembre 2026.
+
+
+## Galleria Perla — selezione autorizzata il 29 novembre 2026
+Alberto ha selezionato le foto 1 (IMG_9298.jpeg) e 6 (IMG_9292-Modifica.jpeg) del giro di revisione per la galleria della camera 4 Perla. Mostrare il richiamo discreto «Galleria» sotto la foto principale; conservare la foto principale approvata. Le due immagini originali sono locali, apribili dalla galleria e incluse offline. Applicare alle dodici lingue e alle guide singole/multiple contenenti Perla. Le altre foto del giro non sono autorizzate per la guida; in particolare 13 e 14 escluse.

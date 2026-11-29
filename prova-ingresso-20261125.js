@@ -1310,3 +1310,26 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
   document.querySelector('.dialog-body').prepend(gallery);
  };
 })();
+
+
+// Additional photographs selected by Alberto for Perla; preserve the leading photo.
+(() => {
+ const labels={it:'Galleria',en:'Gallery',de:'Bildergalerie',fr:'Galerie',es:'Galería',nl:'Fotogalerij',pl:'Galeria',ro:'Galerie',cs:'Fotogalerie',hu:'Galéria',bg:'Галерия',ja:'フォトギャラリー'};
+ const previousOpen=openSection;
+ openSection=function(index){
+  previousOpen(index);
+  if(index!==3||!guest||guest.invalid||!guest.rooms.includes(4))return;
+  const gallery=document.getElementById('detail-photos');
+  const figure=[...gallery.children].filter(el=>el.tagName==='FIGURE')[guest.rooms.indexOf(4)];
+  if(!figure)return;
+  const details=document.createElement('details');details.className='room-extra-gallery';
+  const summary=document.createElement('summary');summary.textContent=labels[selected]||labels.it;
+  const grid=document.createElement('div');grid.className='room-extra-gallery-grid';
+  for(const number of ['01','06']){
+   const link=document.createElement('a');link.href='assets/perla-gallery-'+number+'.jpg';link.target='_blank';link.rel='noopener';
+   const img=document.createElement('img');img.src='assets/perla-gallery-'+number+'-thumb.jpg';img.alt='4 · Perla';img.loading='lazy';img.width=280;img.height=210;
+   link.append(img);grid.append(link);
+  }
+  details.append(summary,grid);figure.after(details);
+ };
+})();
