@@ -69,3 +69,8 @@ Aggiunta approvata nella stessa conversazione: Camera si apre con la fotografia 
 Alberto ha approvato il piccolo tasto Meteo e mare in fondo a Spiaggia e la finestra separata come parte della guida comune, non più soltanto della prova. Portare il modulo approvato nelle dodici lingue senza sostituire la guida corrente con la vecchia prova. La selezione di una fonte gratuita definitiva è rimandata: la fonte esistente resta provvisoria, nessun abbonamento è autorizzato. Questa autorizzazione supera il precedente rinvio dell’integrazione del tasto.
 
 Confermati anche il tasto Galleria piccolo e trasparente all’85% sulla foto di Perla e, per tutte le camere, numero/nome a sinistra con targhetta in legno all’estrema destra della stessa riga. Conservare le parti già approvate; intervenire soltanto sulle modifiche richieste. Quando Alberto approva l’applicazione di una modifica, integrarla nella guida comune e registrarne l’approvazione, preservando il recupero delle versioni precedenti.
+
+
+## Spiaggia: fotografie prima delle descrizioni — approvato il 29 novembre 2026
+
+In tutte le lingue mantenere i testi approvati: titolo Spiaggia libera, foto pertinente senza didascalia, descrizione; titolo Stabilimento balneare vicino, foto pertinente senza didascalia, descrizione Euro Beach; infine Ombrellone e lettini organizzati da noi e relativa descrizione. Conservare introduzione, immagini originali e dimensioni, collegamenti e tasto Meteo e mare in fondo.
