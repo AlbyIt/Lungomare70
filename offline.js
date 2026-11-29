@@ -74,6 +74,16 @@
   const dialog=document.getElementById('detail');if(dialog?.open){dialog.addEventListener('close',activateWaiting,{once:true});return;}
   updating=true;registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
  }
+ navigator.serviceWorker?.addEventListener('message',event=>{
+  if(event.data?.type==='L70_OFFLINE_PROGRESS'){
+   document.documentElement.dataset.offlineProgress=event.data.completed+'/'+event.data.total;
+  }
+  if(event.data?.type==='L70_OFFLINE_ERROR'){
+   document.documentElement.dataset.offlineState='retry';
+   document.documentElement.dataset.offlineError=event.data.message;
+   starting=false;setTimeout(start,30000);
+  }
+ });
  let hadController=Boolean(navigator.serviceWorker?.controller);
  function reloadUpdated(){const dialog=document.getElementById('detail');if(dialog?.open){dialog.addEventListener('close',reloadUpdated,{once:true});return;}location.reload();}
  navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(updating||hadController)reloadUpdated();else{hadController=true;checkReady(navigator.serviceWorker.controller);}});

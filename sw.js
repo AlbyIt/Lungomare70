@@ -1,6 +1,6 @@
-// Package version: 7a3ee3f74bc9c387764b
+// Package version: c16af8b689dfc8be5cc7
 'use strict';
-importScripts('./asset-manifest.js?v=7a3ee3f74bc9c387764b');
+importScripts('./asset-manifest.js?v=c16af8b689dfc8be5cc7');
 const PREFIX='l70-guide-',CACHE=PREFIX+L70_ASSETS.version;
 const optionalCache=CACHE+'-images';
 const optionalImages=new Set(L70_ASSETS.externalImages||[]);
@@ -8,24 +8,25 @@ const base=new URL('./',self.location.href);
 const absolute=p=>new URL(p,base).href;
 const assets=new Map(L70_ASSETS.files.map(f=>[absolute(f.path),f]));
 const freshRequest=url=>{const fresh=new URL(url);fresh.searchParams.set('_l70_package',L70_ASSETS.version);return new Request(fresh,{cache:'reload',credentials:'same-origin'});};
+const report=async data=>{for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage(data);};
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
   // Bounded concurrency; installation only succeeds when EVERY local file is saved.
-  const queue=[...L70_ASSETS.files];
+  const queue=[...L70_ASSETS.files];let completed=0;
   const results=await Promise.allSettled(Array.from({length:4},async()=>{
    while(queue.length){
     const item=queue.shift(),url=absolute(item.path);
     const response=await fetch(freshRequest(url));
-    if(!response.ok||response.type==='opaque')throw new Error('Incomplete offline package');
+    if(!response.ok||response.type==='opaque')throw new Error('Offline asset unavailable: '+item.path);
     const bytes=await response.clone().arrayBuffer();
-    if(hex(await crypto.subtle.digest('SHA-256',bytes))!==item.sha256)throw new Error('Offline integrity mismatch');
-    await cache.put(url,response);
+    if(hex(await crypto.subtle.digest('SHA-256',bytes))!==item.sha256)throw new Error('Offline integrity mismatch: '+item.path);
+    await cache.put(url,response);completed++;await report({type:'L70_OFFLINE_PROGRESS',completed,total:L70_ASSETS.files.length});
    }
   }));
-  if(results.some(r=>r.status==='rejected'))throw new Error('Incomplete offline package');
- }catch(error){await caches.delete(CACHE);throw error;}
+  const failure=results.find(r=>r.status==='rejected');if(failure)throw failure.reason;
+ }catch(error){await caches.delete(CACHE);await report({type:'L70_OFFLINE_ERROR',message:error.message});throw error;}
  // Waiting updates are activated by a page once its open section is closed.
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

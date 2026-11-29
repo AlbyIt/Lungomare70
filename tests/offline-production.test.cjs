@@ -30,7 +30,7 @@ console.log('PASS: shared page loads offline support, baseline styles preserved,
 async function worker(fail=false){
  const handlers={},cacheData=new Map([['l70-guide-previous',new Map()],['other-app-cache',new Map()]]);let manifest;
  const caches={open:async name=>{if(!cacheData.has(name))cacheData.set(name,new Map());const data=cacheData.get(name);return {put:async(k,v)=>data.set(String(k),v),match:async k=>data.get(String(k))};},keys:async()=>[...cacheData.keys()],delete:async n=>cacheData.delete(n)};
- const self={location:{href:'https://example.test/trial/sw.js'},addEventListener:(k,v)=>handlers[k]=v,clients:{claim:async()=>{}},skipWaiting:()=>{}};
+ const self={location:{href:'https://example.test/trial/sw.js'},addEventListener:(k,v)=>handlers[k]=v,clients:{claim:async()=>{},matchAll:async()=>[]},skipWaiting:()=>{}};
  const ctx=vm.createContext({self,URL,Request,Response,crypto:webcrypto,caches,fetch:async request=>{if(fail) return new Response('wrong');return new Response(fs.readFileSync(dir+new URL(request.url).pathname.replace('/trial/','')));},importScripts:()=>{vm.runInContext(fs.readFileSync(dir+'asset-manifest.js','utf8'),ctx);ctx.L70_ASSETS=self.L70_ASSETS;}});
  vm.runInContext(fs.readFileSync(dir+'sw.js','utf8'),ctx);manifest=self.L70_ASSETS;
  let pending;handlers.install({waitUntil:p=>pending=p});
