@@ -311,3 +311,8 @@ Cinque foto approvate in ordine: Camera_1 letto.jpg (versione ritoccata approvat
 ## Spiaggia senza mappa Euro Beach — 29 novembre 2026
 
 Su richiesta di Alberto eliminare il collegamento Google Maps di Euro Beach in fondo a Spiaggia, in tutte le dodici lingue. Conservare testi, fotografie, ordine e tasto Meteo e mare.
+
+
+## Immagine Colazione — approvata il 29 novembre 2026
+
+Sostituire la foto buffet nella guida comune con assets/colazione-dolce-salato-20261129.jpg, immagine illustrativa generata e approvata da Alberto: tovaglietta celeste, tazza alta bianco/celeste con cappuccino, cornetto, succo, pane/formaggio/prosciutto. Preservare impaginazione, testo, orari e firma. Stessa immagine in tutte le dodici lingue e inclusa offline; testi alternativi aggiornati a colazione dolce e salata. Conservare originale buffet nel repository.
