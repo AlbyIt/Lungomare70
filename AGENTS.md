@@ -306,3 +306,8 @@ Cinque fotografie approvate in questo ordine: IMG_9144-Modifica.jpg (letto e com
 ## Galleria Stella — selezione approvata il 29 novembre 2026
 
 Cinque foto approvate in ordine: Camera_1 letto.jpg (versione ritoccata approvata con portabiti bianco/grucce celesti, letto bianco, piedi argento, lampada ricostruita e dominante attenuata), IMG_9145-Modifica.jpg (balcone e mare), Camera_1 settimino.jpg (versione ritoccata con settimino, scrivania e sgabello), IMG_9248-Modifica.jpg (lavabo/pianta/specchio), IMG_9245.jpg (doccia/WC). Copie assets/stella-gallery-01.jpg fino a 05.jpg. Non alterare foto principale né altre gallerie. Stesse immagini e ordine in tutte le dodici lingue, guide singole e multiple, incluse offline.
+
+
+## Spiaggia senza mappa Euro Beach — 29 novembre 2026
+
+Su richiesta di Alberto eliminare il collegamento Google Maps di Euro Beach in fondo a Spiaggia, in tutte le dodici lingue. Conservare testi, fotografie, ordine e tasto Meteo e mare.
