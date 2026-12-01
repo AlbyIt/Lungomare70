@@ -54,3 +54,5 @@ https://routing.openstreetmap.de/routed-foot/route/v1/driving/13.289504,43.67693
 Questi valori sostituiscono le precedenti note di distanza non calcolata. Non sono tempi di percorrenza né un’attestazione della sicurezza del percorso pedonale.
 
 Correzione operativa richiesta da Alberto: Taverna dei Guelfi va raggiunta in auto. Usare il percorso OSRM routed-car: 9936,3 metri, visualizzati ≈ 9,9 km, con Google Maps impostato in modalità driving. Il precedente valore pedonale di 10044,2 metri è superato. Acqua Salata resta 2957 metri.
+
+Nota finale Dove mangiare aggiornata su richiesta di Alberto (1 dicembre 2026): «Distanze approssimative da Lungomare 70. Apri la mappa per le indicazioni aggiornate.» Tradotta nelle dodici lingue, senza riferimenti al traffico. Modifica limitata a Dove mangiare.
