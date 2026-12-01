@@ -52,3 +52,5 @@ Routing OSRM routed-foot verificato:
 https://routing.openstreetmap.de/routed-foot/route/v1/driving/13.289504,43.676933;13.3204020,43.6626369?overview=false
 https://routing.openstreetmap.de/routed-foot/route/v1/driving/13.289504,43.676933;13.1964489,43.7009328?overview=false
 Questi valori sostituiscono le precedenti note di distanza non calcolata. Non sono tempi di percorrenza né un’attestazione della sicurezza del percorso pedonale.
+
+Correzione operativa richiesta da Alberto: Taverna dei Guelfi va raggiunta in auto. Usare il percorso OSRM routed-car: 9936,3 metri, visualizzati ≈ 9,9 km, con Google Maps impostato in modalità driving. Il precedente valore pedonale di 10044,2 metri è superato. Acqua Salata resta 2957 metri.
