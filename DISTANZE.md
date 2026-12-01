@@ -31,3 +31,11 @@ Foto dell'ambiente verificata visivamente e salvata in assets/restaurants/sloppy
 Fonte scheda e foto: https://www.tripadvisor.it/Restaurant_Review-g194914-d8547232-Reviews-Sloppy_Joe-Senigallia_Province_of_Ancona_Marche.html
 Immagine: https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/b8/b2/21/sloppy-joe.jpg?h=-1&s=1&w=800
 Recapito 071 698451 da Restaurant Guru/Wanderlog; recapito mobile 338 8645959 dalla scheda Tripadvisor gestita dal locale. Orari non inseriti perché le fonti non concordano; invitare a contattare il locale.
+
+## Acqua Salata — 1 dicembre 2026
+
+Aggiunta richiesta da Alberto nella guida comune, con descrizione equivalente nelle dodici lingue, collegamento alla mappa e telefono 071 9199654. Indirizzo verificato nei metadati del tour del locale: Via Lungomare 128, Marina di Montemarciano (AN).
+Fonte: https://www.aegpromosystem.com/virtual/acquasalata/
+Foto originale del locale, verificata visivamente e salvata in assets/restaurants/acqua-salata.jpg: https://www.aegpromosystem.com/virtual/acquasalata/socialThumbnail.jpg . Credito Acqua Salata · AEG PromoSystem; inclusa nel pacchetto offline.
+Telefono e cucina di pesce riscontrati anche nel pubbliredazionale del locale: https://www.senigallianotizie.it/1327597353/una-serata-di-sapori-e-tradizioni-al-ristorante-acqua-salata-di-marina-di-montemarciano . Nessun orario, distanza o convenzione inseriti senza verifica. Distanza non calcolata: il collegamento Maps cerca il locale per nome e indirizzo.
+Registrazione dopo le traduzioni posizionali storiche per evitare che sovrascrivano la nuova descrizione.

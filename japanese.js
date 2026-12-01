@@ -122,3 +122,28 @@ function japaneseDate(date){
  const weekday=new Intl.DateTimeFormat('ja',{timeZone:'Europe/Rome',weekday:'long'}).format(date);
  return day+'（'+weekday+'）';
 }
+
+// Register this shared listing after the legacy positional translations above.
+// Requested by Alberto on 1 December 2026; no guest offer has been confirmed.
+AREA_PLACES.food.push({
+ name:'Acqua Salata · Beach & Restaurant',
+ address:'Via Lungomare 128, Marina di Montemarciano (AN)',
+ query:'Acqua Salata Beach Restaurant Via Lungomare 128 Marina di Montemarciano',
+ source:'https://www.aegpromosystem.com/virtual/acquasalata/',
+ description:{
+  it:'Ristorante sul mare a Marina di Montemarciano, con cucina di pesce.',
+  en:'Seafront restaurant in Marina di Montemarciano serving seafood.',
+  de:'Restaurant am Meer in Marina di Montemarciano mit Fischgerichten.',
+  fr:'Restaurant en bord de mer à Marina di Montemarciano, avec une cuisine de poisson.',
+  es:'Restaurante junto al mar en Marina di Montemarciano, con cocina de pescado.',
+  nl:'Restaurant aan zee in Marina di Montemarciano met visgerechten.',
+  pl:'Restauracja nad morzem w Marina di Montemarciano, serwująca dania rybne.',
+  ro:'Restaurant pe malul mării în Marina di Montemarciano, cu preparate din pește.',
+  cs:'Restaurace u moře v Marina di Montemarciano s rybími pokrmy.',
+  hu:'Tengerparti étterem Marina di Montemarcianóban, halételekkel.',
+  bg:'Ресторант край морето в Марина ди Монтемарчано с рибни ястия.',
+  ja:'Marina di Montemarciano の海辺にある、魚料理を提供するレストランです。'
+ },
+ extraLinks:[{label:Object.fromEntries(['it','en','de','fr','es','nl','pl','ro','cs','hu','bg','ja'].map(lang=>[lang,'071 9199654'])),url:'tel:+390719199654'}]
+});
+PLACE_PREVIEW.food.push({meters:null,coords:null,mode:'driving',photo:'assets/restaurants/acqua-salata.jpg',credit:'Acqua Salata · AEG PromoSystem',sourceUrl:'https://www.aegpromosystem.com/virtual/acquasalata/'});
