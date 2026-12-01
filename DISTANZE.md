@@ -41,3 +41,14 @@ Telefono e cucina di pesce riscontrati anche nel pubbliredazionale del locale: h
 Registrazione dopo le traduzioni posizionali storiche per evitare che sovrascrivano la nuova descrizione.
 
 Correzione foto richiesta da Alberto il 1 dicembre 2026: sostituita la copertina del tour 360° con una fotografia normale dell’interno, senza simboli sovrapposti, verificata visivamente. Fonte: https://karmanitalia.it/en/project/acqua-salata-restaurant-marina-di-montemarciano-an-italy/ . Immagine: https://karmanitalia.it/wp-content/uploads/2025/02/acqua-salata-main-1024x576.jpg . Fotografo: Eugenio Gibertini; progetto Studio Floriana Rinaldi. Stessa fotografia in tutte le lingue, scheda e miniatura, inclusa offline.
+
+## Distanze Acqua Salata e Taverna dei Guelfi — 1 dicembre 2026
+
+Calcolate su richiesta di Alberto e visibili accanto al nome nell’elenco chiuso Dove mangiare, con lo stesso arrotondamento e ordinamento degli altri locali. Distanze indicative del percorso a piedi, non in linea d’aria, in tutte le dodici lingue.
+Origine confermata: 13.289504,43.676933. Destinazioni da Nominatim/OpenStreetMap, cercate per nome e comune: Acqua Salata, way 712503156, 13.3204020,43.6626369; Taverna dei Guelfi, way 310562664, 13.1964489,43.7009328.
+- Acqua Salata: 2957 metri, visualizzati ≈ 3 km (secondo il formato della lingua).
+- Taverna dei Guelfi: 10044,2 metri, visualizzati ≈ 10 km.
+Routing OSRM routed-foot verificato:
+https://routing.openstreetmap.de/routed-foot/route/v1/driving/13.289504,43.676933;13.3204020,43.6626369?overview=false
+https://routing.openstreetmap.de/routed-foot/route/v1/driving/13.289504,43.676933;13.1964489,43.7009328?overview=false
+Questi valori sostituiscono le precedenti note di distanza non calcolata. Non sono tempi di percorrenza né un’attestazione della sicurezza del percorso pedonale.

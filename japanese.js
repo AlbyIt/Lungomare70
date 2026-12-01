@@ -146,4 +146,4 @@ AREA_PLACES.food.push({
  },
  extraLinks:[{label:Object.fromEntries(['it','en','de','fr','es','nl','pl','ro','cs','hu','bg','ja'].map(lang=>[lang,'071 9199654'])),url:'tel:+390719199654'}]
 });
-PLACE_PREVIEW.food.push({meters:null,coords:null,mode:'driving',photo:'assets/restaurants/acqua-salata.jpg',credit:'Eugenio Gibertini · Karman',sourceUrl:'https://karmanitalia.it/en/project/acqua-salata-restaurant-marina-di-montemarciano-an-italy/'});
+PLACE_PREVIEW.food.push({meters:2957,coords:[13.3204020,43.6626369],mode:'walking',photo:'assets/restaurants/acqua-salata.jpg',credit:'Eugenio Gibertini · Karman',sourceUrl:'https://karmanitalia.it/en/project/acqua-salata-restaurant-marina-di-montemarciano-an-italy/'});
