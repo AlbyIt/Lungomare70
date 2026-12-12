@@ -317,3 +317,11 @@ html.wood-preview #area-content .visit-stop>summary::-webkit-details-marker{disp
 html.wood-preview #area-content .visit-stop>summary::after{content:'+';text-align:center}
 html.wood-preview #area-content .visit-stop[open]>summary::after{content:'−'}
 html.wood-preview #area-content .visit-stop-body{padding:0 12px 12px}
+
+/* Chevron indicators and small thumbnails for grouped sightseeing points. */
+html.wood-preview #area-content .visit-place>summary::after,html.wood-preview #area-content .visit-stop>summary::after{content:'';display:block;width:8px;height:8px;align-self:center;justify-self:center;border-right:2px solid #557d91;border-bottom:2px solid #557d91;transform:rotate(45deg);transition:transform .15s ease}
+html.wood-preview #area-content .visit-place[open]>summary::after,html.wood-preview #area-content .visit-stop[open]>summary::after{content:'';transform:rotate(225deg)}
+html.wood-preview #area-content .visit-stop>summary.with-photo{grid-template-columns:52px minmax(0,1fr) 36px 12px}
+html.wood-preview #area-content .visit-stop-thumbnail{width:52px;height:44px;object-fit:cover;border-radius:6px;display:block}
+html.wood-preview #area-content .visit-stop-credit{font-size:.7rem;opacity:.8;margin:.5rem 0 0}
+@media(max-width:600px){html.wood-preview #area-content .visit-stop>summary.with-photo{grid-template-columns:44px minmax(0,1fr) 36px 12px;gap:6px}html.wood-preview #area-content .visit-stop-thumbnail{width:44px;height:38px}}
