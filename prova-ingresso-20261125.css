@@ -472,3 +472,6 @@ html.wood-preview .coastal-signature>.photo-credits-link{display:block;margin:10
 #photo-credits-dialog .photo-credits-list{padding:16px;}
 #photo-credits-dialog .photo-credits-list h3{margin:16px 0 8px;font-size:1rem;}
 #photo-credits-dialog .photo-credits-list p{font-size:.84rem;line-height:1.55;margin:5px 0 10px;overflow-wrap:anywhere;}
+
+/* Very discreet legal link inside Contacts only; phone-size touch target retained. */
+html.wood-preview #detail .photo-credits-link{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:5px 8px;min-height:28px;border:0;background:transparent;color:inherit;opacity:.65;font-size:.67rem;font-weight:400;text-decoration:underline;text-underline-offset:2px;box-shadow:none;cursor:pointer;}

@@ -210,6 +210,7 @@ function openSection(index) {
  if(index===0){const address=document.getElementById('detail-text');const map=document.getElementById('detail-links');if(address && map && map.firstElementChild)address.insertAdjacentElement('afterend',map);}
  if(!dialog.open){detailTitle.tabIndex=-1;detailTitle.style.outline='none';dialog.showModal();detailTitle.focus({preventScroll:true});document.body.classList.add('modal-open');dialog.scrollTop=0;}
  if(index===9)renderStayEventVisitReturn(selected);
+ window.L70SyncLegalNotes?.();
 }
 function googleMapsLogo(){return "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"google-maps-logo\" viewBox=\"0 0 256 367\" aria-hidden=\"true\" style=\"width:24px;height:24px;min-width:24px;stroke:none;flex-shrink:0;vertical-align:middle\"><path fill=\"#34a853\" d=\"M70.585 271.865a371 371 0 0 1 28.911 42.642c7.374 13.982 10.448 23.463 15.837 40.31c3.305 9.308 6.292 12.086 12.714 12.086c6.998 0 10.173-4.726 12.626-12.035c5.094-15.91 9.091-28.052 15.397-39.525c12.374-22.15 27.75-41.833 42.858-60.75c4.09-5.354 30.534-36.545 42.439-61.156c0 0 14.632-27.035 14.632-64.792c0-35.318-14.43-59.813-14.43-59.813l-41.545 11.126l-25.23 66.451l-6.242 9.163l-1.248 1.66l-1.66 2.078l-2.914 3.319l-4.164 4.163l-22.467 18.304l-56.17 32.432z\"/><path fill=\"#fbbc04\" d=\"M12.612 188.892c13.709 31.313 40.145 58.839 58.031 82.995l95.001-112.534s-13.384 17.504-37.662 17.504c-27.043 0-48.89-21.595-48.89-48.825c0-18.673 11.234-31.501 11.234-31.501l-64.489 17.28z\"/><path fill=\"#4285f4\" d=\"M166.705 5.787c31.552 10.173 58.558 31.53 74.893 63.023l-75.925 90.478s11.234-13.06 11.234-31.617c0-27.864-23.463-48.68-48.81-48.68c-23.969 0-37.735 17.475-37.735 17.475v-57z\"/><path fill=\"#1a73e8\" d=\"M30.015 45.765C48.86 23.218 82.02 0 127.736 0c22.18 0 38.89 5.823 38.89 5.823L90.29 96.516H36.205z\"/><path fill=\"#ea4335\" d=\"M12.612 188.892S0 164.194 0 128.414c0-33.817 13.146-63.377 30.015-82.649l60.318 50.759z\"/></svg>";}
 function addLink(parent,label,href,external=false){if(typeof href!=='string'||!href.trim())return;const a=document.createElement('a');a.textContent=label;a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer';}if(/(?:google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)/i.test(href)){a.setAttribute('aria-label',label);a.title=label;a.classList.add('google-maps-link');const icon=document.createElement('span');icon.style.cssText='display:inline-flex;align-items:center;vertical-align:middle;margin-right:.35em;';icon.innerHTML=googleMapsLogo();a.prepend(icon);}const contactType=href.startsWith('tel:')?'phone':href.startsWith('mailto:')?'mail':null;if(contactType){a.classList.add('compact-contact-link');a.setAttribute('aria-label',label);if(contactType==='phone'){const number=String(label||'').match(/\+?\d[\d\s().-]*\d/)?.[0]?.trim();a.textContent=number||href.slice(4);if(number&&href.startsWith('tel:+39')&&!number.startsWith('+39')&&href.slice(7).replace(/\D/g,'')===number.replace(/\D/g,''))a.textContent='+39 '+number;a.title=String(label||a.textContent);}const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML=contactType==='phone'?'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 18.5 18.5 0 0 1-8-2.8 18 18 0 0 1-5.5-5.5A18.5 18.5 0 0 1 3.5 5.6 2 2 0 0 1 5.5 3.4h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.5 2.1l-1.3 1.3a14.5 14.5 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5c1 .3 2 .6 3 .7a2 2 0 0 1 1.7 2Z"/>':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>';a.prepend(icon);}parent.append(a);}
@@ -226,6 +227,7 @@ render();
 
 /* Photo attributions stay available in one footer link, rather than under each photo. */
 (function(){
+ const legalLabels={it:'Note legali',en:'Legal notices',de:'Rechtliche Hinweise',fr:'Mentions légales',es:'Aviso legal',nl:'Juridische informatie',pl:'Informacje prawne',ro:'Note legale',cs:'Právní informace',hu:'Jogi tudnivalók',bg:'Правни бележки',ja:'法的情報'};
  const creditLabels={it:'Crediti fotografici',en:'Photo credits',de:'Bildnachweise',fr:'Crédits photos',es:'Créditos fotográficos',nl:'Fotocredits',pl:'Źródła zdjęć',ro:'Credite foto',cs:'Fotografické zdroje',hu:'Fotók forrásai',bg:'Фото кредити',ja:'写真の出典'};
  const collectPhotoCredits=()=>{
   const entries=[],seen=new Set();
@@ -250,13 +252,14 @@ render();
   return entries;
  };
  function setup(){
-  const footer=document.querySelector('.coastal-signature');if(!footer||document.getElementById('photo-credits-link')||!collectPhotoCredits().length)return;
+  const footer=document.querySelector('.coastal-signature');if(!footer||document.getElementById('photo-credits-dialog')||!collectPhotoCredits().length)return;
   const button=document.createElement('button');button.type='button';button.id='photo-credits-link';button.className='photo-credits-link';
   const popup=document.createElement('dialog');popup.id='photo-credits-dialog';popup.setAttribute('aria-labelledby','photo-credits-title');
   const bar=document.createElement('div');bar.className='dialog-bar';const heading=document.createElement('h2');heading.id='photo-credits-title';const close=document.createElement('button');close.type='button';close.textContent='×';bar.append(heading,close);
-  const list=document.createElement('div');list.className='dialog-body photo-credits-list';popup.append(bar,list);document.body.append(popup);footer.append(button);
+  const list=document.createElement('div');list.className='dialog-body photo-credits-list';popup.append(bar,list);document.body.append(popup);
+  window.L70SyncLegalNotes=()=>{const body=document.querySelector('#detail .dialog-body');if(activeSection===11&&body){if(button.parentElement!==body)body.append(button);}else button.remove();};
   const title=()=>creditLabels[selected]||creditLabels.en;
-  const refreshTitle=()=>{button.textContent=title();heading.textContent=title();close.setAttribute('aria-label',GUIDE[selected]?.close||'Close');};
+  const refreshTitle=()=>{button.textContent=legalLabels[selected]||legalLabels.en;heading.textContent=title();close.setAttribute('aria-label',GUIDE[selected]?.close||'Close');};
   const link=(parent,label,url)=>{if(!url){parent.append(String(label));return;}const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);};
   button.addEventListener('click',()=>{refreshTitle();list.replaceChildren();let current;const sectionLabels={visit:AREA_UI[selected]?.visit||'Places',food:AREA_UI[selected]?.food||'Restaurants',services:AREA_UI[selected]?.services||'Useful services',events:GUIDE[selected]?.labels?.[16]||({it:'Eventi e spettacoli',en:'Events'})[selected]||'Events'};
    const entries=collectPhotoCredits();for(const section of ['visit','food','services','events'])for(const entry of entries.filter(e=>e.section===section)){if(current!==section){current=section;const h=document.createElement('h3');h.textContent=sectionLabels[section];list.append(h);}
@@ -267,7 +270,7 @@ render();
   });
   close.addEventListener('click',()=>popup.close());
   refreshTitle();document.getElementById('language')?.addEventListener('change',refreshTitle);window.addEventListener('hashchange',refreshTitle);
-  document.documentElement.classList.add('photo-credits-ready');
+  document.documentElement.classList.add('photo-credits-ready');window.L70SyncLegalNotes();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
