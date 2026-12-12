@@ -488,3 +488,6 @@ html.wood-preview #detail #area-content .service-place a[href^="tel:"]:active,ht
 html.wood-preview #area-content .service-name-row{display:flex;align-items:center;gap:8px;min-width:0;}
 html.wood-preview #area-content .service-name-row>span:first-child{margin-right:0!important;flex-shrink:0;}
 html.wood-preview #area-content .service-name-row>.service-name-text{min-width:0;flex:1;overflow-wrap:normal;line-height:1.3;}
+
+/* Keep meaningful restaurant name phrases together when a title wraps. */
+html.wood-preview #area-content .food-natural-name>.food-name-group{display:inline-block;max-width:100%;vertical-align:baseline;white-space:normal;overflow-wrap:normal;word-break:normal;}
