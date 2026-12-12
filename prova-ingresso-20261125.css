@@ -368,8 +368,8 @@ html.wood-preview #area-content .visit-place[open] .visit-stop-list{margin-botto
 html.wood-preview #area-content .visit-villages.visit-with-thumbnail>summary{grid-template-columns:72px minmax(0,1fr) 12px!important}
 html.wood-preview #area-content .visit-villages .visit-stop>summary.with-photo{grid-template-columns:64px minmax(0,1fr) auto 12px;min-height:76px}
 html.wood-preview #area-content .visit-villages .visit-stop-thumbnail{width:64px;height:52px}
-html.wood-preview #area-content .visit-villages .village-detail-photo{margin:0 0 10px}
-html.wood-preview #area-content .visit-villages .village-detail-photo img{width:100%;height:auto;border-radius:8px;display:block}
+html.wood-preview #area-content .visit-detail-photo{margin:0 0 10px}
+html.wood-preview #area-content .visit-detail-photo img{width:100%;height:auto;border-radius:8px;display:block}
 @media(max-width:600px){html.wood-preview #area-content .visit-villages.visit-with-thumbnail>summary{grid-template-columns:64px minmax(0,1fr) 12px!important}}
 
 /* A quiet, language-independent count for expandable sightseeing groups. */
