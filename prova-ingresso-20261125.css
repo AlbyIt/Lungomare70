@@ -454,3 +454,10 @@ html.wood-preview #area-content .food-place:not([open]) .food-header-map{display
 html.wood-preview #area-content .food-place[open] .food-header-map{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;padding:3px;background:#fff!important;border:1px solid #d5c6b5;border-radius:8px;}
 html.wood-preview #area-content .food-header-map .google-maps-logo{width:20px!important;height:20px!important;min-width:20px!important;}
 html.wood-preview #area-content .food-place>.place-expanded>.place-tripadvisor{margin:.4em 0 .65em!important;}
+
+/* Match the restaurant map placement in other expandable sections. */
+html.wood-preview #stay-events .stay-event-disclosure:not([open]) .stay-event-header-map{display:none!important;}
+html.wood-preview #stay-events .stay-event-disclosure[open]:has(.stay-event-header-map)>.stay-event-summary{grid-template-columns:40px minmax(0,1fr) 32px 12px;}
+html.wood-preview #stay-events .stay-event-disclosure[open]>.stay-event-summary::after{grid-column:4;grid-row:1;}
+html.wood-preview #stay-events .stay-event-header-map{display:inline-flex!important;align-items:center;justify-content:center;grid-column:3;grid-row:1;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;padding:3px;background:#fff;border:1px solid #d5c6b5;border-radius:8px;}
+html.wood-preview #stay-events .stay-event-header-map .google-maps-logo{width:20px!important;height:20px!important;min-width:20px!important;}

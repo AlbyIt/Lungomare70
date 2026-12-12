@@ -490,6 +490,7 @@ function decorateHouseRules(){
     const line=document.createElement('span');line.className=className;line.textContent=text;copy.append(line);
    }
    summary.append(thumbnail,copy);
+   const map=article.querySelector('.stay-event-map');if(map){map.classList.add('stay-event-header-map');map.addEventListener('click',e=>e.stopPropagation());summary.append(map);}
    const expanded=document.createElement('div');expanded.className='place-expanded';
    heading.remove();dateLine.remove();venue.remove();
    expanded.append(...article.childNodes);row.append(summary,expanded);
