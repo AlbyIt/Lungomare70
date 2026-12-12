@@ -222,3 +222,52 @@ dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open'
 if(guest && !guest.invalid && Object.hasOwn(GUIDE,guest.lang)) selected=guest.lang;
 window.addEventListener('hashchange',()=>{guest=readPersonalLink(location.hash);if(guest && !guest.invalid && Object.hasOwn(GUIDE,guest.lang))selected=guest.lang;if(dialog.open)dialog.close();render();});
 render();
+
+
+/* Photo attributions stay available in one footer link, rather than under each photo. */
+(function(){
+ const creditLabels={it:'Crediti fotografici',en:'Photo credits',de:'Bildnachweise',fr:'Crédits photos',es:'Créditos fotográficos',nl:'Fotocredits',pl:'Źródła zdjęć',ro:'Credite foto',cs:'Fotografické zdroje',hu:'Fotók forrásai',bg:'Фото кредити',ja:'写真の出典'};
+ const collectPhotoCredits=()=>{
+  const entries=[],seen=new Set();
+  const add=(section,title,asset,defaultSource)=>{
+   if(!asset||!asset.photo&&!asset.image||!asset.credit)return;
+   const photo=asset.photo||asset.image;
+   const source=asset.creditUrl||asset.sourceUrl||asset.imageSource||(/^https?:\/\//i.test(photo)?photo:null)||defaultSource;
+   const key=[section,title,photo,asset.credit].join('|');if(seen.has(key))return;seen.add(key);
+   entries.push({section,title,credit:asset.credit,source,license:asset.license||((asset.licenseUrl||'').includes('/3.0/')?'CC BY-SA 3.0':asset.licenseUrl?'CC BY-SA 4.0':null),licenseUrl:asset.licenseUrl});
+  };
+  const walk=(section,title,asset,defaultSource)=>{
+   if(!asset)return;add(section,title,asset,defaultSource);
+   for(const secondary of [...(asset.secondaryPhotos||[]),...(asset.secondaryPhoto?[asset.secondaryPhoto]:[])])add(section,secondary.alt||title,secondary,defaultSource);
+   for(const stop of asset.stops||[])walk(section,stop.name||title,stop,stop.source||defaultSource);
+  };
+  if(typeof AREA_PLACES!=='undefined'&&typeof PLACE_PREVIEW!=='undefined')for(const section of ['visit','food','services']){
+   const places=AREA_PLACES[section]||[],previews=PLACE_PREVIEW[section]||[];
+   places.forEach((place,i)=>{walk(section,place.name,previews[i],place.source);walk(section,place.name,place,place.source);});
+  }
+  add('visit','Castelli di Jesi',{photo:'assets/castelli-di-jesi-vigneti-borgo.png',credit:'Foto fornita da Lungomare 70'});
+  if(typeof STAY_EVENTS!=='undefined')for(const event of STAY_EVENTS)add('events',event.title,event,event.source);
+  return entries;
+ };
+ function setup(){
+  const footer=document.querySelector('.coastal-signature');if(!footer||document.getElementById('photo-credits-link')||!collectPhotoCredits().length)return;
+  const button=document.createElement('button');button.type='button';button.id='photo-credits-link';button.className='photo-credits-link';
+  const popup=document.createElement('dialog');popup.id='photo-credits-dialog';popup.setAttribute('aria-labelledby','photo-credits-title');
+  const bar=document.createElement('div');bar.className='dialog-bar';const heading=document.createElement('h2');heading.id='photo-credits-title';const close=document.createElement('button');close.type='button';close.textContent='×';bar.append(heading,close);
+  const list=document.createElement('div');list.className='dialog-body photo-credits-list';popup.append(bar,list);document.body.append(popup);footer.append(button);
+  const title=()=>creditLabels[selected]||creditLabels.en;
+  const refreshTitle=()=>{button.textContent=title();heading.textContent=title();close.setAttribute('aria-label',GUIDE[selected]?.close||'Close');};
+  const link=(parent,label,url)=>{if(!url){parent.append(String(label));return;}const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);};
+  button.addEventListener('click',()=>{refreshTitle();list.replaceChildren();let current;const sectionLabels={visit:AREA_UI[selected]?.visit||'Places',food:AREA_UI[selected]?.food||'Restaurants',services:AREA_UI[selected]?.services||'Useful services',events:GUIDE[selected]?.labels?.[16]||({it:'Eventi e spettacoli',en:'Events'})[selected]||'Events'};
+   const entries=collectPhotoCredits();for(const section of ['visit','food','services','events'])for(const entry of entries.filter(e=>e.section===section)){if(current!==section){current=section;const h=document.createElement('h3');h.textContent=sectionLabels[section];list.append(h);}
+    const p=document.createElement('p');const name=document.createElement('strong');name.textContent=entry.title+' — ';p.append(name);link(p,entry.credit,entry.source);if(entry.license){p.append(' · ');link(p,entry.license,entry.licenseUrl);}list.append(p);
+   }
+   const parking=document.createElement('p');parking.textContent='Parcheggio · Google Street View · © 2026 Google';list.append(parking);
+   popup.showModal();
+  });
+  close.addEventListener('click',()=>popup.close());
+  refreshTitle();document.getElementById('language')?.addEventListener('change',refreshTitle);window.addEventListener('hashchange',refreshTitle);
+  document.documentElement.classList.add('photo-credits-ready');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
