@@ -327,3 +327,7 @@ html.wood-preview #area-content .visit-stop-credit{font-size:.7rem;opacity:.8;ma
 @media(max-width:600px){html.wood-preview #area-content .visit-stop>summary.with-photo{grid-template-columns:44px minmax(0,1fr) 36px 12px;gap:6px}html.wood-preview #area-content .visit-stop-thumbnail{width:44px;height:38px}}
 
 html.wood-preview #area-content .visit-stop-status{display:block;color:#a32929;font-size:.72rem;font-weight:700;margin-top:3px;line-height:1.2}
+
+/* Distinguish the inner sightseeing cards without sacrificing horizontal space. */
+html.wood-preview #area-content .visit-stop{background-color:#edf6f9}
+html.wood-preview #area-content .visit-stop>summary,html.wood-preview #area-content .visit-stop-body{background-color:transparent}
