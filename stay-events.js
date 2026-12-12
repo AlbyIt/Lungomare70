@@ -211,7 +211,7 @@ const EVENT_VISIT_UI={
  it:['Scopri','Torna all’evento'],en:['Discover','Back to the event'],de:['Entdecke','Zurück zur Veranstaltung'],fr:['Découvrir','Retour à l’événement'],es:['Descubre','Volver al evento'],nl:['Ontdek','Terug naar het evenement'],pl:['Odkryj','Wróć do wydarzenia'],ro:['Descoperă','Înapoi la eveniment'],cs:['Objev','Zpět na akci'],hu:['Fedezd fel','Vissza az eseményhez'],bg:['Открий','Обратно към събитието'],ja:['観光情報：','イベントに戻る']
 };
 let stayEventVisitReturn=null;
-function eventVisitKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+function eventVisitKey(value){return String(value||'').replace(/\s*\([A-Z]{2}\)\s*$/i,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
 function eventVisitTarget(event,places=AREA_PLACES.visit){
  const candidates=places.map(place=>({name:place.name,city:place.name.split(' ·')[0],key:eventVisitKey(place.name.split(' ·')[0])}));
  const explicit=event.visitPlace||event.area||event.city;
