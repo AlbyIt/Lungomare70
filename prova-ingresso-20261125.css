@@ -402,3 +402,8 @@ html.wood-preview #detail .room-power-details>summary>svg{display:none}
 html.wood-preview #stay-events .stay-event-disclosure[open]{outline:none;position:relative;border-radius:12px;overflow:visible;margin-block:4px;background:#fff!important}
 html.wood-preview #stay-events .stay-event-disclosure[open]>summary,html.wood-preview #stay-events .stay-event-disclosure[open]>.place-expanded{background:#fff!important}
 html.wood-preview #stay-events .stay-event-disclosure[open]::before{content:'';position:absolute;inset:0 -8px;border:2px solid #c4b29e;border-radius:14px;pointer-events:none;z-index:2}
+
+/* Use the same opened-card outline in restaurants and useful services. */
+html.wood-preview #area-content .place-disclosure[open]:not(.visit-place){outline:none;position:relative;border-radius:12px;overflow:visible;margin-block:4px;background:#fff!important}
+html.wood-preview #area-content .place-disclosure[open]:not(.visit-place)>summary,html.wood-preview #area-content .place-disclosure[open]:not(.visit-place)>.place-expanded{background:#fff!important}
+html.wood-preview #area-content .place-disclosure[open]:not(.visit-place)::before{content:'';position:absolute;inset:0 -8px;border:2px solid #c4b29e;border-radius:14px;pointer-events:none;z-index:2}
