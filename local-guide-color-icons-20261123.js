@@ -85,7 +85,31 @@ const FOOD_ADDITIONS=[
 ];
 for(const {preview,...place} of FOOD_ADDITIONS){AREA_PLACES.food.push(place);PLACE_PREVIEW.food.push(preview);}
 // Tripadvisor ratings: point-in-time values, with direct review links. Update per restaurant from verified sources.
+// Public restaurant phone contacts retrieved from venue/business listings, 2026-12-12.
+const FOOD_PHONES={
+  "La Perla Grigia": "071 698758",
+  "Il Tesoro dei Pirati": "071 69024",
+  "Madonnina del Pescatore": "071 698267",
+  "Mosquito BeachCafè & Bistrot": "366 222 5918",
+  "PizzAB · Bottega Pizzeria": "328 546 8241",
+  "Il Chioschetto di Marzocca": "071 698017",
+  "La Bilancia": "366 994 1000",
+  "Taverna dei Guelfi": "071 749 9899",
+  "Acqua Salata · Beach & Restaurant": "071 9199654",
+  "Birreria Lady Hamilton": "338 195 3954",
+  "Celestino Street Burger": "366 425 5720",
+  "Degusteria Sale & Rosmarino": "349 335 1005",
+  "Osteria Da Chì Ragazzi": "327 446 0385",
+  "Ristorante Da Carmen": "071 7924707",
+  "Ristorante Raggiazzurro": "071 7926710",
+  "Ristorante Seta": "071 665039",
+  "O’ Sarracin": "071 2361611",
+  "Flavours of Punjab": "375 744 9702",
+  "Fish Ham Burger e Fry": "071 9694655",
+  "Sloppy Joe": "071 698451"
+};
 const FOOD_TRIPADVISOR={
+  "Sloppy Joe": {"rating":3.5,"reviews":64,"url":"https://www.tripadvisor.it/Restaurant_Review-g194914-d8547232-Reviews-Sloppy_Joe-Senigallia_Province_of_Ancona_Marche.html","checked":"2026-12-12"},
   "La Perla Grigia": {
     "rating": 4.6,
     "reviews": 279,
@@ -325,8 +349,10 @@ function renderAreaSection(index,lang){
   const map=preview?.coords?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+preview.coords[1]+','+preview.coords[0]+(kind==='food'&&preview.mode!=='driving'?'':'&travelmode='+preview.mode):preview?.routeQuery?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+encodeURIComponent(place.query)+'&travelmode='+preview.mode:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place.query);
   if(kind!=='visit')addLink(links,t.map,map,true);
   if(preview&&kind!=='visit'){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';links.firstElementChild.prepend(icon);}
-  addLink(links,t.info,place.source,true);
+  const redundantTripadvisor=kind==='food'&&FOOD_TRIPADVISOR[place.name]&&/tripadvisor\.(?:[a-z.]+)\//i.test(place.source||'');
+  if(!redundantTripadvisor&&place.source)addLink(links,t.info,place.source,true);
   for(const link of place.extraLinks||[])addLink(links,link.label[lang],link.url,true);
+  if(kind==='food'&&FOOD_PHONES[place.name]&&!(place.extraLinks||[]).some(link=>link.url.startsWith('tel:'))){const phone=FOOD_PHONES[place.name];addLink(links,'+39 '+phone,'tel:+39'+phone.replace(/\D/g,''));}
   content.append(address,description);if(kind==='food'){const rating=foodTripadvisorRating(place,lang);if(rating)content.append(rating);}if(kind==='visit'){for(const second of (preview?.secondaryPhotos|| (preview?.secondaryPhoto?[preview.secondaryPhoto]:[]))){const fig=document.createElement('figure');fig.className='place-photo';const photograph=document.createElement('img');photograph.src=second.photo;photograph.alt=second.alt||localizedPlaceName(place,lang);photograph.loading='lazy';photograph.referrerPolicy='no-referrer';photograph.addEventListener('error',()=>fig.remove(),{once:true});const credit=document.createElement('figcaption');credit.textContent=PLACE_HINTS[lang].photo+': '+second.credit;fig.append(photograph,credit);content.append(fig);}}
   if(place.offer){const offer=document.createElement('p');offer.className='place-offer';const strong=document.createElement('strong');strong.textContent=place.offer[lang];const icon=partnerShell(lang);icon.alt='';icon.style.marginLeft='0';icon.style.marginRight='.4rem';offer.append(icon,strong);content.append(offer);}
   content.append(links);item.append(content);panel.append(item);
