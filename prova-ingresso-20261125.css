@@ -496,3 +496,42 @@ html.wood-preview #area-content .food-natural-name>.food-name-group{display:inli
 html.wood-preview #detail #detail-links.contact-section-links{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px;margin:12px 0 8px;}
 html.wood-preview #detail #detail-links.contact-section-links>.compact-contact-link{display:inline-flex!important;justify-content:center;align-items:center;width:min(100%,276px);min-height:44px;background:#f3e7d5!important;border:1px solid #c5b29b!important;color:#244e60!important;}
 html.wood-preview #detail #detail-links.contact-section-links>.compact-contact-link:active{background:#e8d8c0!important;}
+
+/* More room for titles: retire the dedicated chevron column, retaining the existing touch area. */
+html.wood-preview #detail #area-content .place-disclosure>summary,
+html.wood-preview #detail #area-content .visit-stop>summary{
+ position:relative;grid-template-columns:minmax(0,1fr) max-content;column-gap:8px;
+}
+html.wood-preview #detail #area-content .place-disclosure.visit-with-thumbnail>summary{
+ grid-template-columns:56px minmax(0,1fr) max-content;
+}
+html.wood-preview #detail #area-content .place-disclosure.visit-with-thumbnail:not(.food-with-thumbnail)>summary{
+ grid-template-columns:72px minmax(0,1fr) max-content;
+}
+html.wood-preview #detail #area-content .visit-villages.visit-with-thumbnail>summary{
+ grid-template-columns:72px minmax(0,1fr)!important;padding-right:12px;
+}
+html.wood-preview #detail #area-content .visit-stop>summary.with-photo{grid-template-columns:52px minmax(0,1fr) max-content}
+html.wood-preview #detail #area-content .visit-villages .visit-stop>summary.with-photo{grid-template-columns:64px minmax(0,1fr) max-content}
+html.wood-preview #detail #area-content .place-disclosure>summary::after,
+html.wood-preview #detail #area-content .visit-stop>summary::after{
+ position:absolute;right:5px;bottom:7px;margin:0;
+}
+html.wood-preview #detail #area-content .visit-stop>summary::after{right:12px;bottom:6px}
+html.wood-preview #detail #area-content .place-distance{text-align:right;justify-self:end}
+html.wood-preview #detail #area-content .food-route-tools{flex-direction:row-reverse;justify-content:flex-start;justify-self:end;align-self:center;}
+html.wood-preview #detail #area-content .visit-route-tools{justify-self:end;min-width:0;}
+html.wood-preview #detail #area-content .visit-route-tools>.visit-map-pin,
+html.wood-preview #detail #area-content .visit-stop>summary>.visit-map-pin{margin-right:12px}
+html.wood-preview #detail #area-content .visit-stop>summary>.visit-map-pin{justify-self:end}
+html.wood-preview #detail #stay-events .stay-event-summary{position:relative;grid-template-columns:40px minmax(0,1fr);column-gap:10px;}
+html.wood-preview #detail #stay-events .stay-event-disclosure[open]:has(.stay-event-header-map)>.stay-event-summary{grid-template-columns:40px minmax(0,1fr) 32px;}
+html.wood-preview #detail #stay-events .stay-event-summary::after{position:absolute;grid-column:auto;grid-row:auto;right:3px;bottom:7px;}
+html.wood-preview #detail #stay-events .stay-event-venue{padding-right:13px}
+@media(max-width:600px){
+ html.wood-preview #detail #area-content .place-disclosure.visit-with-thumbnail>summary{grid-template-columns:48px minmax(0,1fr) max-content}
+ html.wood-preview #detail #area-content .place-disclosure.visit-with-thumbnail:not(.food-with-thumbnail)>summary{grid-template-columns:64px minmax(0,1fr) max-content}
+ html.wood-preview #detail #area-content .visit-villages.visit-with-thumbnail>summary{grid-template-columns:64px minmax(0,1fr)!important}
+ html.wood-preview #detail #area-content .visit-stop>summary.with-photo{grid-template-columns:44px minmax(0,1fr) max-content;column-gap:6px}
+ html.wood-preview #detail #area-content .visit-villages .visit-stop>summary.with-photo{grid-template-columns:64px minmax(0,1fr) max-content}
+}
