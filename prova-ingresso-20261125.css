@@ -430,3 +430,10 @@ html.wood-preview #area-content .place-info-row>.place-tripadvisor{margin:0!impo
 html.wood-preview #area-content .place-information{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;min-height:36px;font-size:.86rem;color:inherit;text-decoration:underline;text-underline-offset:3px;box-sizing:border-box;}
 html.wood-preview #area-content .place-information svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;flex-shrink:0;}
 html.wood-preview #area-content .food-action-row>.place-links-subtle,html.wood-preview #area-content .food-action-row>.place-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;margin:4px 0 8px;}
+
+/* Contact/information row, with ratings and navigation underneath. */
+html.wood-preview #area-content .place-info-row{align-items:flex-start;}
+html.wood-preview #area-content .place-info-row>.place-contact-stack{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:0;min-width:0;flex:0 1 auto;}
+html.wood-preview #area-content .place-info-row>.place-information{margin-left:auto;}
+html.wood-preview #area-content .food-action-row>.place-tripadvisor{margin:0!important;}
+html.wood-preview #area-content .food-action-row>.visit-map-pin{margin-bottom:0!important;}
