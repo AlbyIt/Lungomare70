@@ -419,3 +419,7 @@ html.wood-preview #area-content .visit-place .visit-map-pin .google-maps-logo{wi
 html.wood-preview #area-content .food-action-row>.visit-map-pin{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 37px!important;min-width:37px;width:37px;height:37px;min-height:37px!important;padding:4px;box-sizing:border-box;background:#fff!important;border:1px solid #d5c6b5;border-radius:8px;align-self:flex-end;margin-bottom:8px!important}
 html.wood-preview #stay-events .stay-event-links .stay-event-map{order:99;margin-inline-start:auto;align-self:flex-end}
 html.wood-preview #area-content .food-action-row>.visit-map-pin .google-maps-logo,html.wood-preview #stay-events .stay-event-map .google-maps-logo{width:24px!important;height:24px!important;min-width:24px!important}
+
+/* Sightseeing marker: smaller rounded frame, same button treatment as other sections. */
+html.wood-preview #area-content .visit-place .visit-map-pin{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 32px;min-width:32px;min-height:32px;width:32px;height:32px;box-sizing:border-box;padding:3px;background:#fff!important;border:1px solid #d5c6b5;border-radius:8px;}
+html.wood-preview #area-content .visit-place .visit-map-pin .google-maps-logo{width:20px!important;height:20px!important;min-width:20px!important}
