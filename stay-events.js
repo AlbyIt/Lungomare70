@@ -225,20 +225,32 @@ function eventVisitTarget(event,places=AREA_PLACES.visit){
 }
 function eventVisitButton(text,action){const button=document.createElement('button');button.type='button';button.className='stay-event-visit-link';button.textContent=text;button.addEventListener('click',action);return button;}
 function openStayEventVisit(event,target){
- const modal=document.getElementById('detail');
- stayEventVisitReturn={eventId:event.id,target,scrollTop:modal.scrollTop};
+ const modal=document.getElementById('detail'),body=modal.querySelector('.dialog-body'),panel=document.getElementById('stay-events');
+ const article=[...panel.querySelectorAll('[data-stay-event-id]')].find(x=>x.dataset.stayEventId===event.id);
+ const anchor=article?.querySelector('.stay-event-visit-link')||article;
+ stayEventVisitReturn={eventId:event.id,target,panel,lang:document.documentElement.lang,key:stayEventsRenderKey,modalTop:modal.scrollTop,bodyTop:body?.scrollTop||0,anchorTop:anchor?.getBoundingClientRect().top};
+ // Preserve the actual rendered event cards, including their loaded images.
+ panel.remove();
  openSection(9);
 }
 function returnToStayEvent(){
  if(!stayEventVisitReturn)return false;
  const saved=stayEventVisitReturn;stayEventVisitReturn=null;
  openSection(16);
- requestAnimationFrame(()=>{
-  const modal=document.getElementById('detail');
-  const article=[...document.querySelectorAll('#stay-events [data-stay-event-id]')].find(x=>x.dataset.stayEventId===saved.eventId);
-  if(article){article.scrollIntoView({block:'start'});article.querySelector('.stay-event-visit-link')?.focus({preventScroll:true});}
-  else modal.scrollTop=saved.scrollTop;
- });
+ const modal=document.getElementById('detail'),body=modal.querySelector('.dialog-body');
+ if(saved.panel&&saved.lang===document.documentElement.lang&&saved.key===stayEventsRenderKey)document.getElementById('stay-events')?.replaceWith(saved.panel);
+ const article=[...document.querySelectorAll('#stay-events [data-stay-event-id]')].find(x=>x.dataset.stayEventId===saved.eventId);
+ const anchor=article?.querySelector('.stay-event-visit-link')||article;
+ const restore=()=>{
+  if(!modal.open||!document.getElementById('stay-events')||!anchor?.isConnected)return;
+  modal.scrollTop=saved.modalTop;if(body)body.scrollTop=saved.bodyTop;
+  if(Number.isFinite(saved.anchorTop)){
+   const scroller=body&&body.scrollHeight>body.clientHeight+1&&/auto|scroll/.test(getComputedStyle(body).overflowY)?body:modal;
+   scroller.scrollTop+=anchor.getBoundingClientRect().top-saved.anchorTop;
+  }
+ };
+ if(anchor){anchor.focus?.({preventScroll:true});restore();requestAnimationFrame(()=>requestAnimationFrame(restore));}
+ else{modal.scrollTop=saved.modalTop;if(body)body.scrollTop=saved.bodyTop;}
  return true;
 }
 function renderStayEventVisitReturn(lang){
