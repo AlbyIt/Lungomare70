@@ -483,3 +483,8 @@ html.wood-preview #detail a.compact-contact-link[href^="tel:"]:active{background
 /* Explicitly share the approved sand treatment across every service and restaurant telephone link. */
 html.wood-preview #detail #area-content .service-place a[href^="tel:"],html.wood-preview #detail #area-content .food-place a[href^="tel:"]{background:#f3e7d5!important;border:1px solid #c5b29b!important;color:#244e60!important;}
 html.wood-preview #detail #area-content .service-place a[href^="tel:"]:active,html.wood-preview #detail #area-content .food-place a[href^="tel:"]:active{background:#e8d8c0!important;}
+
+/* Service names flow beside the badge, never underneath it. */
+html.wood-preview #area-content .service-name-row{display:flex;align-items:center;gap:8px;min-width:0;}
+html.wood-preview #area-content .service-name-row>span:first-child{margin-right:0!important;flex-shrink:0;}
+html.wood-preview #area-content .service-name-row>.service-name-text{min-width:0;flex:1;overflow-wrap:normal;line-height:1.3;}
