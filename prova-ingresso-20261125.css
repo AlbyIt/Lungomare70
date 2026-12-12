@@ -348,7 +348,7 @@ html.wood-preview #area-content .visit-stop>summary .visit-map-pin svg{filter:dr
 html.wood-preview #area-content .visit-stop>summary .visit-stop-status{color:#fff0a6}
 
 /* Neutral cards; a warm outline groups the currently open destination. */
-html.wood-preview #area-content .visit-place[open]{outline:2px solid #c4b29e;outline-offset:-1px;border-radius:14px;overflow:hidden;background:#fff!important}
+html.wood-preview #area-content .visit-place[open]{outline:2px solid #c4b29e;outline-offset:6px;border-radius:12px;overflow:visible;margin-block:8px;background:#fff!important}
 html.wood-preview #area-content .visit-place[open]>summary,html.wood-preview #area-content .visit-place[open]>.place-expanded{background:#fff!important}
 html.wood-preview #area-content .visit-place[open] .visit-stop,html.wood-preview #area-content .visit-place[open] .visit-stop>summary,html.wood-preview #area-content .visit-place[open] .visit-stop-body{background:#fff!important;color:#244e60!important}
 html.wood-preview #area-content .visit-place[open] .visit-stop>summary>span{color:#244e60!important}
@@ -357,4 +357,4 @@ html.wood-preview #area-content .visit-stop>summary .visit-map-pin svg{filter:no
 html.wood-preview #area-content .visit-stop>summary .visit-stop-status{color:#a32929}
 
 /* Small breathing space inside the active location outline. */
-html.wood-preview #area-content .visit-place[open]>.place-expanded{padding-inline:12px;box-sizing:border-box}
+
