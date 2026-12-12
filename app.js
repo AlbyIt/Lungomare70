@@ -182,15 +182,15 @@ function openSection(index) {
  const detailIcon=document.querySelector('#detail-icon');
  detailIcon.innerHTML=index===3 && guest && !guest.invalid ? '' : svg(index);
  document.querySelector('#detail-title').textContent=index===3 && guest?.rooms?.length>1 ? personalLabel(index,t.labels[index]||'',selected) : areaLabel(index,t.labels[index]||'',selected);
- document.querySelector('#detail-text').textContent=t.text[index]||'';
+ document.querySelector('#detail-text').textContent=index===11?({"it":"Per qualsiasi necessità durante il soggiorno, siamo a disposizione.","en":"We're here to help with anything you may need during your stay.","de":"Während des Aufenthalts stehen wir bei allen Fragen gerne zur Verfügung.","fr":"Nous sommes à votre disposition pour tout besoin pendant votre séjour.","es":"Estamos a vuestra disposición para cualquier necesidad durante la estancia.","nl":"Tijdens het verblijf staan wij voor alle vragen klaar.","pl":"W razie potrzeby podczas pobytu jesteśmy do dyspozycji.","ro":"Vă stăm la dispoziție pentru orice nevoie pe durata sejurului.","cs":"Během pobytu jsme vám k dispozici se vším, co potřebujete.","hu":"A tartózkodás során bármilyen kérdésben szívesen állunk rendelkezésre.","bg":"На разположение сме за всичко необходимо по време на престоя.","ja":"ご滞在中に何かございましたら、お気軽にご連絡ください。"})[selected]||"We're here to help with anything you may need during your stay.":t.text[index]||'';
  if(index===2){const wifiInfo={ja:JAPANESE.wifi,hu:HUNGARIAN.wifi,bg:BULGARIAN.wifi,cs:CZECH.wifi,ro:ROMANIAN.wifi,"it": "Il Wi-Fi è gratuito e disponibile in tutta la struttura. Non è richiesta alcuna password.\n\nChiedi a Cinzia e Alberto il nome della rete a cui collegarti.", "en": "Wi-Fi is free and available throughout the property. No password is required.\n\nAsk Cinzia and Alberto which network to connect to.", "de": "WLAN ist kostenlos und in der gesamten Unterkunft verfügbar. Es ist kein Passwort erforderlich.\n\nFrag Cinzia und Alberto nach dem Namen des Netzwerks, mit dem du dich verbinden kannst.", "fr": "Le Wi-Fi est gratuit et disponible dans tout l’établissement. Aucun mot de passe n’est nécessaire.\n\nDemande à Cinzia et Alberto le nom du réseau auquel te connecter.", "es": "El Wi-Fi es gratuito y está disponible en todo el alojamiento. No se necesita contraseña.\n\nPregunta a Cinzia y Alberto el nombre de la red a la que puedes conectarte.", "nl": "Wifi is gratis en beschikbaar in de hele accommodatie. Er is geen wachtwoord nodig.\n\nVraag Cinzia en Alberto met welk netwerk je verbinding kunt maken.", "pl": "Wi-Fi jest bezpłatne i dostępne w całym obiekcie. Hasło nie jest wymagane.\n\nZapytaj Cinzię i Alberta o nazwę sieci, z którą możesz się połączyć."};
   const text=document.querySelector('#detail-text');
   text.textContent=wifiInfo[selected]||wifiInfo.it;
   text.style.whiteSpace='pre-line';
  }
- const links=document.querySelector('#detail-links');links.replaceChildren();
+ const links=document.querySelector('#detail-links');links.replaceChildren();links.classList.toggle('contact-section-links',index===11);
  if(index===0) addLink(links,t.map,'https://www.google.com/maps/search/?api=1&query=Lungomare+Italia+70+Marzocca+di+Senigallia',true);
- if([2,4,11].includes(index)) addLink(links,t.contact,'mailto:info@lungomare70.it');
+ if([2,4,11].includes(index)) addLink(links,index===11?'info@lungomare70.it':t.contact,'mailto:info@lungomare70.it');
  if(index===11) addLink(links,'+39 335 7739549','tel:+393357739549');
  const gallery=document.querySelector('#detail-photos');gallery.replaceChildren();
  const multiRoom = Boolean(guest && !guest.invalid && index===3 && guest.rooms && guest.rooms.length>1);

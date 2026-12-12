@@ -491,3 +491,8 @@ html.wood-preview #area-content .service-name-row>.service-name-text{min-width:0
 
 /* Keep meaningful restaurant name phrases together when a title wraps. */
 html.wood-preview #area-content .food-natural-name>.food-name-group{display:inline-block;max-width:100%;vertical-align:baseline;white-space:normal;overflow-wrap:normal;word-break:normal;}
+
+/* Contact card: one clear, equal-sized action per line, without duplicate contact details. */
+html.wood-preview #detail #detail-links.contact-section-links{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px;margin:12px 0 8px;}
+html.wood-preview #detail #detail-links.contact-section-links>.compact-contact-link{display:inline-flex!important;justify-content:center;align-items:center;width:min(100%,276px);min-height:44px;background:#f3e7d5!important;border:1px solid #c5b29b!important;color:#244e60!important;}
+html.wood-preview #detail #detail-links.contact-section-links>.compact-contact-link:active{background:#e8d8c0!important;}
