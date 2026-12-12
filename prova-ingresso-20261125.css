@@ -361,5 +361,5 @@ html.wood-preview #area-content .visit-stop>summary .visit-stop-status{color:#a3
 
 /* Independent horizontal and vertical clearance: no frame over the next row. */
 html.wood-preview #area-content .visit-place[open]::before{content:'';position:absolute;inset:0 -8px;border:2px solid #c4b29e;border-radius:14px;pointer-events:none;z-index:2}
-html.wood-preview #area-content .visit-place[open]>.place-expanded{padding-bottom:4px}
+html.wood-preview #area-content .visit-place[open]>.place-expanded{padding-bottom:12px}
 html.wood-preview #area-content .visit-place[open] .visit-stop-list{margin-bottom:0}
