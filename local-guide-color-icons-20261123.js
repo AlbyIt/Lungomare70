@@ -152,7 +152,7 @@ function renderAreaSection(index,lang){
  let entries=AREA_PLACES[kind].map((place,i)=>({place,preview:previews?.[i]}));
  if(previews)entries.sort((a,b)=>(a.preview.meters??Infinity)-(b.preview.meters??Infinity));
  if(kind==='visit'){
-  const isVillage=e=>/^(Morro d[’']Alba|Corinaldo|Mondavio|Mondolfo)(?: ·|$)/.test(e.place.name);
+  const isVillage=e=>/^(Morro d[’']Alba|Corinaldo|Mondavio|Mondolfo|Ostra)(?: ·|$)/.test(e.place.name);
   const villages=entries.filter(isVillage);
   if(villages.length){
    const names={it:'Borghi dell’entroterra',en:'Inland villages',de:'Dörfer im Hinterland',fr:'Villages de l’arrière-pays',es:'Pueblos del interior',nl:'Dorpen in het binnenland',pl:'Miasteczka w głębi lądu',ro:'Sate din interiorul regiunii',cs:'Historická městečka ve vnitrozemí',hu:'A vidék történelmi falvai',bg:'Исторически селища във вътрешността',ja:'内陸の歴史ある村々'};
