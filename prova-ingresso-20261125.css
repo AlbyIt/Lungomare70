@@ -335,3 +335,7 @@ html.wood-preview #area-content .visit-stop>summary,html.wood-preview #area-cont
 /* Highlight the entire active location; keep its individual buttons white. */
 html.wood-preview #area-content .visit-place[open],html.wood-preview #area-content .visit-place[open]>summary,html.wood-preview #area-content .visit-place[open]>.place-expanded{background-color:#f6eadb}
 html.wood-preview #area-content .visit-place[open] .visit-stop{background-color:#fff8ed}
+
+/* Apply the warm tint to the visible nested button itself; no map badge tile. */
+html.wood-preview #area-content .visit-place[open] .visit-stop,html.wood-preview #area-content .visit-place[open] .visit-stop>summary,html.wood-preview #area-content .visit-place[open] .visit-stop-body{background:#fffaef!important}
+html.wood-preview #area-content .visit-map-pin{background:transparent!important}
