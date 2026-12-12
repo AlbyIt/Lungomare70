@@ -36,3 +36,7 @@
 .beach-weather-window__body{padding:14px}
 .beach-weather-window .beach-weather{margin:0}
 html.post-stay .beach-weather-window{display:none!important}
+
+/* Match the guide's touch-only close-button treatment; keep keyboard focus. */
+@media (hover:none) and (pointer:coarse){#beach-weather-dialog .beach-weather-close:focus{outline:none!important;outline-offset:0!important;}}
+#beach-weather-dialog .beach-weather-close:active{transform:translateY(2px);}
