@@ -61,7 +61,7 @@ AREA_PLACES.visit.push(
 PLACE_PREVIEW.visit.push(
  {meters:57566.8,coords:[13.5519596,43.3981713],mode:'driving',photo:'https://www.giacomoleopardi.it/wp-content/uploads/2020/08/casa_leopardi_slide02.jpg',credit:'Casa Leopardi'},
  {meters:49363.4,coords:null,mode:'driving',photo:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Loreto_-_Basilica_della_Santa_Casa_di_Loreto_-_Veduta_della_piazza_-_2023-09-27_15-43-48_001.jpg/960px-Loreto_-_Basilica_della_Santa_Casa_di_Loreto_-_Veduta_della_piazza_-_2023-09-27_15-43-48_001.jpg',credit:'Terragio67 · Wikimedia Commons',creditUrl:'https://commons.wikimedia.org/wiki/File:Loreto_-_Basilica_della_Santa_Casa_di_Loreto_-_Veduta_della_piazza_-_2023-09-27_15-43-48_001.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
- {meters:11441.7,coords:null,mode:'driving',photo:'https://www.welovechiaravalle.com/wp-content/uploads/2026/10/chiaravalle_abbazia_santa_maria_in_castagnola_1_-1-1-1-1.jpg',credit:'We Love Chiaravalle · Comune di Chiaravalle'}
+ {meters:11441.7,coords:null,mode:'driving',photo:'assets/chiaravalle-abbazia-facciata.jpg',credit:'Foto fornita da Lungomare 70'}
 );
 for(const lang of AREA_LANGS) AREA_UI[lang].visitIntro=({it:'Idee tra natura, arte e borghi delle Marche.',en:'Nature, art and historic towns in the Marche region.',de:'Natur, Kunst und historische Orte in den Marken.',fr:'Nature, art et villages des Marches.',es:'Naturaleza, arte y pueblos de las Marcas.',nl:'Natuur, kunst en historische dorpen in de Marken.',pl:'Przyroda, sztuka i zabytkowe miejscowości regionu Marche.'})[lang];
 
