@@ -152,14 +152,17 @@ function renderAreaSection(index,lang){
  let entries=AREA_PLACES[kind].map((place,i)=>({place,preview:previews?.[i]}));
  if(previews)entries.sort((a,b)=>(a.preview.meters??Infinity)-(b.preview.meters??Infinity));
  if(kind==='visit'){
-  const isVillage=e=>/^(Morro d[’']Alba|Corinaldo|Mondavio|Mondolfo|Ostra|Ostra Vetere|Serra de[’'] Conti|Loretello)(?: ·|$)/.test(e.place.name);
-  const villages=entries.filter(isVillage);
-  if(villages.length){
-   const names={it:'Borghi dell’entroterra',en:'Inland villages',de:'Dörfer im Hinterland',fr:'Villages de l’arrière-pays',es:'Pueblos del interior',nl:'Dorpen in het binnenland',pl:'Miasteczka w głębi lądu',ro:'Sate din interiorul regiunii',cs:'Historická městečka ve vnitrozemí',hu:'A vidék történelmi falvai',bg:'Исторически селища във вътрешността',ja:'内陸の歴史ある村々'};
-   const representative=villages.find(e=>e.place.name.startsWith('Corinaldo'))||villages[0];
-   const stops=villages.map(({place,preview})=>({...place,...preview,name:place.name.split(' ·')[0],description:place.description,source:place.source,query:place.query,license:preview.licenseUrl?'CC BY-SA 4.0':null}));
+  const groups=[
+   {pattern:/^(Corinaldo|Mondavio|Mondolfo|Ostra|Ostra Vetere|Loretello)(?: ·|$)/,titles:{it:'Borghi del Misa e del Cesano',en:'Misa and Cesano villages',de:'Dörfer im Misa- und Cesanotal',fr:'Villages du Misa et du Cesano',es:'Pueblos del Misa y del Cesano',nl:'Dorpen van de Misa en Cesano',pl:'Miasteczka dolin Misa i Cesano',ro:'Sate din văile Misa și Cesano',cs:'Městečka údolí Misa a Cesano',hu:'A Misa és Cesano völgyének falvai',bg:'Селища в долините Миза и Чезано',ja:'ミーザ・チェザーノの村々'},representative:'Corinaldo'},
+   {pattern:/^(Morro d[’']Alba|Serra de[’'] Conti|Cupramontana|Staffolo|Montecarotto|Serra San Quirico)(?: ·|$)/,titles:{it:'Castelli di Jesi',en:'Castelli di Jesi',de:'Castelli di Jesi',fr:'Castelli di Jesi',es:'Castelli di Jesi',nl:'Castelli di Jesi',pl:'Castelli di Jesi',ro:'Castelli di Jesi',cs:'Castelli di Jesi',hu:'Castelli di Jesi',bg:'Castelli di Jesi',ja:'Castelli di Jesi'},representative:'Morro'}
+  ];
+  for(const [index,g] of groups.entries()){
+   const isVillage=e=>g.pattern.test(e.place.name),villages=entries.filter(isVillage);
+   if(!villages.length)continue;
+   const representative=villages.find(e=>e.place.name.startsWith(g.representative))||villages[0];
+   const stops=villages.map(({place,preview})=>({...place,...preview,name:place.name.split(' ·')[0],description:place.description,source:place.source,query:place.query,license:preview.license||(preview.licenseUrl?'CC BY-SA '+(preview.licenseUrl.includes('/3.0/')?'3.0':'4.0'):null)}));
    entries=entries.filter(e=>!isVillage(e));
-   entries.splice(1,0,{place:{name:names[lang]||names.en,villageGroup:true,stops},preview:{...representative.preview,meters:null}});
+   entries.splice(index+1,0,{place:{name:g.titles[lang]||g.titles.en,villageGroup:true,stops},preview:{...representative.preview,meters:null}});
   }
  }
  for(const {place,preview} of entries){
