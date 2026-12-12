@@ -339,3 +339,10 @@ html.wood-preview #area-content .visit-place[open] .visit-stop{background-color:
 /* Apply the warm tint to the visible nested button itself; no map badge tile. */
 html.wood-preview #area-content .visit-place[open] .visit-stop,html.wood-preview #area-content .visit-place[open] .visit-stop>summary,html.wood-preview #area-content .visit-place[open] .visit-stop-body{background:#fffaef!important}
 html.wood-preview #area-content .visit-map-pin{background:transparent!important}
+
+/* Alternate darker warm buttons, preserving readable expanded descriptions. */
+html.wood-preview #area-content .visit-place[open] .visit-stop>summary{background:#80664f!important;color:#fff!important}
+html.wood-preview #area-content .visit-place[open] .visit-stop>summary>span{color:#fff!important}
+html.wood-preview #area-content .visit-stop>summary::after{border-color:#fff!important}
+html.wood-preview #area-content .visit-stop>summary .visit-map-pin svg{filter:drop-shadow(0 0 1px #fff)}
+html.wood-preview #area-content .visit-stop>summary .visit-stop-status{color:#fff0a6}
