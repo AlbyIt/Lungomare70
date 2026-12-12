@@ -162,7 +162,7 @@ function renderAreaSection(index,lang){
    const representative=villages.find(e=>e.place.name.startsWith(g.representative))||villages[0];
    const stops=villages.map(({place,preview})=>({...place,...preview,name:place.name.split(' ·')[0],description:place.description,source:place.source,query:place.query,license:preview.license||(preview.licenseUrl?'CC BY-SA '+(preview.licenseUrl.includes('/3.0/')?'3.0':'4.0'):null)}));
    entries=entries.filter(e=>!isVillage(e));
-   entries.splice(index+1,0,{place:{name:g.titles[lang]||g.titles.en,villageGroup:true,stops},preview:{...representative.preview,meters:null}});
+   entries.splice(index+1,0,{place:{name:g.titles[lang]||g.titles.en,villageGroup:true,stops},preview:{...representative.preview,...(g.titles.it==='Castelli di Jesi'?{"photo":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Veduta_di_Morro_d%27Alba.jpg/960px-Veduta_di_Morro_d%27Alba.jpg","credit":"Chiaraelle · Wikimedia Commons","creditUrl":"https://commons.wikimedia.org/wiki/File:Veduta_di_Morro_d%27Alba.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}:{}),meters:null}});
   }
  }
  for(const {place,preview} of entries){
