@@ -423,3 +423,10 @@ html.wood-preview #area-content .food-action-row>.visit-map-pin .google-maps-log
 /* Sightseeing marker: smaller rounded frame, same button treatment as other sections. */
 html.wood-preview #area-content .visit-place .visit-map-pin{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 32px;min-width:32px;min-height:32px;width:32px;height:32px;box-sizing:border-box;padding:3px;background:#fff!important;border:1px solid #d5c6b5;border-radius:8px;}
 html.wood-preview #area-content .visit-place .visit-map-pin .google-maps-logo{width:20px!important;height:20px!important;min-width:20px!important}
+
+/* Information/review line above the call and navigation row. */
+html.wood-preview #area-content .place-info-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin:6px 0 4px;}
+html.wood-preview #area-content .place-info-row>.place-tripadvisor{margin:0!important;}
+html.wood-preview #area-content .place-information{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;min-height:36px;font-size:.86rem;color:inherit;text-decoration:underline;text-underline-offset:3px;box-sizing:border-box;}
+html.wood-preview #area-content .place-information svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;flex-shrink:0;}
+html.wood-preview #area-content .food-action-row>.place-links-subtle,html.wood-preview #area-content .food-action-row>.place-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;margin:4px 0 8px;}
