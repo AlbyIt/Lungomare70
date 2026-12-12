@@ -535,3 +535,6 @@ html.wood-preview #detail #stay-events .stay-event-venue{padding-right:13px}
  html.wood-preview #detail #area-content .visit-stop>summary.with-photo{grid-template-columns:44px minmax(0,1fr) max-content;column-gap:6px}
  html.wood-preview #detail #area-content .visit-villages .visit-stop>summary.with-photo{grid-template-columns:64px minmax(0,1fr) max-content}
 }
+
+/* Use the same dark program button regardless of whether a discovery link follows it. */
+html.wood-preview #detail #stay-events .stay-event-links>a.stay-event-source{background:var(--ink)!important;color:#fff!important;}
