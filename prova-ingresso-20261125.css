@@ -479,3 +479,7 @@ html.wood-preview #detail .photo-credits-link{display:block;width:max-content;ma
 /* Light sand phone buttons, matching the guide's warm palette. */
 html.wood-preview #detail a.compact-contact-link[href^="tel:"]{background:#f3e7d5!important;border:1px solid #c5b29b!important;color:#244e60!important;}
 html.wood-preview #detail a.compact-contact-link[href^="tel:"]:active{background:#e8d8c0!important;}
+
+/* Explicitly share the approved sand treatment across every service and restaurant telephone link. */
+html.wood-preview #detail #area-content .service-place a[href^="tel:"],html.wood-preview #detail #area-content .food-place a[href^="tel:"]{background:#f3e7d5!important;border:1px solid #c5b29b!important;color:#244e60!important;}
+html.wood-preview #detail #area-content .service-place a[href^="tel:"]:active,html.wood-preview #detail #area-content .food-place a[href^="tel:"]:active{background:#e8d8c0!important;}
