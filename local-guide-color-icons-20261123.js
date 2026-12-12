@@ -98,6 +98,62 @@ const FOOD_INFO_SOURCES={
   "Fish Ham Burger e Fry": "https://fishham.it/",
   "Celestino Street Burger": "https://mychefradio.com/locali/celestino-street-burger/"
 };
+// Public service contacts; rail numbers refer to Trenitalia's international support.
+const SERVICE_PHONES={
+  "Farmacia Dr. Sbrozzi · FGS": [
+    [
+      "071 69100"
+    ],
+    [
+      "071 7990525"
+    ]
+  ],
+  "Sì con Te Superstore": [
+    [
+      "071 7931735"
+    ]
+  ],
+  "Bancomat · Banco Marchigiano": [
+    [
+      "071 7990559"
+    ]
+  ],
+  "Stazione ferroviaria di Marzocca": [
+    [
+      "06 5210550",
+      "Trenitalia"
+    ]
+  ],
+  "Stazione ferroviaria di Senigallia": [
+    [
+      "06 5210550",
+      "Trenitalia"
+    ]
+  ],
+  "Noleggio e-bike · Fa.Mo.Se.": [
+    [
+      "0464 960003",
+      "OpenMove"
+    ],
+    [
+      "035 0365451",
+      "Nextbike"
+    ]
+  ],
+  "Noleggio biciclette · Camping Cortina": [
+    [
+      "071 7990321"
+    ],
+    [
+      "344 0871918"
+    ]
+  ],
+  "Aeroporto delle Marche · Ancona": [
+    [
+      "071 28271"
+    ]
+  ]
+};
 const FOOD_PHONES={
   "La Perla Grigia": "071 698758",
   "Il Tesoro dei Pirati": "071 69024",
@@ -366,8 +422,9 @@ function renderAreaSection(index,lang){
   const infoRow=compactActions?document.createElement('div'):null;
   const rating=kind==='food'?foodTripadvisorRating(place,lang):null;
   if(infoRow){infoRow.className='place-info-row';if(infoSource){addLink(infoRow,t.info,infoSource,true);const info=infoRow.lastElementChild;if(info?.tagName==='A'){info.classList.add('place-information');const globe=document.createElementNS('http://www.w3.org/2000/svg','svg');globe.setAttribute('viewBox','0 0 24 24');globe.setAttribute('aria-hidden','true');globe.innerHTML='<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5.5 6.5h13M5.5 17.5h13"/>';info.prepend(globe);}}}else if(infoSource)addLink(links,t.info,infoSource,true);
-  for(const link of place.extraLinks||[])addLink(links,link.label[lang],link.url,true);
-  if(kind==='food'&&FOOD_PHONES[place.name]&&!(place.extraLinks||[]).some(link=>link.url.startsWith('tel:'))){const phone=FOOD_PHONES[place.name];addLink(links,'+39 '+phone,'tel:+39'+phone.replace(/\D/g,''));}
+  for(const link of place.extraLinks||[]){if(compactActions&&link.url?.startsWith('tel:')){const number=(link.label[lang]||link.label.it||'').match(/(?:\+39\s*)?\d[\d\s]+\d/)?.[0]?.trim();addLink(links,number?(number.startsWith('+')?'':'+39 ')+number:link.url.slice(4),link.url);}else addLink(links,link.label[lang],link.url,true);}
+  if(kind==='food'&&FOOD_PHONES[place.name]&&!(place.extraLinks||[]).some(link=>link.url?.startsWith('tel:'))){const phone=FOOD_PHONES[place.name];addLink(links,'+39 '+phone,'tel:+39'+phone.replace(/\D/g,''));}
+  if(kind==='services')for(const [phone,provider] of SERVICE_PHONES[place.name]||[]){const tel='tel:+39'+phone.replace(/\D/g,'');if(!(place.extraLinks||[]).some(link=>link.url===tel)){addLink(links,(provider?provider+' · ':'')+'+39 '+phone,tel);}}
   content.append(address,description);if(infoRow){links.classList.add('place-contact-stack');infoRow.prepend(links);content.append(infoRow);}if(kind==='visit'){for(const second of (preview?.secondaryPhotos|| (preview?.secondaryPhoto?[preview.secondaryPhoto]:[]))){const fig=document.createElement('figure');fig.className='place-photo';const photograph=document.createElement('img');photograph.src=second.photo;photograph.alt=second.alt||localizedPlaceName(place,lang);photograph.loading='lazy';photograph.referrerPolicy='no-referrer';photograph.addEventListener('error',()=>fig.remove(),{once:true});const credit=document.createElement('figcaption');credit.textContent=PLACE_HINTS[lang].photo+': '+second.credit;fig.append(photograph,credit);content.append(fig);}}
   if(place.offer){const offer=document.createElement('p');offer.className='place-offer';const strong=document.createElement('strong');strong.textContent=place.offer[lang];const icon=partnerShell(lang);icon.alt='';icon.style.marginLeft='0';icon.style.marginRight='.4rem';offer.append(icon,strong);content.append(offer);}
   if(kind==='food'||kind==='services'){const actions=document.createElement('div');actions.className='food-action-row'+(kind==='services'?' service-action-row':'');actions.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;';const pin=visitMapPin(map,localizedPlaceName(place,lang));pin.style.cssText='flex:0 0 44px;min-height:44px;align-self:flex-end;margin-bottom:6px;';if(rating)actions.append(rating);else{const spacer=document.createElement('span');spacer.style.flex='1';actions.append(spacer);}actions.append(pin);content.append(actions);}else content.append(links);item.append(content);panel.append(item);
