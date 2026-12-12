@@ -397,3 +397,8 @@ html.wood-preview #detail .room-power-details>summary>svg{display:none}
 
 /* Avoid transient WebKit tap overlays on touchscreens; keyboard focus remains visible. */
 @media (hover:none) and (pointer:coarse){html.wood-preview,html.wood-preview *{-webkit-tap-highlight-color:transparent}}
+
+/* Match the opened sightseeing cards in the events section. */
+html.wood-preview #stay-events .stay-event-disclosure[open]{outline:none;position:relative;border-radius:12px;overflow:visible;margin-block:4px;background:#fff!important}
+html.wood-preview #stay-events .stay-event-disclosure[open]>summary,html.wood-preview #stay-events .stay-event-disclosure[open]>.place-expanded{background:#fff!important}
+html.wood-preview #stay-events .stay-event-disclosure[open]::before{content:'';position:absolute;inset:0 -8px;border:2px solid #c4b29e;border-radius:14px;pointer-events:none;z-index:2}
