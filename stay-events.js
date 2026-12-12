@@ -205,6 +205,56 @@ function eventsForStay(arrival,departure,lang='it',now=new Date()){
 function stayEventDate(value,lang,weekday=false){
  return new Intl.DateTimeFormat(lang,{timeZone:'Europe/Rome',...(weekday?{weekday:'long'}:{}),day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T12:00:00Z'));
 }
+
+/* Internal navigation between event cards and the sightseeing guide. */
+const EVENT_VISIT_UI={
+ it:['Scopri','Torna all’evento'],en:['Discover','Back to the event'],de:['Entdecke','Zurück zur Veranstaltung'],fr:['Découvrir','Retour à l’événement'],es:['Descubre','Volver al evento'],nl:['Ontdek','Terug naar het evenement'],pl:['Odkryj','Wróć do wydarzenia'],ro:['Descoperă','Înapoi la eveniment'],cs:['Objev','Zpět na akci'],hu:['Fedezd fel','Vissza az eseményhez'],bg:['Открий','Обратно към събитието'],ja:['観光情報：','イベントに戻る']
+};
+let stayEventVisitReturn=null;
+function eventVisitKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+function eventVisitTarget(event,places=AREA_PLACES.visit){
+ const candidates=places.map(place=>({name:place.name,city:place.name.split(' ·')[0],key:eventVisitKey(place.name.split(' ·')[0])}));
+ const explicit=event.visitPlace||event.area||event.city;
+ if(explicit){
+  const key=eventVisitKey(explicit);
+  return candidates.find(x=>x.key===key||eventVisitKey(x.name)===key)||null;
+ }
+ const keys=[event.query,typeof event.venue==='string'?event.venue:''].map(eventVisitKey);
+ const matched=candidates.filter(place=>keys.some(key=>key===place.key||key.endsWith(' '+place.key)));
+ return matched.length===1?matched[0]:null;
+}
+function eventVisitButton(text,action){const button=document.createElement('button');button.type='button';button.className='stay-event-visit-link';button.textContent=text;button.addEventListener('click',action);return button;}
+function openStayEventVisit(event,target){
+ const modal=document.getElementById('detail');
+ stayEventVisitReturn={eventId:event.id,target,scrollTop:modal.scrollTop};
+ openSection(9);
+}
+function returnToStayEvent(){
+ if(!stayEventVisitReturn)return false;
+ const saved=stayEventVisitReturn;stayEventVisitReturn=null;
+ openSection(16);
+ requestAnimationFrame(()=>{
+  const modal=document.getElementById('detail');
+  const article=[...document.querySelectorAll('#stay-events [data-stay-event-id]')].find(x=>x.dataset.stayEventId===saved.eventId);
+  if(article){article.scrollIntoView({block:'start'});article.querySelector('.stay-event-visit-link')?.focus({preventScroll:true});}
+  else modal.scrollTop=saved.scrollTop;
+ });
+ return true;
+}
+function renderStayEventVisitReturn(lang){
+ if(!stayEventVisitReturn)return;
+ const target=stayEventVisitReturn.target;
+ const panel=document.getElementById('area-content');if(!panel)return;
+ const back=eventVisitButton('‹ '+(EVENT_VISIT_UI[lang]||EVENT_VISIT_UI.en)[1],returnToStayEvent);back.classList.add('stay-event-visit-back');panel.prepend(back);
+ const place=[...panel.querySelectorAll('[data-visit-place]')].find(x=>eventVisitKey(x.dataset.visitPlace)===eventVisitKey(target.name));
+ const stop=[...panel.querySelectorAll('[data-visit-stop]')].find(x=>eventVisitKey(x.dataset.visitStop)===eventVisitKey(target.city));
+ const destination=place||stop;
+ if(!destination)return;
+ const group=destination.closest('.visit-place');if(group)group.open=true;
+ if(stop&&!place)stop.open=true;
+ requestAnimationFrame(()=>destination.scrollIntoView({block:'start'}));
+}
+
 let stayEventsRenderKey='';
 function stayEventsKey(lang){
  return JSON.stringify([lang,guest?.arrival,guest?.departure,stayEventsToday(),eventsForStay(guest?.arrival,guest?.departure,lang).map(event=>event.id)]);
@@ -226,7 +276,7 @@ function renderStayEventsSection(index,lang){
   const events=eventsForStay(guest.arrival,guest.departure,lang);
   if(!events.length)panel.append(paragraph(t[7]));
   for(const event of events){
-   const article=document.createElement('article');article.className='place-item';
+   const article=document.createElement('article');article.className='place-item';article.dataset.stayEventId=event.id;
    const heading=document.createElement('h3');heading.textContent=event.title;
    const dates=event.dates?remainingStayEventDates(event,guest.arrival,guest.departure).map(date=>stayEventDate(date,lang)).join(' · '):stayEventDate(event.start,lang,true)+(event.end!==event.start?' – '+stayEventDate(event.end,lang):'')+(event.time?' · '+event.time:'');
    const dateLine=paragraph(dates);const strong=document.createElement('strong');strong.textContent=dates;dateLine.replaceChildren(strong);
@@ -242,7 +292,7 @@ function renderStayEventsSection(index,lang){
    const links=document.createElement('div');links.className='place-links';
    addLink(links,t[4],event.source,true);
    addLink(links,t[5],'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+encodeURIComponent(event.query),true);
-   article.append(links);panel.append(article);
+   const visitTarget=eventVisitTarget(event);if(visitTarget){const label=(EVENT_VISIT_UI[lang]||EVENT_VISIT_UI.en)[0]+(lang==='ja'?'':' ')+visitTarget.city;links.append(eventVisitButton(label,()=>openStayEventVisit(event,visitTarget)));}article.append(links);panel.append(article);
   }
  }
  panel.append(paragraph(t[9]+' '+stayEventDate(STAY_EVENTS_VERIFIED,lang)+'. '+t[10],'place-note'));

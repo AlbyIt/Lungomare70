@@ -10,3 +10,5 @@
 #stay-events .stay-event-image figcaption{font-size:.75rem;line-height:1.3;color:var(--muted);margin-top:5px}
 #stay-events .stay-event-image figcaption a{text-underline-offset:3px}
 @media(max-width:600px){#detail.stay-events-dialog #detail-title{font-size:1.15rem}#detail.stay-events-dialog .dialog-body{padding-top:18px}#stay-events .stay-event-image img{height:150px}}
+
+.stay-event-visit-link{font:inherit;font-weight:600;cursor:pointer;color:#66523f;background:#f8f3ec;border:1px solid #d5c6b5;border-radius:8px;padding:.55rem .85rem;text-align:center;line-height:1.25;min-height:36px}.stay-event-visit-link:focus-visible{outline:2px solid #83684d;outline-offset:3px}.stay-event-visit-back{margin:0 0 14px;display:inline-flex;align-items:center}
