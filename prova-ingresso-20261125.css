@@ -346,3 +346,12 @@ html.wood-preview #area-content .visit-place[open] .visit-stop>summary>span{colo
 html.wood-preview #area-content .visit-stop>summary::after{border-color:#fff!important}
 html.wood-preview #area-content .visit-stop>summary .visit-map-pin svg{filter:drop-shadow(0 0 1px #fff)}
 html.wood-preview #area-content .visit-stop>summary .visit-stop-status{color:#fff0a6}
+
+/* Neutral cards; a warm outline groups the currently open destination. */
+html.wood-preview #area-content .visit-place[open]{outline:2px solid #ad947a;outline-offset:-1px;background:#fff!important}
+html.wood-preview #area-content .visit-place[open]>summary,html.wood-preview #area-content .visit-place[open]>.place-expanded{background:#fff!important}
+html.wood-preview #area-content .visit-place[open] .visit-stop,html.wood-preview #area-content .visit-place[open] .visit-stop>summary,html.wood-preview #area-content .visit-place[open] .visit-stop-body{background:#fff!important;color:#244e60!important}
+html.wood-preview #area-content .visit-place[open] .visit-stop>summary>span{color:#244e60!important}
+html.wood-preview #area-content .visit-stop>summary::after{border-color:#557d91!important}
+html.wood-preview #area-content .visit-stop>summary .visit-map-pin svg{filter:none}
+html.wood-preview #area-content .visit-stop>summary .visit-stop-status{color:#a32929}
