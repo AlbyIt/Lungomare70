@@ -84,6 +84,125 @@ const FOOD_ADDITIONS=[
  {name:"Fish Ham Burger e Fry",address:"Piazza Simoncelli 26/28, Senigallia",query:"Fish Ham Burger e Fry Piazza Simoncelli 26/28 Senigallia",source:"https://www.tripadvisor.it/Restaurant_Review-g194914-d12378976-Reviews-Fish_Ham_Burger_Fry-Senigallia_Province_of_Ancona_Marche.html",description:areaWords("Locale informale nel centro storico, con hamburger di carne e di pesce e fritti.","Casual spot in the historic centre, with meat and fish burgers and fried dishes.","Ungezwungenes Lokal in der Altstadt mit Fleisch- und Fischburgern sowie frittierten Gerichten.","Restaurant décontracté dans le centre historique, avec burgers de viande et de poisson et fritures.","Local informal en el casco histórico, con hamburguesas de carne y pescado y frituras.","Informele zaak in het historische centrum, met vlees- en visburgers en gefrituurde gerechten.","Swobodny lokal w zabytkowym centrum, z burgerami mięsnymi i rybnymi oraz daniami smażonymi."),preview:{meters:7500,coords:null,mode:"driving",photo:null,routeQuery:true}}
 ];
 for(const {preview,...place} of FOOD_ADDITIONS){AREA_PLACES.food.push(place);PLACE_PREVIEW.food.push(preview);}
+// Tripadvisor ratings: point-in-time values, with direct review links. Update per restaurant from verified sources.
+const FOOD_TRIPADVISOR={
+  "La Perla Grigia": {
+    "rating": 4.6,
+    "reviews": 279,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g3174758-d6892249-Reviews-La_Perla_Grigia-Marzocca_Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Il Tesoro dei Pirati": {
+    "rating": 3.5,
+    "reviews": 290,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2323817-Reviews-Il_Tesoro_Dei_Pirati-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Madonnina del Pescatore": {
+    "rating": 4.8,
+    "reviews": 1410,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d1011774-Reviews-Madonnina_del_Pescatore-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Mosquito BeachCafè & Bistrot": {
+    "rating": 3.6,
+    "reviews": 19,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d16813089-Reviews-Mosquito_BeachCafe_Bistrot-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "PizzAB · Bottega Pizzeria": {
+    "rating": 4.5,
+    "reviews": 11,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g3174758-d27169185-Reviews-Pizzab-Marzocca_Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Il Chioschetto di Marzocca": {
+    "rating": 4.3,
+    "reviews": 44,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g3174758-d15120926-Reviews-Il_Chioschetto-Marzocca_Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "La Bilancia": {
+    "rating": 4.5,
+    "reviews": 135,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d21347247-Reviews-La_Bilancia_L_equilibrio_Dei_Sapori-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Taverna dei Guelfi": {
+    "rating": 4.1,
+    "reviews": 1098,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2420547-Reviews-La_Taverna_dei_Guelfi-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Acqua Salata · Beach & Restaurant": {
+    "rating": 4.5,
+    "reviews": 562,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g663828-d23442482-Reviews-Acqua_Salata_di_Andrea_Caracciolo_Beach_Restaurant-Marina_di_Montemarciano_Monte.html",
+    "checked": "2026-12-12"
+  },
+  "Birreria Lady Hamilton": {
+    "rating": 4.6,
+    "reviews": 85,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2219656-Reviews-Birreria_Lady_Hamilton-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Celestino Street Burger": {
+    "rating": 4.6,
+    "reviews": 74,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g663828-d15700419-Reviews-Celestino_Street_Burger-Marina_di_Montemarciano_Montemarciano_Province_of_Ancona.html",
+    "checked": "2026-12-12"
+  },
+  "Osteria Da Chì Ragazzi": {
+    "rating": 4.7,
+    "reviews": 406,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d23314785-Reviews-Osteria_Da_Chi_Ragazzi-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Degusteria Sale & Rosmarino": {
+    "rating": 4.7,
+    "reviews": 125,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g663828-d33229276-Reviews-Degusteria_sale_rosmarino-Marina_di_Montemarciano_Montemarciano_Province_of_Anco.html",
+    "checked": "2026-12-12"
+  },
+  "Ristorante Da Carmen": {
+    "rating": 4.5,
+    "reviews": 1765,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d1863254-Reviews-Ristorante_Da_Carmen-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Ristorante Raggiazzurro": {
+    "rating": 4.5,
+    "reviews": 1973,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d1377618-Reviews-Ristorante_Raggiazzurro-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Ristorante Seta": {
+    "rating": 4.4,
+    "reviews": 849,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2160515-Reviews-Seta-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "O’ Sarracin": {
+    "rating": 4.6,
+    "reviews": 420,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d18591090-Reviews-O_Sarracin-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Flavours of Punjab": {
+    "rating": 4.9,
+    "reviews": 93,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d27701750-Reviews-Flavours_of_Punjab-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  },
+  "Fish Ham Burger e Fry": {
+    "rating": 4.6,
+    "reviews": 675,
+    "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d12378976-Reviews-Fish_Ham_Burger_Fry-Senigallia_Province_of_Ancona_Marche.html",
+    "checked": "2026-12-12"
+  }
+};
+function foodTripadvisorRating(place,lang){const r=FOOD_TRIPADVISOR[place.name];if(!r)return null;const p=document.createElement('p');p.className='place-tripadvisor';p.style.cssText='font-size:.92em;margin:.55em 0 .7em;color:inherit;line-height:1.5';const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:2px';a.textContent='Tripadvisor';p.append(a, ' · ');const b=document.createElement('strong');b.textContent=new Intl.NumberFormat(lang,{minimumFractionDigits:1,maximumFractionDigits:1}).format(r.rating)+'/5';p.append(b,' · '+new Intl.NumberFormat(lang).format(r.reviews)+' '+({it:'recensioni',en:'reviews',de:'Bewertungen',fr:'avis',es:'opiniones',nl:'beoordelingen',pl:'opinii',ro:'recenzii',cs:'recenzí',hu:'értékelés',bg:'отзива',ja:'件の口コミ'}[lang]||'reviews'));const date=document.createElement('small');date.style.cssText='display:block;opacity:.72;font-size:.85em';date.textContent=({it:'Verificato il',en:'Checked',de:'Geprüft am',fr:'Vérifié le',es:'Verificado el',nl:'Gecontroleerd op',pl:'Sprawdzono',ro:'Verificat la',cs:'Ověřeno',hu:'Ellenőrizve',bg:'Проверено',ja:'確認日'}[lang]||'Checked')+' '+new Intl.DateTimeFormat(lang,{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'UTC'}).format(new Date(r.checked+'T12:00:00Z'));p.append(date);return p;}
+
 for(const lang of AREA_LANGS)AREA_UI[lang].foodIntro=({it:'Ristoranti e pizzerie a Marzocca e dintorni.',en:'Restaurants and pizzerias in and around Marzocca.',de:'Restaurants und Pizzerien in Marzocca und Umgebung.',fr:'Restaurants et pizzerias à Marzocca et aux alentours.',es:'Restaurantes y pizzerías en Marzocca y alrededores.',nl:'Restaurants en pizzeria’s in en rond Marzocca.',pl:'Restauracje i pizzerie w Marzocca i okolicy.'})[lang];
 
 const PARTNER_SHELL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDQwQzE2IDM1IDQgMjQgNiAxNWMxLTQgNS01IDgtMyAwLTkgOC0xMSAxMC01IDMtNiAxMS00IDEwIDUgNC0yIDggMCA4IDUgMCA5LTExIDE5LTE4IDIzWiIgZmlsbD0iI2RjZWZmMCIgc3Ryb2tlPSIjMTU1YjZhIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0yNCAzOVY3TTI0IDM5IDE0IDEyTTI0IDM5bDEwLTI3TTI0IDM5IDcgMTdNMjQgMzlsMTctMjIiIHN0cm9rZT0iIzE1NWI2YSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTkgNDJoMTAiIHN0cm9rZT0iIzE1NWI2YSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K";
@@ -208,7 +327,7 @@ function renderAreaSection(index,lang){
   if(preview&&kind!=='visit'){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';links.firstElementChild.prepend(icon);}
   addLink(links,t.info,place.source,true);
   for(const link of place.extraLinks||[])addLink(links,link.label[lang],link.url,true);
-  content.append(address,description);if(kind==='visit'){for(const second of (preview?.secondaryPhotos|| (preview?.secondaryPhoto?[preview.secondaryPhoto]:[]))){const fig=document.createElement('figure');fig.className='place-photo';const photograph=document.createElement('img');photograph.src=second.photo;photograph.alt=second.alt||localizedPlaceName(place,lang);photograph.loading='lazy';photograph.referrerPolicy='no-referrer';photograph.addEventListener('error',()=>fig.remove(),{once:true});const credit=document.createElement('figcaption');credit.textContent=PLACE_HINTS[lang].photo+': '+second.credit;fig.append(photograph,credit);content.append(fig);}}
+  content.append(address,description);if(kind==='food'){const rating=foodTripadvisorRating(place,lang);if(rating)content.append(rating);}if(kind==='visit'){for(const second of (preview?.secondaryPhotos|| (preview?.secondaryPhoto?[preview.secondaryPhoto]:[]))){const fig=document.createElement('figure');fig.className='place-photo';const photograph=document.createElement('img');photograph.src=second.photo;photograph.alt=second.alt||localizedPlaceName(place,lang);photograph.loading='lazy';photograph.referrerPolicy='no-referrer';photograph.addEventListener('error',()=>fig.remove(),{once:true});const credit=document.createElement('figcaption');credit.textContent=PLACE_HINTS[lang].photo+': '+second.credit;fig.append(photograph,credit);content.append(fig);}}
   if(place.offer){const offer=document.createElement('p');offer.className='place-offer';const strong=document.createElement('strong');strong.textContent=place.offer[lang];const icon=partnerShell(lang);icon.alt='';icon.style.marginLeft='0';icon.style.marginRight='.4rem';offer.append(icon,strong);content.append(offer);}
   content.append(links);item.append(content);panel.append(item);
  }
