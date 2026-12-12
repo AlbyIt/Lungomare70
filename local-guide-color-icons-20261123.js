@@ -313,7 +313,7 @@ function renderAreaSection(index,lang){
   return badge;
  };
  const visitMapUrl=query=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+encodeURIComponent(query)+'&travelmode=driving';
- const visitMapPin=(url,label)=>{const a=document.createElement('a');a.className='visit-map-pin';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Google Maps · '+label);a.title='Google Maps';a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 4 7 12 7 12s7-8 7-12a7 7 0 0 0-7-7z"/><circle fill="#fff" cx="12" cy="9" r="3"/></svg>';a.addEventListener('click',e=>e.stopPropagation());return a;};
+ const visitMapPin=(url,label)=>{const a=document.createElement('a');a.className='visit-map-pin';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Google Maps · '+label);a.title='Google Maps';a.innerHTML=googleMapsLogo();a.addEventListener('click',e=>e.stopPropagation());return a;};
  let entries=AREA_PLACES[kind].map((place,i)=>({place,preview:previews?.[i]}));
  if(previews)entries.sort((a,b)=>(a.preview.meters??Infinity)-(b.preview.meters??Infinity));
  if(kind==='visit'){
@@ -360,7 +360,7 @@ function renderAreaSection(index,lang){
   const links=document.createElement('div');links.className=preview?'place-links-subtle':'place-links';
   const map=preview?.coords?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+preview.coords[1]+','+preview.coords[0]+(kind==='food'&&preview.mode!=='driving'?'':'&travelmode='+preview.mode):preview?.routeQuery?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+encodeURIComponent(place.query)+'&travelmode='+preview.mode:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place.query);
   if(kind!=='visit'&&kind!=='food')addLink(links,t.map,map,true);
-  if(preview&&kind!=='visit'&&kind!=='food'){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';links.firstElementChild.prepend(icon);}
+
   const infoSource=(kind==='food'&&FOOD_INFO_SOURCES[place.name])||place.source;
   if(infoSource)addLink(links,t.info,infoSource,true);
   for(const link of place.extraLinks||[])addLink(links,link.label[lang],link.url,true);
