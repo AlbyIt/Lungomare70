@@ -355,3 +355,6 @@ html.wood-preview #area-content .visit-place[open] .visit-stop>summary>span{colo
 html.wood-preview #area-content .visit-stop>summary::after{border-color:#557d91!important}
 html.wood-preview #area-content .visit-stop>summary .visit-map-pin svg{filter:none}
 html.wood-preview #area-content .visit-stop>summary .visit-stop-status{color:#a32929}
+
+/* Small breathing space inside the active location outline. */
+html.wood-preview #area-content .visit-place[open]>.place-expanded{padding-inline:4px;box-sizing:border-box}
