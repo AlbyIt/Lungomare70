@@ -373,6 +373,6 @@ html.wood-preview #area-content .visit-villages .village-detail-photo img{width:
 @media(max-width:600px){html.wood-preview #area-content .visit-villages.visit-with-thumbnail>summary{grid-template-columns:64px minmax(0,1fr) 12px!important}}
 
 /* A quiet, language-independent count for expandable sightseeing groups. */
-html.wood-preview #area-content .visit-count-badge{display:flex;align-items:center;gap:3px;white-space:nowrap;margin-top:3px;color:#876447;font:600 .76rem/1.1 system-ui,sans-serif;letter-spacing:normal}
-html.wood-preview #area-content .visit-count-badge svg{width:13px;height:13px;flex:none;display:block}
-html.wood-preview #area-content .visit-place>summary::after,html.wood-preview #area-content .visit-stop>summary::after{border-color:#876447!important}
+html.wood-preview #area-content .visit-count-badge{display:flex;align-items:center;gap:3px;white-space:nowrap;margin-top:3px;color:#94765b;font:500 .68rem/1.1 system-ui,sans-serif;letter-spacing:normal}
+html.wood-preview #area-content .visit-count-badge svg{width:11px;height:11px;flex:none;display:block}
+html.wood-preview #area-content .visit-place>summary::after,html.wood-preview #area-content .visit-stop>summary::after{border-color:#94765b!important}
