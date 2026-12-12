@@ -362,8 +362,7 @@ function renderAreaSection(index,lang){
   if(kind!=='visit')addLink(links,t.map,map,true);
   if(preview&&kind!=='visit'){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';links.firstElementChild.prepend(icon);}
   const infoSource=(kind==='food'&&FOOD_INFO_SOURCES[place.name])||place.source;
-  const redundantTripadvisor=kind==='food'&&FOOD_TRIPADVISOR[place.name]&&/tripadvisor\.(?:[a-z.]+)\//i.test(infoSource||'');
-  if(!redundantTripadvisor&&infoSource)addLink(links,t.info,infoSource,true);
+  if(infoSource)addLink(links,t.info,infoSource,true);
   for(const link of place.extraLinks||[])addLink(links,link.label[lang],link.url,true);
   if(kind==='food'&&FOOD_PHONES[place.name]&&!(place.extraLinks||[]).some(link=>link.url.startsWith('tel:'))){const phone=FOOD_PHONES[place.name];addLink(links,'+39 '+phone,'tel:+39'+phone.replace(/\D/g,''));}
   content.append(address,description);if(kind==='food'){const rating=foodTripadvisorRating(place,lang);if(rating)content.append(rating);}if(kind==='visit'){for(const second of (preview?.secondaryPhotos|| (preview?.secondaryPhoto?[preview.secondaryPhoto]:[]))){const fig=document.createElement('figure');fig.className='place-photo';const photograph=document.createElement('img');photograph.src=second.photo;photograph.alt=second.alt||localizedPlaceName(place,lang);photograph.loading='lazy';photograph.referrerPolicy='no-referrer';photograph.addEventListener('error',()=>fig.remove(),{once:true});const credit=document.createElement('figcaption');credit.textContent=PLACE_HINTS[lang].photo+': '+second.credit;fig.append(photograph,credit);content.append(fig);}}
