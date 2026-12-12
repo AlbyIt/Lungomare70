@@ -208,7 +208,7 @@ function openSection(index) {
 
  // Keep the map action immediately after the address, regardless of other section renderers.
  if(index===0){const address=document.getElementById('detail-text');const map=document.getElementById('detail-links');if(address && map && map.firstElementChild)address.insertAdjacentElement('afterend',map);}
- if(!dialog.open){dialog.showModal();document.body.classList.add('modal-open');dialog.scrollTop=0;}
+ if(!dialog.open){detailTitle.tabIndex=-1;detailTitle.style.outline='none';dialog.showModal();detailTitle.focus({preventScroll:true});document.body.classList.add('modal-open');dialog.scrollTop=0;}
  if(index===9)renderStayEventVisitReturn(selected);
 }
 function addLink(parent,label,href,external=false){const a=document.createElement('a');a.textContent=label;a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer';}parent.append(a);}
