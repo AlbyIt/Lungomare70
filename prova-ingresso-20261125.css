@@ -376,3 +376,21 @@ html.wood-preview #area-content .visit-detail-photo img{width:100%;height:auto;b
 html.wood-preview #area-content .visit-count-badge{display:flex;align-items:center;gap:3px;white-space:nowrap;margin-top:3px;color:#94765b;font:500 .68rem/1.1 system-ui,sans-serif;letter-spacing:normal}
 html.wood-preview #area-content .visit-count-badge svg{width:11px;height:11px;flex:none;display:block}
 html.wood-preview #area-content .visit-place>summary::after,html.wood-preview #area-content .visit-stop>summary::after{border-color:#94765b!important}
+
+/* Uniform closed/open indicators across all expandable guide sections. */
+html.wood-preview #detail .place-disclosure>summary::after,
+html.wood-preview #detail .house-rule-summary::after,
+html.wood-preview #detail .room-power-details>summary::after {
+ content:'';display:block;width:4px;height:4px;box-sizing:content-box;
+ align-self:center;justify-self:center;flex:0 0 4px;
+ border-right:1px solid #557d91;border-bottom:1px solid #557d91;
+ transform:rotate(45deg);transition:transform .15s ease;
+}
+html.wood-preview #detail .place-disclosure[open]>summary::after,
+html.wood-preview #detail details[open]>.house-rule-summary::after,
+html.wood-preview #detail .room-power-details[open]>summary::after {
+ content:'';transform:rotate(225deg);
+}
+html.wood-preview #detail .house-rule-summary::after,
+html.wood-preview #detail .room-power-details>summary::after {margin-left:auto;margin-right:4px}
+html.wood-preview #detail .room-power-details>summary>svg{display:none}
