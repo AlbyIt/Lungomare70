@@ -437,3 +437,10 @@ html.wood-preview #area-content .place-info-row>.place-contact-stack{display:fle
 html.wood-preview #area-content .place-info-row>.place-information{margin-left:auto;}
 html.wood-preview #area-content .food-action-row>.place-tripadvisor{margin:0!important;}
 html.wood-preview #area-content .food-action-row>.visit-map-pin{margin-bottom:0!important;}
+
+/* Force the contact buttons and web link onto one common first row, including narrow phones. */
+html.wood-preview #area-content .place-info-row{display:grid!important;grid-template-columns:minmax(0,1fr) max-content;align-items:start;gap:6px;}
+html.wood-preview #area-content .place-info-row>.place-contact-stack{grid-column:1;grid-row:1;width:auto!important;max-width:100%;margin:0!important;min-width:0!important;}
+html.wood-preview #area-content .place-info-row>.place-information{grid-column:2;grid-row:1;margin:0!important;min-height:44px;padding:4px 0 4px 2px;white-space:nowrap;align-self:start;justify-self:end;}
+html.wood-preview #area-content .place-contact-stack>.compact-contact-link{min-height:44px;max-width:100%;padding:7px 8px;gap:5px;font-size:.79rem;white-space:normal;overflow-wrap:anywhere;}
+html.wood-preview #area-content .place-info-row .place-information svg{width:18px;height:18px;}
