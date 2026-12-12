@@ -86,6 +86,18 @@ const FOOD_ADDITIONS=[
 for(const {preview,...place} of FOOD_ADDITIONS){AREA_PLACES.food.push(place);PLACE_PREVIEW.food.push(preview);}
 // Tripadvisor ratings: point-in-time values, with direct review links. Update per restaurant from verified sources.
 // Public restaurant phone contacts retrieved from venue/business listings, 2026-12-12.
+// Preferred independent information sources: official venue websites/menus first; reputable guides second.
+const FOOD_INFO_SOURCES={
+  "Madonnina del Pescatore": "https://www.morenocedroni.it/locali/la-madonnina-del-pescatore/",
+  "PizzAB · Bottega Pizzeria": "https://pizzab.it/",
+  "Birreria Lady Hamilton": "https://ladyhamilton.eatbu.com/?lang=it",
+  "Osteria Da Chì Ragazzi": "https://www.leggimenu.it/menu/osteriadachiragazzi",
+  "Ristorante Da Carmen": "https://carmen.sitoup.com/",
+  "Ristorante Seta": "https://accademiaitalianadellacucina.it/it/ristoranti/ristorante/4026-seta",
+  "O’ Sarracin": "https://www.ristomille.it/?content=ristoranteview&ristorante_id=204",
+  "Fish Ham Burger e Fry": "https://fishham.it/",
+  "Celestino Street Burger": "https://mychefradio.com/locali/celestino-street-burger/"
+};
 const FOOD_PHONES={
   "La Perla Grigia": "071 698758",
   "Il Tesoro dei Pirati": "071 69024",
@@ -349,8 +361,9 @@ function renderAreaSection(index,lang){
   const map=preview?.coords?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+preview.coords[1]+','+preview.coords[0]+(kind==='food'&&preview.mode!=='driving'?'':'&travelmode='+preview.mode):preview?.routeQuery?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Lungomare Italia 70, Marzocca di Senigallia')+'&destination='+encodeURIComponent(place.query)+'&travelmode='+preview.mode:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place.query);
   if(kind!=='visit')addLink(links,t.map,map,true);
   if(preview&&kind!=='visit'){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';links.firstElementChild.prepend(icon);}
-  const redundantTripadvisor=kind==='food'&&FOOD_TRIPADVISOR[place.name]&&/tripadvisor\.(?:[a-z.]+)\//i.test(place.source||'');
-  if(!redundantTripadvisor&&place.source)addLink(links,t.info,place.source,true);
+  const infoSource=(kind==='food'&&FOOD_INFO_SOURCES[place.name])||place.source;
+  const redundantTripadvisor=kind==='food'&&FOOD_TRIPADVISOR[place.name]&&/tripadvisor\.(?:[a-z.]+)\//i.test(infoSource||'');
+  if(!redundantTripadvisor&&infoSource)addLink(links,t.info,infoSource,true);
   for(const link of place.extraLinks||[])addLink(links,link.label[lang],link.url,true);
   if(kind==='food'&&FOOD_PHONES[place.name]&&!(place.extraLinks||[]).some(link=>link.url.startsWith('tel:'))){const phone=FOOD_PHONES[place.name];addLink(links,'+39 '+phone,'tel:+39'+phone.replace(/\D/g,''));}
   content.append(address,description);if(kind==='food'){const rating=foodTripadvisorRating(place,lang);if(rating)content.append(rating);}if(kind==='visit'){for(const second of (preview?.secondaryPhotos|| (preview?.secondaryPhoto?[preview.secondaryPhoto]:[]))){const fig=document.createElement('figure');fig.className='place-photo';const photograph=document.createElement('img');photograph.src=second.photo;photograph.alt=second.alt||localizedPlaceName(place,lang);photograph.loading='lazy';photograph.referrerPolicy='no-referrer';photograph.addEventListener('error',()=>fig.remove(),{once:true});const credit=document.createElement('figcaption');credit.textContent=PLACE_HINTS[lang].photo+': '+second.credit;fig.append(photograph,credit);content.append(fig);}}
