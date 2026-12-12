@@ -476,7 +476,7 @@ function decorateHouseRules(){
    const venue=article.querySelector(':scope > .place-address');
    if(!heading || !dateLine || !venue)continue;
    if(heading.textContent==='Presepe Ilari · Chiaravalle'){const source=article.querySelector('.place-links a');if(source)source.textContent='Comune di Chiaravalle';}
-   const row=document.createElement('details');row.className='place-disclosure stay-event-disclosure';
+   const row=document.createElement('details');row.className='place-disclosure stay-event-disclosure';row.dataset.stayEventId=article.dataset.stayEventId;
    const summary=document.createElement('summary');summary.className='stay-event-summary';
    const thumbnail=document.createElement('span');thumbnail.className='stay-event-thumbnail';thumbnail.setAttribute('aria-hidden','true');
    const fallback=()=>{thumbnail.innerHTML=svg(16);};
