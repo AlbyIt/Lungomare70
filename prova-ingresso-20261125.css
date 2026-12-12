@@ -394,3 +394,6 @@ html.wood-preview #detail .room-power-details[open]>summary::after {
 html.wood-preview #detail .house-rule-summary::after,
 html.wood-preview #detail .room-power-details>summary::after {margin-left:auto;margin-right:4px}
 html.wood-preview #detail .room-power-details>summary>svg{display:none}
+
+/* Avoid transient WebKit tap overlays on touchscreens; keyboard focus remains visible. */
+@media (hover:none) and (pointer:coarse){html.wood-preview,html.wood-preview *{-webkit-tap-highlight-color:transparent}}
