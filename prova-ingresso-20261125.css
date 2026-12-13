@@ -595,3 +595,9 @@ html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1.25re
 
 /* Optical centering of the language flag, without resizing either header control. */
 html.wood-preview .header-actions #language-flag{position:relative;top:1px;}
+
+/* Slogan widths measured for both singular and plural: retain a margin on narrow screens. */
+html.wood-preview:lang(pl) .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(.95rem,5.05vw,1.9rem);}
+html.wood-preview:lang(hu) .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1rem,5.4vw,1.9rem);}
+html.wood-preview:lang(de) .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1rem,5.55vw,1.9rem);}
+html.wood-preview:lang(ja) .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(.95rem,5.2vw,1.9rem);}
