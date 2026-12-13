@@ -1347,3 +1347,84 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
   });
  };
 })();
+
+/* Compact menu: contact shortcut, checkout in house rules, prominent from the previous day. */
+function woodCheckoutOffset(g,now=new Date()){
+ if(!g||g.invalid||!woodStayDate(g.arrival)||!woodStayDate(g.departure)||g.arrival>=g.departure)return null;
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ return Math.round((Date.parse(g.departure+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000);
+}
+const WOOD_TOMORROW_COPY={it:'Domani',en:'Tomorrow',de:'Morgen',fr:'Demain',es:'Mañana',nl:'Morgen',pl:'Jutro',ro:'Mâine',cs:'Zítra',hu:'Holnap',bg:'Утре',ja:'明日'};
+const WOOD_CHECKOUT_TOMORROW={
+ it:['Ti chiediamo di lasciare {room} entro le ore 10:00 di domani, {date}.','Vi chiediamo di lasciare {room} entro le ore 10:00 di domani, {date}.'],
+ en:['Please vacate {room} by 10:00 am tomorrow, {date}.','Please vacate {room} by 10:00 am tomorrow, {date}.'],
+ de:['Wir bitten dich, {room} morgen, {date}, bis 10:00 Uhr zu verlassen.','Wir bitten euch, {room} morgen, {date}, bis 10:00 Uhr zu verlassen.'],
+ fr:['Merci de libérer {room} demain, {date}, avant 10 h.','Merci de libérer {room} demain, {date}, avant 10 h.'],
+ es:['Te pedimos que dejes {room} mañana, {date}, antes de las 10:00.','Os pedimos que dejéis {room} mañana, {date}, antes de las 10:00.'],
+ nl:['Verlaat {room} morgen, {date}, uiterlijk om 10:00 uur.','Verlaat {room} morgen, {date}, uiterlijk om 10:00 uur.'],
+ pl:['Prosimy Cię o opuszczenie {room} jutro, {date}, do godziny 10:00.','Prosimy Was o opuszczenie {room} jutro, {date}, do godziny 10:00.'],
+ ro:['Te rugăm să eliberezi {room} mâine, {date}, până la ora 10:00.','Vă rugăm să eliberați {room} mâine, {date}, până la ora 10:00.'],
+ cs:['Prosíme tě o uvolnění {room} zítra, {date}, do 10:00.','Prosíme vás o uvolnění {room} zítra, {date}, do 10:00.'],
+ hu:['Kérünk, hogy holnap, {date}, 10:00 óráig hagyd el {room}.','Kérünk, hogy holnap, {date}, 10:00 óráig hagyjátok el {room}.'],
+ bg:['Молим те да освободиш {room} утре, {date}, до 10:00 ч.','Молим ви да освободите {room} утре, {date}, до 10:00 ч.'],
+ ja:['明日、{date}の10:00までに{room}をお空けください。','明日、{date}の10:00までに{room}をお空けください。']
+};
+(() => {
+ const previousCheckout=woodCheckoutWelcome;
+ woodCheckoutWelcome=function(g,lang,now=new Date()){
+  const copy=previousCheckout(g,lang,now),offset=woodCheckoutOffset(g,now);
+  const person=woodKnownSolo(g)?0:1,room=g?.rooms?.length>1?1:0;
+  const source=WOOD_CHECKOUT_WELCOME[lang]||WOOD_CHECKOUT_WELCOME.it;
+  if(offset===1)copy.future=(WOOD_CHECKOUT_TOMORROW[lang]||WOOD_CHECKOUT_TOMORROW.it)[person].replace('{room}',source.rooms[person][room]);
+  if(offset===0&&lang==='it')copy.intro=source.sad+' '+(person?'Vi':'Ti')+' chiediamo di lasciare '+source.rooms[person][room]+' entro le ore 10:00 di questa mattina.';
+  return copy;
+ };
+ function syncCompactMenu(lang){
+  if(!guest||guest.invalid)return;
+  const cards=document.getElementById('cards');
+  const contact=cards?.querySelector('.card[data-section="11"]'),checkout=cards?.querySelector('.card[data-section="10"]');
+  if(contact)contact.hidden=true;
+  const offset=woodCheckoutOffset(guest);
+  if(checkout){
+   const prominent=offset===1||offset===0;
+   checkout.hidden=!prominent;
+   checkout.classList.toggle('checkout-prominent',prominent);
+   if(prominent){
+    if(cards.firstElementChild!==checkout)cards.prepend(checkout);
+    checkout.classList.toggle('has-today-alert',offset===0);
+    const label=checkout.querySelector(':scope > span:not(.wood-icon)');
+    if(label){
+     let badge=label.querySelector('.today-badge');
+     if(!badge){badge=document.createElement('span');badge.className='today-badge';label.append(badge);}
+     const badgeText=offset===1?(WOOD_TOMORROW_COPY[lang]||WOOD_TOMORROW_COPY.it):(WOOD_TODAY_COPY[lang]||WOOD_TODAY_COPY.it);
+     if(badge.textContent!==badgeText)badge.textContent=badgeText;
+    }
+   }else checkout.querySelector('.today-badge')?.remove();
+  }
+  const signature=document.querySelector('.coastal-signature > #footer');
+  if(signature){
+   let button=document.getElementById('wood-contact-shortcut');
+   if(!button){
+    button=document.createElement('button');button.id='wood-contact-shortcut';button.className='wood-contact-shortcut';button.type='button';button.setAttribute('aria-haspopup','dialog');
+    button.innerHTML=svg(11)+'<span></span>';button.addEventListener('click',()=>openSection(11));signature.after(button);
+   }
+   button.querySelector('span').textContent=GUIDE[lang]?.labels?.[11]||'Contatti';
+  }
+ }
+ const previousHeader=renderPersonalHeader;
+ renderPersonalHeader=function(lang){previousHeader(lang);syncCompactMenu(lang);};
+ const previousOpen=openSection;
+ openSection=function(index){
+  previousOpen(index);
+  if(index!==5||activeSection!==5)return;
+  const panel=document.getElementById('area-content');
+  if(!panel||panel.querySelector('.rules-checkout-link'))return;
+  const button=document.createElement('button');button.type='button';button.className='house-rule-summary rules-checkout-link';
+  button.innerHTML='<span class="house-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg></span><span class="house-rule-label"></span>';
+  button.querySelector('.house-rule-label').textContent=selected==='ja'?'チェックアウト':'Check-out';
+  button.addEventListener('click',()=>{openSection(10);document.getElementById('detail').scrollTop=0;});
+  const rows=panel.querySelectorAll(':scope > details');
+  if(rows.length)rows[rows.length-1].after(button);else panel.prepend(button);
+ };
+ syncCompactMenu(document.documentElement.lang||'it');
+})();

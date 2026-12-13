@@ -538,3 +538,17 @@ html.wood-preview #detail #stay-events .stay-event-venue{padding-right:13px}
 
 /* Use the same dark program button regardless of whether a discovery link follows it. */
 html.wood-preview #detail #stay-events .stay-event-links>a.stay-event-source{background:var(--ink)!important;color:#fff!important;}
+
+/* The footer keeps one small centered contact shortcut; departure gets the arrival-size card. */
+html.wood-preview #cards>.card[data-section="10"][hidden],
+html.wood-preview #cards>.card[data-section="11"][hidden]{display:none!important;}
+html.wood-preview #cards>.card.checkout-prominent{grid-column:1/-1;width:100%;justify-content:center;justify-self:stretch;}
+html.wood-preview #cards>.card.checkout-prominent>span:not(.wood-icon){font-size:1.85rem}
+html.wood-preview #cards>.card.checkout-prominent .today-badge{margin-inline:auto}
+html.wood-preview #cards>.card.checkout-prominent:not(.has-today-alert) .today-badge{background:#557d91}
+html.wood-preview .coastal-signature>.wood-contact-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 12px;border:1px solid #fffaf2;border-radius:12px;background:var(--wood) center/cover;box-shadow:inset 0 0 0 1px #d7c0a2,0 2px 3px #29455535;color:#123e57;font:500 .92rem/1.1 Georgia,serif;white-space:nowrap;max-width:100%;}
+html.wood-preview .wood-contact-shortcut svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+html.wood-preview .wood-contact-shortcut:active{transform:translateY(2px)}
+html.wood-preview #area-content>.rules-checkout-link{display:flex;width:100%;padding:12px 0;border:0;border-bottom:1px solid #dbe3e4;background:none;color:inherit;text-align:left;font:600 .96rem/1.3 system-ui,sans-serif;cursor:pointer}
+html.wood-preview #detail #area-content>.rules-checkout-link::after{transform:rotate(-45deg)}
+@media(max-width:600px){html.wood-preview #cards>.card.checkout-prominent>span:not(.wood-icon){font-size:1.3rem}}
