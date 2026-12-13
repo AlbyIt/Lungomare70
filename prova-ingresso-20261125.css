@@ -592,3 +592,6 @@ html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1.12re
 /* More legible holiday slogan, scaled to the viewport and language. */
 html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1.25rem,5.8vw,1.9rem);}
 @media(max-width:360px){html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1.12rem,5.7vw,1.25rem);}}
+
+/* Optical centering of the language flag, without resizing either header control. */
+html.wood-preview .header-actions #language-flag{position:relative;top:2px;}
