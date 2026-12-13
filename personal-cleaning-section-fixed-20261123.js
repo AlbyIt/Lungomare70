@@ -88,7 +88,8 @@ function renderPersonalHeader(lang) {
  const title=document.getElementById('hero-title');
  const [greeting,ending]=welcome.split('{name}');
  const name=document.createElement('span');name.className='guest-name';name.textContent=guest.name+ending;
- title.replaceChildren(document.createTextNode(greeting.trim()),name);
+ const salutation=document.createElement('span');salutation.className='hero-greeting';salutation.textContent=greeting.trim();
+ title.replaceChildren(salutation,name);
  let awaiting=document.getElementById('personal-awaiting');
  if(greetingState.awaiting){
   if(!awaiting){awaiting=document.createElement('p');awaiting.id='personal-awaiting';awaiting.style.cssText='font-size:clamp(.8rem,2.5vw,1rem);font-weight:400;line-height:1.35;margin:.4rem 0;';title.after(awaiting);}

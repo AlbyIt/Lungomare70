@@ -601,3 +601,6 @@ html.wood-preview:lang(pl) .hero>#subtitle:not(.stay-day-reminder){font-size:cla
 html.wood-preview:lang(hu) .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1rem,5.4vw,1.9rem);}
 html.wood-preview:lang(de) .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1rem,5.55vw,1.9rem);}
 html.wood-preview:lang(ja) .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(.95rem,5.2vw,1.9rem);}
+
+/* Slightly smaller salutation in every language; the guest name keeps its original size. */
+html.wood-preview .personal-mode .hero h1>.hero-greeting{font-size:.84em;}
