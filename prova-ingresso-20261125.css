@@ -557,3 +557,12 @@ html.wood-preview #detail #area-content>.rules-checkout-link::after{transform:ro
 html.wood-preview .coastal-signature>.wood-contact-shortcut{min-height:28px;padding:3px 9px;gap:4px;border-radius:10px;font:500 .78rem/1.1 Georgia,serif;color:#123e57;}
 html.wood-preview .coastal-signature>.wood-contact-shortcut>span{font:inherit;color:#123e57;}
 html.wood-preview .wood-contact-shortcut svg{width:15px;height:15px;}
+
+/* Optional Lora typographic trial; keep the baseline Georgia and the prose unchanged. */
+html.wood-preview.lora-menu #cards>.card>span:not(.wood-icon):not(.room-button-signs),
+html.wood-preview.lora-menu #detail-title,
+html.wood-preview.lora-menu #guide-title,
+html.wood-preview.lora-menu .wood-contact-shortcut,
+html.wood-preview.lora-menu .wood-contact-shortcut>span,
+html.wood-preview.lora-menu .gate-shortcut,
+html.wood-preview.lora-menu #stay-events .stay-event-visit-link{font-family:'Lora',Georgia,serif!important;}

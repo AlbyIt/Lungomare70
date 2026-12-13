@@ -1428,3 +1428,6 @@ const WOOD_CHECKOUT_TOMORROW={
  };
  syncCompactMenu(document.documentElement.lang||'it');
 })();
+
+/* Compare with the default Georgia by adding font=lora to the preview URL. */
+document.documentElement.classList.toggle('lora-menu',new URLSearchParams(location.search).get('font')==='lora');
