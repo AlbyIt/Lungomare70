@@ -552,3 +552,8 @@ html.wood-preview .wood-contact-shortcut:active{transform:translateY(2px)}
 html.wood-preview #area-content>.rules-checkout-link{display:flex;width:100%;padding:12px 0;border:0;border-bottom:1px solid #dbe3e4;background:none;color:inherit;text-align:left;font:600 .96rem/1.3 system-ui,sans-serif;cursor:pointer}
 html.wood-preview #detail #area-content>.rules-checkout-link::after{transform:rotate(-45deg)}
 @media(max-width:600px){html.wood-preview #cards>.card.checkout-prominent>span:not(.wood-icon){font-size:1.3rem}}
+
+/* More discreet, centered footer contact button; same blue as the main menu. */
+html.wood-preview .coastal-signature>.wood-contact-shortcut{min-height:28px;padding:3px 9px;gap:4px;border-radius:10px;font:500 .78rem/1.1 Georgia,serif;color:#123e57;}
+html.wood-preview .coastal-signature>.wood-contact-shortcut>span{font:inherit;color:#123e57;}
+html.wood-preview .wood-contact-shortcut svg{width:15px;height:15px;}
