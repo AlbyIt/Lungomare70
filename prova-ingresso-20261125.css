@@ -612,3 +612,6 @@ html.wood-preview dialog [data-l70-dialog-heading]:focus{outline:none;}
  html.wood-preview dialog .room-gallery-bar>button:focus,
  html.wood-preview dialog #close:focus{outline:none!important;outline-offset:0!important;}
 }
+
+/* Give the assigned room name the hierarchy of a section subheading. */
+html.wood-preview #detail .room-identity-row>strong{font-size:1.38rem;line-height:1.2;font-weight:700;color:#123e57;}
