@@ -208,7 +208,7 @@ function openSection(index) {
 
  // Keep the map action immediately after the address, regardless of other section renderers.
  if(index===0){const address=document.getElementById('detail-text');const map=document.getElementById('detail-links');if(address && map && map.firstElementChild)address.insertAdjacentElement('afterend',map);}
- if(!dialog.open){detailTitle.tabIndex=-1;detailTitle.style.outline='none';dialog.showModal();detailTitle.focus({preventScroll:true});document.body.classList.add('modal-open');dialog.scrollTop=0;}
+ if(!dialog.open){detailTitle.tabIndex=-1;detailTitle.setAttribute('autofocus','');detailTitle.style.outline='none';dialog.showModal();detailTitle.focus({preventScroll:true});document.body.classList.add('modal-open');dialog.scrollTop=0;}
  if(index===9)renderStayEventVisitReturn(selected);
  window.L70SyncLegalNotes?.();
 }
@@ -255,7 +255,7 @@ render();
   const footer=document.querySelector('.coastal-signature');if(!footer||document.getElementById('photo-credits-dialog')||!collectPhotoCredits().length)return;
   const button=document.createElement('button');button.type='button';button.id='photo-credits-link';button.className='photo-credits-link';
   const popup=document.createElement('dialog');popup.id='photo-credits-dialog';popup.setAttribute('aria-labelledby','photo-credits-title');
-  const bar=document.createElement('div');bar.className='dialog-bar';const heading=document.createElement('h2');heading.id='photo-credits-title';const close=document.createElement('button');close.type='button';close.textContent='×';bar.append(heading,close);
+  const bar=document.createElement('div');bar.className='dialog-bar';const heading=document.createElement('h2');heading.id='photo-credits-title';heading.tabIndex=-1;heading.setAttribute('autofocus','');heading.setAttribute('data-l70-dialog-heading','');const close=document.createElement('button');close.type='button';close.textContent='×';bar.append(heading,close);
   const list=document.createElement('div');list.className='dialog-body photo-credits-list';popup.append(bar,list);document.body.append(popup);
   window.L70SyncLegalNotes=()=>{const body=document.querySelector('#detail .dialog-body');if(activeSection===11&&body){if(button.parentElement!==body)body.append(button);}else button.remove();};
   const title=()=>creditLabels[selected]||creditLabels.en;
@@ -266,7 +266,7 @@ render();
     const p=document.createElement('p');const name=document.createElement('strong');name.textContent=entry.title+' — ';p.append(name);link(p,entry.credit,entry.source);if(entry.license){p.append(' · ');link(p,entry.license,entry.licenseUrl);}list.append(p);
    }
    const parking=document.createElement('p');parking.textContent='Parcheggio · Google Street View · © 2026 Google';list.append(parking);
-   popup.showModal();
+   popup.showModal();heading.focus({preventScroll:true});
   });
   close.addEventListener('click',()=>popup.close());
   refreshTitle();document.getElementById('language')?.addEventListener('change',refreshTitle);window.addEventListener('hashchange',refreshTitle);

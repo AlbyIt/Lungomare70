@@ -104,7 +104,7 @@
   let win=document.getElementById('beach-weather-dialog');
   if(!win){
    win=el('dialog','beach-weather-window');win.id='beach-weather-dialog';win.setAttribute('aria-labelledby','beach-weather-dialog-title');
-   const bar=el('div','dialog-bar'),title=el('h2');title.id='beach-weather-dialog-title';
+   const bar=el('div','dialog-bar'),title=el('h2');title.id='beach-weather-dialog-title';title.tabIndex=-1;title.setAttribute('autofocus','');title.setAttribute('data-l70-dialog-heading','');
    const close=el('button','beach-weather-close','×');close.type='button';close.addEventListener('click',closeWeather);bar.append(title,close);
    const body=el('div','beach-weather-window__body');win.append(bar,body);document.body.append(win);
    win.addEventListener('close',()=>{if(!win.open)body.replaceChildren();});
@@ -112,7 +112,7 @@
   win.querySelector('h2').textContent=(COPY[lang]||COPY.it).title;
   win.querySelector('.beach-weather-close').setAttribute('aria-label',GUIDE[lang]?.close||GUIDE.it.close);
   const body=win.querySelector('.beach-weather-window__body');body.replaceChildren();
-  win.showModal();mount(lang,body);
+  win.showModal();win.querySelector('h2').focus({preventScroll:true});mount(lang,body);
  }
  function mountLauncher(lang){
   const area=document.getElementById('area-content');if(!area)return;

@@ -1336,12 +1336,12 @@ function woodCheckoutWelcome(g,lang,now=new Date()){
   button.addEventListener('click',()=>{
    dismiss();popup=document.createElement('dialog');popup.className='room-gallery-dialog';popup.setAttribute('aria-labelledby','room-gallery-heading');
    const bar=document.createElement('div');bar.className='room-gallery-bar';
-   const heading=document.createElement('h2');heading.id='room-gallery-heading';heading.textContent=copy[0]+' · '+identity;
+   const heading=document.createElement('h2');heading.id='room-gallery-heading';heading.tabIndex=-1;heading.setAttribute('autofocus','');heading.setAttribute('data-l70-dialog-heading','');heading.textContent=copy[0]+' · '+identity;
    const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',copy[1]);close.addEventListener('click',dismiss);
    const photos=document.createElement('div');photos.className='room-gallery-images';
    for(const source of roomPhotos[room]||[]){const img=document.createElement('img');img.src=source;img.alt=identity;photos.append(img);}
    bar.append(heading,close);popup.append(bar,photos);document.body.append(popup);
-   popup.addEventListener('cancel',event=>{event.preventDefault();dismiss();});popup.showModal();
+   popup.addEventListener('cancel',event=>{event.preventDefault();dismiss();});popup.showModal();heading.focus({preventScroll:true});
   });
   figure.classList.add('has-room-gallery');figure.append(button);
   });
