@@ -31,6 +31,8 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 #compose .panel{background:var(--paper);width:min(100%,480px);max-height:calc(100dvh - 20px);overflow:auto;padding:13px;border-radius:15px;box-shadow:0 12px 45px #0003}
 #composeText{display:block;width:100%;min-height:240px;height:40dvh;resize:vertical;margin-top:8px;padding:8px;border:1px solid #c5b29b;border-radius:8px;background:#fffdf9;color:var(--ink);font:400 16px/1.35 'Source Sans 3',system-ui,sans-serif}
 #composeActions{display:flex;gap:7px;align-items:center;margin-top:7px}#composeActions button{flex:1;margin:0}#composeHint{min-height:1em}.compose-mode{display:flex;gap:4px;margin:6px 0}.compose-mode button{flex:1;font:650 15px/1.2 'Source Sans 3',system-ui,sans-serif;min-height:36px;border:1px solid #c5b29b;border-radius:8px;color:#123e57;background:#fffaf2;cursor:pointer}.compose-mode button[aria-pressed=true]{background:#185873;color:white;border-color:#185873}
+#copyMessage.copied{background:#236849;color:#fff;text-shadow:none;border-color:#236849;box-shadow:none;font-size:15px;transition:background .15s ease}
+#copyMessage:active{transform:scale(.97)}
 </style></head><body><main><header><div class="mark"><img src="../assets/logo-sfondo-bianco-20261124.jpg" alt="Lungomare 70"></div><div><h1 class="wordmark" aria-label="Lungomare 70 – Preventivi"><svg class="brand-logo-initial" viewBox="155 948 232 232" aria-hidden="true" focusable="false"><defs><clipPath id="brand-original-l"><path d="M155 948H365V1014H302V1118H387V1180H155Z"/></clipPath></defs><image href="../assets/logo-sfondo-bianco-20261124.jpg" width="1536" height="1403" clip-path="url(#brand-original-l)"/></svg>UNGOMARE<b class="brand-number"><svg class="brand-logo-number" viewBox="1200 1000 166 131" aria-hidden="true" focusable="false"><defs><filter id="brand-70-shell-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.443137 0 0 0 0 0.596078 0 0 0 0 0.662745 -1 -1 -1 0 3"/></filter></defs><defs><clipPath id="brand-seven-crop"><rect x="1200" y="1000" width="86" height="131"/></clipPath><clipPath id="brand-zero-crop"><rect x="1286" y="1000" width="80" height="131"/></clipPath></defs><g clip-path="url(#brand-seven-crop)"><image href="../assets/logo-sfondo-bianco-20261124.jpg" width="1536" height="1403" filter="url(#brand-70-shell-blue)"/></g><g transform="translate(1286 1124) scale(.88) translate(-1286 -1124)" clip-path="url(#brand-zero-crop)"><image href="../assets/logo-sfondo-bianco-20261124.jpg" width="1536" height="1403" filter="url(#brand-70-shell-blue)"/></g></svg></b></h1><p class="brand-sub">Preventivi · Alberto &amp; Cinzia · Uso interno</p></div><nav class="app-links" id="appLinks" aria-label="Accessi rapidi" hidden><a class="app-link" id="calendarLink" aria-label="Apri Google Calendar" title="Google Calendar" rel="noopener noreferrer" target="_blank" href="https://calendar.google.com/calendar/"><img src="https://play-lh.googleusercontent.com/vEoqLbT_QkYcEaawWBRc22N6i98OUtOUpM1LmKdVs_xx7lCsUyFfV0ZiqoUXjMijUteiBhhN4K5MpoF96FRNOg=w240-h480" alt="Google Calendar" referrerpolicy="no-referrer"></a></nav></header>
 <div id="accessMessage" class="error" hidden>Accesso riservato. Apri il tuo collegamento personale.</div>
 <form id="quoteForm" hidden>
@@ -119,11 +121,19 @@ $('modeOffer').addEventListener('click',()=>setComposeMode('offer'));
 $('modeHold').addEventListener('click',()=>setComposeMode('hold'));
 $('paymentDeadline').addEventListener('change',()=>{if(!composeEdited)regenerateMessage();else $('composeHint').textContent='Premi Rigenera per aggiornare la scadenza.';});
 $('regenerate').addEventListener('click',regenerateMessage);
+let copyFeedbackTimer;
+function resetCopyFeedback(){clearTimeout(copyFeedbackTimer);$('copyMessage').textContent='Copia messaggio';$('copyMessage').classList.remove('copied');}
+function confirmCopy(){clearTimeout(copyFeedbackTimer);$('copyMessage').textContent='✓ Messaggio copiato';$('copyMessage').classList.add('copied');$('composeHint').textContent='Messaggio copiato. Incollalo su WhatsApp o in una email.';copyFeedbackTimer=setTimeout(resetCopyFeedback,2600);}
 $('copyMessage').addEventListener('click',async()=>{
  const field=$('composeText');if(!composeState||!field.value.trim())return;
- try{await navigator.clipboard.writeText(field.value);$('composeHint').textContent='Messaggio copiato. Incollalo su WhatsApp o in una email.';}
- catch(e){field.focus();field.select();field.setSelectionRange(0,field.value.length);try{if(document.execCommand('copy')){$('composeHint').textContent='Messaggio copiato. Incollalo su WhatsApp o in una email.';return;}}catch(e){}$('composeHint').textContent='Testo selezionato: tieni premuto e scegli Copia.';}
+ resetCopyFeedback();$('copyMessage').textContent='Copio…';
+ try{await navigator.clipboard.writeText(field.value);confirmCopy();}
+ catch(e){field.focus();field.select();field.setSelectionRange(0,field.value.length);try{if(document.execCommand('copy')){confirmCopy();return;}}catch(e){}resetCopyFeedback();$('composeHint').textContent='Testo selezionato: tieni premuto e scegli Copia.';}
 });
+$('composeText').addEventListener('input',resetCopyFeedback);
+$('closeCompose').addEventListener('click',resetCopyFeedback);
+$('modeOffer').addEventListener('click',resetCopyFeedback);
+$('modeHold').addEventListener('click',resetCopyFeedback);
 
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const minDate=today>'2027-03-01'?today:'2027-03-01',maxArrival='2027-10-31',maxDeparture='2027-11-01';let arrival='',departure='',draft='',selectedMonth=2,generation=0;const dayMs=86400000;
 const dateISO=(m,d)=>new Date(Date.UTC(2027,m,d)).toISOString().slice(0,10),months=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
