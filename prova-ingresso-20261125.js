@@ -1435,3 +1435,6 @@ const WOOD_CHECKOUT_TOMORROW={
 
 /* Approved default typeface; font=georgia remains available for comparison. */
 document.documentElement.classList.toggle('source-sans-menu',new URLSearchParams(location.search).get('font')!=='georgia');
+
+/* Native language names only; leave option values and language selection unchanged. */
+for(const option of document.querySelectorAll('#language option')){option.textContent=option.textContent.replace(/\s+–\s+(?:CS|HU|RO|BG|JA)$/u,'');}
