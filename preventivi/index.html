@@ -78,7 +78,7 @@ function makeMessage(data,op,stay,bank,name,mode='offer',deadline=''){
    if(!deadline)throw Error('Indica la scadenza del bonifico');
    payment='Per rendere definitiva la prenotazione, chiediamo il versamento di un acconto del 50%, pari a '+euro(deposit/100)+', tramite bonifico bancario:\nIntestatario: '+bank.intestatario+'\nIBAN: '+bank.iban+'\nCausale: Acconto soggiorno '+(name?name+' – ':'')+formatDate(stay.a)+' – '+formatDate(stay.b)+'\n\nTerremo la sistemazione riservata fino al '+formatDate(deadline)+'. In assenza del bonifico entro tale data, dovremo purtroppo renderla nuovamente disponibile per altre richieste.\n\nIl saldo di '+euro(balance/100)+' potrà essere versato all’arrivo.';
  }else{
-   payment=provisional?'Il soggiorno è da confermare e la disponibilità va verificata prima di procedere.':'Se la proposta è di vostro interesse, restiamo a disposizione per confermare la disponibilità e procedere con la prenotazione. Per il momento non abbiamo bloccato la camera.';
+   payment='Le condizioni di pagamento prevedono un acconto del 50% tramite bonifico bancario e il saldo all’arrivo. '+(provisional?'Il soggiorno è da confermare e la disponibilità va verificata prima di procedere.':'Se la proposta è di vostro interesse, restiamo a disposizione per confermare la disponibilità e procedere con la prenotazione. Per il momento non abbiamo bloccato la camera.');
  }
  return intro+'\n\nPrezzo complessivo del soggiorno: '+euro(total/100)+' (tassa di soggiorno esclusa, se dovuta).\n\n'+payment+'\n\nUn caro saluto,\nCinzia e Alberto\nB&B Lungomare 70';
 }
