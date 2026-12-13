@@ -558,11 +558,9 @@ html.wood-preview .coastal-signature>.wood-contact-shortcut{min-height:28px;padd
 html.wood-preview .coastal-signature>.wood-contact-shortcut>span{font:inherit;color:#123e57;}
 html.wood-preview .wood-contact-shortcut svg{width:15px;height:15px;}
 
-/* Optional Lora typographic trial; keep the baseline Georgia and the prose unchanged. */
-html.wood-preview.lora-menu #cards>.card>span:not(.wood-icon):not(.room-button-signs),
-html.wood-preview.lora-menu #detail-title,
-html.wood-preview.lora-menu #guide-title,
-html.wood-preview.lora-menu .wood-contact-shortcut,
-html.wood-preview.lora-menu .wood-contact-shortcut>span,
-html.wood-preview.lora-menu .gate-shortcut,
-html.wood-preview.lora-menu #stay-events .stay-event-visit-link{font-family:'Lora',Georgia,serif!important;}
+/* Optional Source Sans 3 trial: main screen only. Default Georgia is unchanged. */
+html.wood-preview.source-sans-menu #cards>.card>span:not(.wood-icon):not(.room-button-signs),
+html.wood-preview.source-sans-menu #guide-title,
+html.wood-preview.source-sans-menu .wood-contact-shortcut,
+html.wood-preview.source-sans-menu .wood-contact-shortcut>span,
+html.wood-preview.source-sans-menu .gate-shortcut{font-family:'Source Sans 3',system-ui,sans-serif!important;font-weight:400!important;}
