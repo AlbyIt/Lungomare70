@@ -1401,6 +1401,10 @@ const WOOD_CHECKOUT_TOMORROW={
     }
    }else checkout.querySelector('.today-badge')?.remove();
   }
+  // Approved order, preserving full-width access and departure actions.
+  const normalOrder=[0,14,3,1,2,15,7,12,9,16,13,4,5,10,11];
+  const order=(offset===0||offset===1)?[10,...normalOrder.filter(n=>n!==10)]:normalOrder;
+  if(cards){const sorted=order.map(n=>cards.querySelector('.card[data-section="'+n+'"]')).filter(Boolean);if(sorted.length===cards.children.length&&sorted.some((node,i)=>cards.children[i]!==node))for(const node of sorted)cards.append(node);}
   const signature=document.querySelector('.coastal-signature > #footer');
   if(signature){
    let button=document.getElementById('wood-contact-shortcut');
