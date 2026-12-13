@@ -588,3 +588,7 @@ html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1.12re
  html.wood-preview .topbar .brand>img{width:47px;height:45px;}
  html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1rem,5vw,1.12rem);}
 }
+
+/* More legible holiday slogan, scaled to the viewport and language. */
+html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1.25rem,5.8vw,1.9rem);}
+@media(max-width:360px){html.wood-preview .hero>#subtitle:not(.stay-day-reminder){font-size:clamp(1.12rem,5.7vw,1.25rem);}}
