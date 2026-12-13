@@ -1,6 +1,6 @@
-// Package version: d59121696971558bab2f
+// Package version: c4722b4a1a3fb1ffa16d
 'use strict';
-importScripts('./asset-manifest.js?v=d59121696971558bab2f');
+importScripts('./asset-manifest.js?v=c4722b4a1a3fb1ffa16d');
 const PREFIX='l70-guide-',CACHE=PREFIX+L70_ASSETS.version;
 const optionalCache=CACHE+'-images';
 const optionalImages=new Set(L70_ASSETS.externalImages||[]);

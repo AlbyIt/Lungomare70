@@ -1429,5 +1429,5 @@ const WOOD_CHECKOUT_TOMORROW={
  syncCompactMenu(document.documentElement.lang||'it');
 })();
 
-/* Compare with default Georgia using font=source-sans in the preview URL. */
-document.documentElement.classList.toggle('source-sans-menu',new URLSearchParams(location.search).get('font')==='source-sans');
+/* Approved default typeface; font=georgia remains available for comparison. */
+document.documentElement.classList.toggle('source-sans-menu',new URLSearchParams(location.search).get('font')!=='georgia');
