@@ -65,25 +65,40 @@ function makeMessage(data,op,stay,bank,name,mode='offer',deadline=''){
  const total=Math.round(Number(op.direct)*100);
  if(!Number.isSafeInteger(total)||total<0)throw Error('Prezzo non valido');
  const deposit=Math.round(total/2),balance=total-deposit;
- const dateSpan=(a,b)=>'dal '+formatDate(a)+' al '+formatDate(b);
- const qty=occupancyText(Number(data.adulti),Number(data.bambini));
+ const amount=cents=>'€ '+new Intl.NumberFormat('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2}).format(cents/100);
+ const months=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+ const dateParts=s=>{const [y,m,d]=s.split('-').map(Number);return {y,m,d};};
+ const longDate=s=>{const {y,m,d}=dateParts(s);return d+' '+months[m-1]+' '+y;};
+ const dateSpan=(a,b)=>{const x=dateParts(a),y=dateParts(b);
+   const from=x.y!==y.y?longDate(a):x.m!==y.m?x.d+' '+months[x.m-1]:String(x.d);
+   return 'dal '+from+' al '+longDate(b);
+ };
  const period=dateSpan(stay.a,stay.b);
- const rooms=op.segments.map(s=>{
-   let line='• '+s.room;
+ const qty=occupancyText(Number(data.adulti),Number(data.bambini));
+ const nights=' ('+data.notti+(data.notti===1?' notte':' notti')+')';
+ const roomName=s=>String(s.room).replace(/^\d+\s+/, '');
+ const simple=op.segments.length===1&&!data.trasferimento&&!data.gruppo;
+ const room=simple?'la camera '+roomName(op.segments[0]):op.segments.length===1?'la seguente sistemazione':'le seguenti sistemazioni';
+ const details=op.segments.map(s=>{
+   let line='• Camera '+roomName(s);
    if(data.trasferimento)line+=' '+dateSpan(s.arrivo,s.partenza);
    if(data.gruppo)line+=' ('+occupancyText(Number(s.adulti),Number(s.bambini))+')';
    return line;
  }).join('\n');
  const provisional=!!(op.deroghe||op.chiusuraPrevista||(data.chiusurePreviste||[]).length||op.segments.some(s=>s.chiusureTariffa?.length||s.warning));
- const intro=(name?'Buongiorno '+name+',':'Buongiorno,')+'\n\n'+(mode==='hold'?'Grazie per aver scelto il Lungomare 70! Come concordato, abbiamo riservato per voi la seguente sistemazione:':('Grazie per la vostra richiesta. '+(provisional?'Vi proponiamo, in via indicativa,':'Vi proponiamo')+' il seguente soggiorno al Lungomare 70:'))+'\n'+period+' ('+data.notti+(data.notti===1?' notte':' notti')+'), per '+qty+'.\n'+rooms;
- let payment;
+ const greeting=(name?'Buongiorno '+name+',':'Buongiorno,')+'\n\n';
  if(mode==='hold'){
    if(!deadline)throw Error('Indica la scadenza del bonifico');
-   payment='Per rendere definitiva la prenotazione, chiediamo il versamento di un acconto del 50%, pari a '+euro(deposit/100)+', tramite bonifico bancario:\nIntestatario: '+bank.intestatario+'\nIBAN: '+bank.iban+'\nCausale: Acconto soggiorno '+(name?name+' – ':'')+formatDate(stay.a)+' – '+formatDate(stay.b)+'\n\nTerremo la sistemazione riservata fino al '+formatDate(deadline)+'. In assenza del bonifico entro tale data, dovremo purtroppo renderla nuovamente disponibile per altre richieste.\n\nIl saldo di '+euro(balance/100)+' potrà essere versato all’arrivo.';
- }else{
-   payment='Le condizioni di pagamento prevedono un acconto del 50% tramite bonifico bancario e il saldo all’arrivo. '+(provisional?'Il soggiorno è da confermare e la disponibilità va verificata prima di procedere.':'Se la proposta è di vostro interesse, restiamo a disposizione per confermare la disponibilità e procedere con la prenotazione. Per il momento non abbiamo bloccato la camera.');
+   const stayText='Abbiamo riservato per voi '+room+' '+period+', per '+qty+nights+'.'+(simple?'':'\n'+details);
+   const availability=simple?'Fino a quella data vi riserveremo la camera. Nel caso l’acconto non dovesse arrivare, dovremo renderla nuovamente disponibile.':'Fino a quella data vi riserveremo le sistemazioni. Nel caso l’acconto non dovesse arrivare, dovremo renderle nuovamente disponibili.';
+   const causeDate=period.replace(/^dal /,'').replace(' al ','–');
+   return greeting+'è un vero piacere avervi come nostri ospiti!\n\n'+stayText+'\nIl prezzo complessivo è di '+amount(total)+', colazione e tassa di soggiorno incluse.\n\nPotrete confermare la prenotazione versando un acconto di '+amount(deposit)+' entro il '+longDate(deadline)+'.\n'+availability+'\n\nDi seguito i dati per il bonifico:\nIntestatario: '+bank.intestatario+'\nIBAN: '+bank.iban+'\nCausale: Acconto soggiorno '+(name?name+', ':'')+causeDate+'\n\nPotrete effettuare il saldo di '+amount(balance)+' comodamente all’arrivo.\n\nVi aspettiamo!\nCinzia & Alberto';
  }
- return intro+'\n\nPrezzo complessivo del soggiorno, colazione e tassa di soggiorno incluse: '+euro(total/100)+'.\n\n'+payment+'\n\nUn caro saluto,\nCinzia e Alberto\nB&B Lungomare 70';
+ const discounted=Number(op.full)>Number(op.direct);
+ const tariff=discounted?'tariffa scontata per prenotazione diretta':'tariffa per prenotazione diretta';
+ const offerPeriod=period[0].toUpperCase()+period.slice(1)+', per '+qty+nights+', vi proponiamo '+(provisional?'in via indicativa ':'')+room;
+ const proposal=simple?offerPeriod+' a '+amount(total)+' ('+tariff+').':offerPeriod+':\n'+details+'\nPrezzo complessivo: '+amount(total)+' ('+tariff+').';
+ return greeting+'è un vero piacere aver ricevuto la vostra richiesta!\n\n'+proposal+'\nColazione e tassa di soggiorno sono incluse.'+(provisional?'\nDisponibilità e condizioni da verificare prima della conferma.':'')+'\n\nPer confermare la prenotazione è previsto un acconto del 50% tramite bonifico, con saldo all’arrivo.\n\nRestiamo in attesa di un vostro gradito riscontro.\n\nUn caro saluto dal mare,\nCinzia & Alberto';
 }
 function regenerateMessage(){
  if(!composeState)return;
