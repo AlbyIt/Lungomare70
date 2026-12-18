@@ -53,6 +53,7 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 .occ-suggestion{border:1px dashed var(--route-color);background:var(--route-bg);z-index:3;display:grid;place-items:center;top:var(--top,2px);height:var(--thickness,14px)}
 .occ-route-0{--route-color:#24703c;--route-bg:#d2f3ca}.occ-route-1{--route-color:#704590;--route-bg:#f2e7fa}.occ-alternate{--route-color:#6b7480;--route-bg:#fff}
 .occ-route-number{font:700 8px/1 system-ui,sans-serif;color:var(--route-color)}
+.occ-link-icon{position:absolute;left:2px;top:50%;transform:translateY(-50%);width:11px;max-width:calc(100% - 3px);height:11px;color:#245e35;pointer-events:none}
 .occ-overlay{grid-column:2/-1;grid-row:2/6;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
 .occ-legend{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:3px 4px;max-width:100%;overflow-x:auto;white-space:nowrap;font:500 clamp(8px,2.38vw,10px)/1.1 system-ui,sans-serif}
 .occ-legend span{display:inline-flex;align-items:center;gap:2px}.occ-legend img{width:11px;height:11px;display:inline-block}
@@ -344,6 +345,19 @@ function occLine(svg,name,attrs){
  Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));
  svg.append(node);
 }
+function occGroupLink(mark){
+ const icon=document.createElementNS(occSVG,'svg');
+ icon.setAttribute('class','occ-link-icon');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+ occLine(icon,'path',{d:'M10 13.5a4 4 0 0 0 5.7 0l4-4a4 4 0 0 0-5.7-5.7l-2 2m2 4.7a4 4 0 0 0-5.7 0l-4 4a4 4 0 0 0 5.7 5.7l2-2',fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+ mark.append(icon);
+}
+function occGroupPrevious(segments,s){
+ const same=(a,b)=>Number.isInteger(Number(a.adulti))&&Number(a.adulti)>0&&a.adulti===b.adulti&&a.bambini===b.bambini;
+ const before=segments.filter(p=>p.partenza===s.arrivo&&same(p,s));
+ if(before.length!==1||before[0].room===s.room)return null;
+ const after=segments.filter(q=>q.arrivo===before[0].partenza&&same(q,before[0]));
+ return after.length===1?before[0]:null;
+}
 function drawOcc(){
  const snap=occSnapshot;if(!snap)return;
  const count=snap.rooms[0].length,first=occDay(snap.first),from=occDay(arrival)-first,to=occDay(departure)-first;
@@ -372,14 +386,19 @@ function drawOcc(){
  sc.addEventListener('scroll',onScroll,{passive:true});
  const frame=el('div','','occ-frame');frame.style.setProperty('--from',from+2);frame.style.setProperty('--to',to+2);grid.append(frame);
  const offers=visualOffers(occQuote),split=!group&&!!occQuote?.trasferimento,two=split&&offers.length>1;
- let shownGroup=[];
+ let shownGroup=[],groupDetails='';
  const overlay=document.createElementNS(occSVG,'svg');overlay.setAttribute('class','occ-overlay');overlay.setAttribute('aria-hidden','true');overlay.setAttribute('viewBox','0 0 '+(count*20)+' 72');overlay.setAttribute('preserveAspectRatio','none');
  const roomIndex=s=>occNames.indexOf(s.room);
  offers.forEach((op,k)=>{
  const pathClass=split?'occ-route-'+k:k>0?'occ-alternate':'occ-route-0';
  const segments=op.segments.filter(s=>roomIndex(s)>=0&&occDay(s.arrivo)>=first&&occDay(s.partenza)<=first+count);
  if(group&&(segments.length!==op.segments.length||!segments.length||segments.some(s=>{const x=occDay(s.arrivo)-first,y=occDay(s.partenza)-first;return !Number.isInteger(x)||!Number.isInteger(y)||y<=x||snap.rooms[roomIndex(s)].slice(x,y).some(Boolean);})))return;
- if(group)shownGroup=[...new Set(segments.map(s=>s.room))];
+ if(group){
+ shownGroup=[...new Set(segments.map(s=>s.room))];
+ const changes=segments.flatMap(s=>{const p=occGroupPrevious(segments,s);return p?[{p,s}]:[]});
+ const staying=segments.filter(s=>s.arrivo===arrival&&s.partenza===departure);
+ if(occQuote.trasferimento&&changes.length===1&&staying.length===1)groupDetails=staying[0].room+' per tutto il soggiorno · '+changes[0].p.room+' → '+changes[0].s.room+' il '+formatDate(changes[0].s.arrivo);
+ }
  const height=two?7:14,top=two?(k?9:2):2;
  segments.forEach((s,i)=>{
  const r=roomIndex(s),x=occDay(s.arrivo)-first,y=occDay(s.partenza)-first;
@@ -387,8 +406,10 @@ function drawOcc(){
  const mark=el('div','','occ-bar occ-suggestion '+pathClass);mark.style.setProperty('--left',100*x/count+'%');mark.style.setProperty('--span',100*(y-x)/count+'%');mark.style.setProperty('--top',top+'px');mark.style.setProperty('--thickness',height+'px');
  mark.setAttribute('aria-label',(group?'Combinazione per il gruppo':split?'Soluzione '+(k+1)+', tappa '+(i+1):'Prenotabile')+': '+s.room);tracks[r].append(mark);
  if(k===0)frame.classList.add('is-bookable');
+ if(group&&s.arrivo===arrival)occGroupLink(mark);
  if(split&&!two&&y-x>1)mark.append(el('span',String(i+1),'occ-route-number'));
- const prev=segments[i-1];if(!split||!prev||prev.partenza!==s.arrivo||roomIndex(prev)===r)return;
+ const prev=group&&occQuote.trasferimento?occGroupPrevious(segments,s):segments[i-1];
+ if((!split&&!(group&&occQuote.trasferimento))||!prev||prev.partenza!==s.arrivo||roomIndex(prev)===r)return;
  const pivot=x*20+(two?(k?1.8:-1.8):0),y1=roomIndex(prev)*18+top+height/2,y2=r*18+top+height/2;
  const d='M '+(pivot-5)+' '+y1+' H '+pivot+' V '+y2+' H '+(pivot+5);
  const col=k?'#704590':'#24703c';
@@ -405,7 +426,7 @@ function drawOcc(){
  entry.append(document.createTextNode(txt));legend.append(entry);
  });
  occNode.replaceChildren(sc,legend);
- if(shownGroup.length)occNode.append(el('p','In verde: '+shownGroup.join(' + ')+(occQuote.trasferimento?' (con cambio camera)':' insieme'),'occ-status'));
+ if(shownGroup.length)occNode.append(el('p','In verde: '+(groupDetails||(occQuote.trasferimento?'camere dello stesso soggiorno, con cambio camera':shownGroup.join(' + ')+' insieme')),'occ-status'));
  if(occQuote&&(!offers.length||(group&&!shownGroup.length)))occNode.append(el('p','Nessuna soluzione prenotabile per tutte le notti alle condizioni attuali.','occ-status'));
  if(previous)sc.scrollLeft=previous;
 }
