@@ -49,7 +49,7 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 .occ-bar{position:absolute;left:calc(var(--left) + 1px);width:calc(var(--span) - 2px);top:2px;height:14px;border-radius:3px;white-space:nowrap}
 .occ-state-1{background:#777269}.occ-state-2{background:#b3daa7}.occ-state-3{background:#2a56a4}.occ-state-4{background:#b64148}
 .occ-suggestion{border:1px dashed var(--route-color);background:var(--route-bg);z-index:3;display:grid;place-items:center;top:var(--top,2px);height:var(--thickness,14px)}
-.occ-route-0{--route-color:#154c94;--route-bg:#dfedff}.occ-route-1{--route-color:#704590;--route-bg:#f2e7fa}.occ-alternate{--route-color:#6b7480;--route-bg:#fff}
+.occ-route-0{--route-color:#237047;--route-bg:#e1f4e8}.occ-route-1{--route-color:#704590;--route-bg:#f2e7fa}.occ-alternate{--route-color:#6b7480;--route-bg:#fff}
 .occ-route-number{font:700 8px/1 system-ui,sans-serif;color:var(--route-color)}
 .occ-overlay{grid-column:2/-1;grid-row:2/6;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
 .occ-legend{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:3px 4px;max-width:100%;overflow-x:auto;white-space:nowrap;font:500 clamp(8px,2.38vw,10px)/1.1 system-ui,sans-serif}
@@ -57,7 +57,7 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 .occ-swatch{display:inline-block;width:8px;height:8px;flex-shrink:0;border-radius:2px}
 .occ-status{font:500 11px/1.2 system-ui,sans-serif;margin:4px 6px}
 .quote-retry{margin:8px 0 0}
-.occ-route-label{font-weight:700;color:#154c94}.occ-route-label.alt{color:#704590}
+.occ-route-label{font-weight:700;color:#237047}.occ-route-label.alt{color:#704590}
 .occ-ineligible{background:#fff}
 .occ-ineligible:not(.occ-sticky){background-image:repeating-linear-gradient(45deg,transparent 0 3px,#af41464d 3px 3.65px,transparent 3.65px 7px),repeating-linear-gradient(-45deg,transparent 0 3px,#af41464d 3px 3.65px,transparent 3.65px 7px)}
 .occ-sticky.occ-ineligible{color:#636d78;font-weight:450}
@@ -382,7 +382,7 @@ function drawOcc(){
  const prev=segments[i-1];if(!split||!prev||prev.partenza!==s.arrivo||roomIndex(prev)===r)return;
  const pivot=x*20+(two?(k?1.8:-1.8):0),y1=roomIndex(prev)*18+top+height/2,y2=r*18+top+height/2;
  const d='M '+(pivot-5)+' '+y1+' H '+pivot+' V '+y2+' H '+(pivot+5);
- const col=k?'#704590':'#154c94';
+ const col=k?'#704590':'#237047';
  occLine(overlay,'path',{d,fill:'none',stroke:'#fff','stroke-width':3,'vector-effect':'non-scaling-stroke'});
  occLine(overlay,'path',{d,fill:'none',stroke:col,'stroke-width':1.2,'vector-effect':'non-scaling-stroke'});
  occLine(overlay,'path',{d:'M '+(pivot+2)+' '+(y2-2.5)+' L '+(pivot+6)+' '+y2+' L '+(pivot+2)+' '+(y2+2.5),fill:'none',stroke:col,'stroke-width':1.2,'vector-effect':'non-scaling-stroke'});
