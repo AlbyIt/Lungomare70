@@ -54,6 +54,8 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 .occ-swatch{display:inline-block;width:8px;height:8px;flex-shrink:0;border-radius:2px}
 .occ-status{font:500 11px/1.2 system-ui,sans-serif;margin:4px 6px}
 .occ-route-label{font-weight:700;color:#154c94}.occ-route-label.alt{color:#704590}
+.occ-ineligible{background:#edf0f3;color:#54606e}
+.occ-ineligible-track .occ-bar{opacity:.42;filter:saturate(.55)}
 .occ-state-5{background:repeating-linear-gradient(45deg,#c8ced5 0 3px,#eef0f3 3px 6px)}
 </style></head><body><main><header><div class="mark"><img src="../assets/logo-sfondo-bianco-20261124.jpg" alt="Lungomare 70"></div><div><h1 class="wordmark" aria-label="Lungomare 70 – Preventivi"><svg class="brand-logo-initial" viewBox="155 948 232 232" aria-hidden="true" focusable="false"><defs><clipPath id="brand-original-l"><path d="M155 948H365V1014H302V1118H387V1180H155Z"/></clipPath></defs><image href="../assets/logo-sfondo-bianco-20261124.jpg" width="1536" height="1403" clip-path="url(#brand-original-l)"/></svg>UNGOMARE<b class="brand-number"><svg class="brand-logo-number" viewBox="1200 1000 166 131" aria-hidden="true" focusable="false"><defs><filter id="brand-70-shell-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.443137 0 0 0 0 0.596078 0 0 0 0 0.662745 -1 -1 -1 0 3"/></filter></defs><defs><clipPath id="brand-seven-crop"><rect x="1200" y="1000" width="86" height="131"/></clipPath><clipPath id="brand-zero-crop"><rect x="1286" y="1000" width="80" height="131"/></clipPath></defs><g clip-path="url(#brand-seven-crop)"><image href="../assets/logo-sfondo-bianco-20261124.jpg" width="1536" height="1403" filter="url(#brand-70-shell-blue)"/></g><g transform="translate(1286 1124) scale(.88) translate(-1286 -1124)" clip-path="url(#brand-zero-crop)"><image href="../assets/logo-sfondo-bianco-20261124.jpg" width="1536" height="1403" filter="url(#brand-70-shell-blue)"/></g></svg></b></h1><p class="brand-sub">Preventivi · Alberto &amp; Cinzia · Uso interno</p></div><nav class="app-links" id="appLinks" aria-label="Accessi rapidi" hidden><a class="app-link" id="calendarLink" aria-label="Apri Google Calendar" title="Google Calendar" rel="noopener noreferrer" target="_blank" href="https://calendar.google.com/calendar/"><img src="https://play-lh.googleusercontent.com/vEoqLbT_QkYcEaawWBRc22N6i98OUtOUpM1LmKdVs_xx7lCsUyFfV0ZiqoUXjMijUteiBhhN4K5MpoF96FRNOg=w240-h480" alt="Google Calendar" referrerpolicy="no-referrer"></a><button type="button" class="app-link" id="holdsLink" aria-label="Opzioni in attesa di bonifico">In attesa<span id="holdsCount"></span></button></nav></header>
 <div id="accessMessage" class="error" hidden>Accesso riservato. Apri il tuo collegamento personale.</div>
@@ -213,6 +215,13 @@ $('quoteForm').addEventListener('submit',async e=>{e.preventDefault();if(!hasKey
 if(hasKey)refreshHolds();
 /* Quadro disponibilità: non cambia né prezzi né prenotazioni. */
 const occNames=['1 Stella','2 Duna','3 Onda','4 Perla'];
+// Stessi limiti del preventivatore per un soggiorno in una sola camera.
+function occRoomFits(room,adults,kids){
+ const maxAdults=[2,3,2,2],maxKids=[1,2,1,3],capacity=[2,3,2,4];
+ if(room===3&&adults===3&&(kids===0||kids===1))return true;
+ return Number.isInteger(adults)&&Number.isInteger(kids)&&adults>=1&&kids>=0
+   &&adults<=maxAdults[room]&&kids<=maxKids[room]&&adults+kids<=capacity[room];
+}
 const occStates=['Libera','Booking cancellabile','Booking definitiva','Diretta','In attesa di bonifico','Da verificare'];
 const occSVG='http://www.w3.org/2000/svg';
 const occNode=$('occupancyPanel');
@@ -294,11 +303,13 @@ function drawOcc(){
  for(let d=0;d<count;d++){const iso=occIso(first+d),breakMonth=d>0&&iso.slice(5,7)!==occIso(first+d-1).slice(5,7);
  const day=cell(String(Number(iso.slice(8))),'occ-day'+(d>=from&&d<to?' chosen':'')+(breakMonth?' occ-break':''),d+2,1);
  day.title=formatDate(iso);if(breakMonth)day.setAttribute('aria-label',formatDate(iso));}
- const tracks=[];
+ const tracks=[],adults=Number($('adults').value),kids=Number($('kids').value);
  for(let r=0;r<4;r++){
- cell(occNames[r],'occ-sticky',1,r+2);
- for(let j=0;j<count;j++){const c=cell('','',j+2,r+2);c.title=occNames[r]+' · '+formatDate(occIso(first+j))+' · '+occStates[snap.rooms[r][j]];}
- const lane=el('div','','occ-track');lane.style.setProperty('--row',r+2);grid.append(lane);tracks.push(lane);
+ const fits=occRoomFits(r,adults,kids),dimmed=fits?'':' occ-ineligible';
+ const roomCell=cell(occNames[r],'occ-sticky'+dimmed,1,r+2);
+ if(!fits){roomCell.title=occNames[r]+' · Capienza insufficiente per tutti gli ospiti';roomCell.setAttribute('aria-label',roomCell.title);}
+ for(let j=0;j<count;j++){const c=cell('',dimmed,j+2,r+2);c.title=occNames[r]+' · '+formatDate(occIso(first+j))+' · '+occStates[snap.rooms[r][j]]+(!fits?' · Capienza insufficiente per tutti gli ospiti':'');}
+ const lane=el('div','','occ-track'+(fits?'':' occ-ineligible-track'));lane.style.setProperty('--row',r+2);grid.append(lane);tracks.push(lane);
  const add=(start,end,classes,label)=>{const b=el('div','',classes);b.style.setProperty('--left',100*start/count+'%');b.style.setProperty('--span',100*(end-start)/count+'%');if(label)b.setAttribute('aria-label',label);lane.append(b);return b;};
  const row=snap.rooms[r];for(let j=0;j<count;){const k=row[j];let end=j+1;while(end<count&&row[end]===k)end++;if(k)add(j,end,'occ-bar occ-state-'+k,occStates[k]);j=end;}
  }
