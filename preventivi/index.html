@@ -193,7 +193,7 @@ function pickDate(iso){if(!draft||iso<=draft){if(iso>maxArrival)return;draft=iso
 function updateDates(){$('nightCount').hidden=false;for(const [id,date] of [['arrivalLabel',arrival],['departureLabel',departure]]){$(id).textContent=date?formatDate(date):'—';$(id).classList.toggle('empty',!date)}let n=(Date.parse(departure)-Date.parse(arrival))/dayMs;$('nightCount').textContent=Number.isFinite(n)&&n>0?n+' notti · disponibilità in tempo reale':'Tariffe 2027 · disponibilità in tempo reale';$('submit').disabled=!arrival||!departure;generation++;$('results').replaceChildren();$('status').textContent='';loadOcc()}
 $('openDates').addEventListener('click',()=>{draft='';selectedMonth=arrival?Number(arrival.slice(5,7))-1:Math.max(2,Math.min(9,Number(minDate.slice(5,7))-1));$('calendar').hidden=false;renderCalendar();$('closeDates').focus()});
 $('closeDates').addEventListener('click',()=>{$('calendar').hidden=true;$('openDates').focus()});$('calendar').addEventListener('click',e=>{if(e.target===$('calendar'))$('closeDates').click()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('calendar').hidden)$('closeDates').click()});$('month').addEventListener('change',()=>{selectedMonth=Number($('month').value);renderCalendar()});$('prev').addEventListener('click',()=>{if(selectedMonth>2)selectedMonth--;renderCalendar()});$('next').addEventListener('click',()=>{if(selectedMonth<9)selectedMonth++;renderCalendar()});
-for(const id of ['adults','kids','discount'])$(id).addEventListener('change',()=>{generation++;$('results').replaceChildren();$('status').textContent='';$('nightCount').hidden=false;$('submit').disabled=!arrival||!departure;resetOccQuote();});
+for(const id of ['adults','kids','discount'])$(id).addEventListener('change',()=>{generation++;$('results').replaceChildren();$('status').textContent='';$('nightCount').hidden=false;$('submit').disabled=!arrival||!departure;resetOccQuote();loadOccPreview();});
 function render(data,gen,discount){if(gen!==generation)return;$('submit').disabled=false;$('results').replaceChildren();if(data.error){$('nightCount').hidden=false;$('status').textContent='';$('results').append(el('div',data.error,'error'));return;}
 occSetQuote(data);
 const selectedRoutes=visualOffers(data);
@@ -208,14 +208,14 @@ if(data.trasferimento)$('results').append(el('p',data.gruppo?'Servono più camer
 data.options.forEach((op,i)=>{const card=el('section','','result');const route=selectedRoutes.indexOf(op);if(data.trasferimento&&route>=0)card.append(el('div','Percorso '+(route+1),'occ-route-label'+(route?' alt':'')));else if(!data.gruppo&&route===0)card.append(el('div','Più economica','occ-route-label'));card.append(el('div',op.deroghe?'⚠️ Deroga necessaria':op.chiusuraPrevista?'Prezzo ipotetico':op.speciale?'Configurazione speciale':data.trasferimento?'Soluzione con trasferimento':i===0?'Consigliata · disponibile':'Disponibile',(op.deroghe||op.chiusuraPrevista||op.speciale)?'tag warning':'tag'));card.append(el('h2',data.gruppo?(data.trasferimento?op.camere+' camere · trasferimenti':op.segments.map(s=>s.room).join(' + ')):op.segments.map(s=>s.room).join(' → ')));
 op.segments.forEach(s=>{const box=el('div','','segment');if(data.trasferimento||data.gruppo){const line=el('p','','transferRange');line.append(el('strong',s.room,'transferRoom'));if(data.trasferimento)line.append(el('strong',formatDate(s.arrivo)+' – '+formatDate(s.partenza),'transferDates'),el('span',s.notti+(s.notti===1?' notte':' notti'),'transferNights'));if(data.gruppo)line.append(el('span',s.adulti+(s.adulti===1?' adulto':' adulti')+(s.bambini?' + '+s.bambini+(s.bambini===1?' bambino':' bambini'):''),'transferOccupancy'));box.append(line);}if(!common)box.append(el('p',s.plan+' · minimo '+s.minimo+(s.minimo===1?' notte':' notti'),'muted'));if(data.trasferimento||data.gruppo)box.append(el('p','Booking '+euro(s.full)+' · Diretta '+euro(s.direct),'transferPrice'));if(s.configSpeciale)box.append(el('div','Perla: prezzo equivalente a 2 adulti + '+(s.bambini+1)+((s.bambini+1)===1?' bambino':' bambini')+'. Configurazione diretta, non prevista su Booking.','warningText'));if(s.warning)box.append(el('div',s.warning,'warningText'));if(s.chiusureTariffa?.length)box.append(el('div','Tariffa prevista chiusa: '+s.chiusureTariffa.map(rangeText).join('; ')+'. Da verificare se si decide di riaprire.','warningText'));if(box.childElementCount)card.append(box)});
 const row=el('div','','price'),left=el('div'),right=el('div');left.append(el('small','Totale Booking'),el('strong',euro(op.full)));right.append(el('small','Totale diretta (−'+Number(discount).toLocaleString('it-IT',{maximumFractionDigits:2})+'%)'),el('strong',euro(op.direct),'direct'));row.append(left,right);card.append(row);const prepare=el('button','Prepara messaggio','compose-trigger');prepare.type='button';const stay={a:arrival,b:departure};prepare.addEventListener('click',()=>openCompose(data,op,stay,prepare));card.append(prepare);$('results').append(card)});}
-$('quoteForm').addEventListener('submit',async e=>{e.preventDefault();if(!hasKey||!arrival||!departure)return;const gen=++generation;resetOccQuote();$('results').replaceChildren();$('submit').disabled=true;$('status').textContent='Sto verificando disponibilità e tariffe…';const req={token:key,withOccupancy:true,arrivo:arrival,partenza:departure,adulti:$('adults').value,bambini:$('kids').value,eta:Array(Number($('kids').value)).fill(10),sconto:$('discount').value};if(Number(req.adulti)+Number(req.bambini)>11){render({error:'Capienza complessiva: massimo undici ospiti.'},gen);return;}try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(req),credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();render(data,gen,req.sconto)}finally{clearTimeout(timeout)}}catch(err){render({error:'Impossibile verificare i dati in tempo reale. Riprova tra poco.'},gen)}});
+$('quoteForm').addEventListener('submit',async e=>{e.preventDefault();if(!hasKey||!arrival||!departure)return;const gen=++generation;$('results').replaceChildren();$('submit').disabled=true;$('status').textContent='Sto verificando disponibilità e tariffe…';const req=occRequest();if(Number(req.adulti)+Number(req.bambini)>11){render({error:'Capienza complessiva: massimo undici ospiti.'},gen);return;}try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(req),credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();render(data,gen,req.sconto)}finally{clearTimeout(timeout)}}catch(err){render({error:'Impossibile verificare i dati in tempo reale. Riprova tra poco.'},gen)}});
 if(hasKey)refreshHolds();
 /* Quadro disponibilità: non cambia né prezzi né prenotazioni. */
 const occNames=['1 Stella','2 Duna','3 Onda','4 Perla'];
 const occStates=['Libera','Booking cancellabile','Booking definitiva','Diretta','In attesa di bonifico','Da verificare'];
 const occSVG='http://www.w3.org/2000/svg';
 const occNode=$('occupancyPanel');
-let occSequence=0,occSnapshot=null,occQuote=null;
+let occSequence=0,occPreviewSequence=0,occSnapshot=null,occQuote=null;
 const occDay=s=>Math.round(Date.parse(s+'T00:00:00Z')/dayMs);
 const occIso=d=>new Date(d*dayMs).toISOString().slice(0,10);
 function resetOccQuote(){occQuote=null;if(occSnapshot)drawOcc();}
@@ -223,10 +223,25 @@ function validOcc(o,a,b){
  return !!o&&o.first===occIso(occDay(a)-2)&&Array.isArray(o.rooms)&&o.rooms.length===4
    &&o.rooms.every(r=>Array.isArray(r)&&r.length===occDay(b)-occDay(a)+4&&r.every(k=>Number.isInteger(k)&&k>=0&&k<=5));
 }
+function occRequest(){
+ return {token:key,withOccupancy:true,arrivo:arrival,partenza:departure,adulti:$('adults').value,bambini:$('kids').value,eta:Array(Number($('kids').value)).fill(10),sconto:$('discount').value};
+}
+async function loadOccPreview(){
+ const seq=++occPreviewSequence,gen=generation;
+ if(!hasKey||!arrival||!departure)return;
+ const req=occRequest();
+ if(!req.sconto||Number(req.adulti)+Number(req.bambini)>11||!$('discount').validity.valid)return;
+ try{
+  const result=await apiAction({action:'quote',...req});
+  if(seq!==occPreviewSequence||gen!==generation||req.arrivo!==arrival||req.partenza!==departure||!validOcc(result.availability,arrival,departure))return;
+  // Do not render prices or offer actions: only the route overlay uses this response.
+  occSetQuote(result);
+ }catch(e){/* The independent availability preview remains usable. */}
+}
 async function loadOcc(){
  const seq=++occSequence,a=arrival,b=departure;occSnapshot=occQuote=null;
  if(!hasKey||!a||!b){occNode.hidden=true;return;}
- occNode.hidden=false;occNode.replaceChildren(el('p','Verifico le camere…','occ-status'));
+ occNode.hidden=false;occNode.replaceChildren(el('p','Verifico le camere…','occ-status'));loadOccPreview();
  try{const res=await apiAction({action:'availability',arrivo:a,partenza:b});
  if(seq!==occSequence||occQuote?.availability)return;
  if(!validOcc(res.availability,a,b))throw Error('Disponibilità non verificata');
