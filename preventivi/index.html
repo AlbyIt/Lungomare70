@@ -331,7 +331,8 @@ async function runQuote(req,gen){
 function visualOffers(data){
  if(!data||!Array.isArray(data.options))return [];
  const eligible=data.options.filter(o=>!o.deroghe&&!o.chiusuraPrevista&&Number.isFinite(o.direct));
- if(data.gruppo)return [];
+ // Le camere di un gruppo vanno lette insieme: mostra una sola combinazione per volta.
+ if(data.gruppo)return eligible.slice(0,1);
  return eligible.sort((p,q)=>p.direct-q.direct||p.full-q.full).slice(0,data.trasferimento?2:eligible.length);
 }
 function occSetQuote(data){
@@ -356,8 +357,10 @@ function drawOcc(){
  const day=cell(String(Number(iso.slice(8))),'occ-day'+(d>=from&&d<to?' chosen':'')+(breakMonth?' occ-break':''),d+2,1);
  day.title=formatDate(iso);if(breakMonth)day.setAttribute('aria-label',formatDate(iso));}
  const tracks=[],adults=Number($('adults').value),kids=Number($('kids').value);
+ const group=!!occQuote?.gruppo;
+ const needsSeveral=adults>=2&&!occNames.some((_,r)=>occRoomFits(r,adults,kids));
  for(let r=0;r<4;r++){
- const fits=occRoomFits(r,adults,kids),dimmed=fits?'':' occ-ineligible';
+ const fits=group||needsSeveral||occRoomFits(r,adults,kids),dimmed=fits?'':' occ-ineligible';
  const roomCell=cell(occNames[r],'occ-sticky'+dimmed,1,r+2);
  if(!fits){roomCell.title=occNames[r]+' · Capienza insufficiente per tutti gli ospiti';roomCell.setAttribute('aria-label',roomCell.title);}
  for(let j=0;j<count;j++){const c=cell('',dimmed,j+2,r+2);c.title=occNames[r]+' · '+formatDate(occIso(first+j))+' · '+occStates[snap.rooms[r][j]]+(!fits?' · Capienza insufficiente per tutti gli ospiti':'');}
@@ -368,18 +371,21 @@ function drawOcc(){
  const onScroll=()=>{const width=(grid.offsetWidth-52)/count;const left=width>0?Math.min(count-1,Math.floor(sc.scrollLeft/width)):0;monthCell.textContent=month(occIso(first+Math.max(0,left)));};
  sc.addEventListener('scroll',onScroll,{passive:true});
  const frame=el('div','','occ-frame');frame.style.setProperty('--from',from+2);frame.style.setProperty('--to',to+2);grid.append(frame);
- const offers=visualOffers(occQuote),split=!!occQuote?.trasferimento,two=split&&offers.length>1;
+ const offers=visualOffers(occQuote),split=!group&&!!occQuote?.trasferimento,two=split&&offers.length>1;
+ let shownGroup=[];
  const overlay=document.createElementNS(occSVG,'svg');overlay.setAttribute('class','occ-overlay');overlay.setAttribute('aria-hidden','true');overlay.setAttribute('viewBox','0 0 '+(count*20)+' 72');overlay.setAttribute('preserveAspectRatio','none');
  const roomIndex=s=>occNames.indexOf(s.room);
  offers.forEach((op,k)=>{
  const pathClass=split?'occ-route-'+k:k>0?'occ-alternate':'occ-route-0';
  const segments=op.segments.filter(s=>roomIndex(s)>=0&&occDay(s.arrivo)>=first&&occDay(s.partenza)<=first+count);
+ if(group&&(segments.length!==op.segments.length||!segments.length||segments.some(s=>{const x=occDay(s.arrivo)-first,y=occDay(s.partenza)-first;return !Number.isInteger(x)||!Number.isInteger(y)||y<=x||snap.rooms[roomIndex(s)].slice(x,y).some(Boolean);})))return;
+ if(group)shownGroup=[...new Set(segments.map(s=>s.room))];
  const height=two?7:14,top=two?(k?9:2):2;
  segments.forEach((s,i)=>{
  const r=roomIndex(s),x=occDay(s.arrivo)-first,y=occDay(s.partenza)-first;
  if(y<=x||snap.rooms[r].slice(x,y).some(Boolean))return;
  const mark=el('div','','occ-bar occ-suggestion '+pathClass);mark.style.setProperty('--left',100*x/count+'%');mark.style.setProperty('--span',100*(y-x)/count+'%');mark.style.setProperty('--top',top+'px');mark.style.setProperty('--thickness',height+'px');
- mark.setAttribute('aria-label',(split?'Soluzione '+(k+1)+', tappa '+(i+1):'Prenotabile')+': '+s.room);tracks[r].append(mark);
+ mark.setAttribute('aria-label',(group?'Combinazione per il gruppo':split?'Soluzione '+(k+1)+', tappa '+(i+1):'Prenotabile')+': '+s.room);tracks[r].append(mark);
  if(k===0)frame.classList.add('is-bookable');
  if(split&&!two&&y-x>1)mark.append(el('span',String(i+1),'occ-route-number'));
  const prev=segments[i-1];if(!split||!prev||prev.partenza!==s.arrivo||roomIndex(prev)===r)return;
@@ -399,7 +405,8 @@ function drawOcc(){
  entry.append(document.createTextNode(txt));legend.append(entry);
  });
  occNode.replaceChildren(sc,legend);
- if(occQuote&&!occQuote.gruppo&&!offers.length)occNode.append(el('p','Nessuna soluzione prenotabile per tutte le notti alle condizioni attuali.','occ-status'));
+ if(shownGroup.length)occNode.append(el('p','In verde: '+shownGroup.join(' + ')+(occQuote.trasferimento?' (con cambio camera)':' insieme'),'occ-status'));
+ if(occQuote&&(!offers.length||(group&&!shownGroup.length)))occNode.append(el('p','Nessuna soluzione prenotabile per tutte le notti alle condizioni attuali.','occ-status'));
  if(previous)sc.scrollLeft=previous;
 }
 </script></body></html>
