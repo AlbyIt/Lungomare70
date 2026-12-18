@@ -56,6 +56,7 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 .occ-legend span{display:inline-flex;align-items:center;gap:2px}.occ-legend img{width:11px;height:11px;display:inline-block}
 .occ-swatch{display:inline-block;width:8px;height:8px;flex-shrink:0;border-radius:2px}
 .occ-status{font:500 11px/1.2 system-ui,sans-serif;margin:4px 6px}
+.quote-retry{margin:8px 0 0}
 .occ-route-label{font-weight:700;color:#154c94}.occ-route-label.alt{color:#704590}
 .occ-ineligible{background:#fff}
 .occ-ineligible:not(.occ-sticky){background-image:repeating-linear-gradient(45deg,transparent 0 3px,#af41464d 3px 3.65px,transparent 3.65px 7px),repeating-linear-gradient(-45deg,transparent 0 3px,#af41464d 3px 3.65px,transparent 3.65px 7px)}
@@ -66,7 +67,7 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 <div id="accessMessage" class="error" hidden>Accesso riservato. Apri il tuo collegamento personale.</div>
 <form id="quoteForm" hidden>
 <div class="dates"><button type="button" class="date-field" id="openArrival" aria-haspopup="dialog" aria-labelledby="arrivalTitle arrivalLabel"><span id="arrivalTitle">Arrivo</span><strong id="arrivalLabel" class="empty" aria-live="polite">—</strong></button><button type="button" class="date-field" id="openDeparture" aria-haspopup="dialog" aria-labelledby="departureTitle departureLabel"><span id="departureTitle">Partenza</span><strong id="departureLabel" class="empty" aria-live="polite">—</strong></button><button type="button" class="date-trigger" id="openDates" aria-label="Scegli date di arrivo e partenza" title="Scegli arrivo e partenza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 10h17M8 14h1M12 14h1M16 14h1M8 17.5h1M12 17.5h1M16 17.5h1"/></svg></button></div>
-<div class="grid"><label>Adulti<select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Bambini (1–17)<select id="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><label>Sconto (%)<input id="discount" type="number" inputmode="decimal" min="0" max="99" step="0.5" value="15" required></label></div><button id="submit" class="button" type="submit" disabled>Calcola preventivo</button><p class="small" id="nightCount">Tariffe 2027 · disponibilità in tempo reale</p></form><div id="status" class="status" role="status" aria-live="polite"></div><div id="occupancyPanel" hidden></div><div id="results"></div><p class="note">Solo uso interno. Bambini da 1 a 17 anni. Non crea prenotazioni. Prezzo pieno di riferimento Booking; eventuali promozioni personali non incluse. Prezzi comprensivi di colazione e tassa di soggiorno.</p></main>
+<div class="grid"><label>Adulti<select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Bambini (1–17)<select id="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><label>Sconto (%)<input id="discount" type="number" inputmode="decimal" min="0" max="99" step="0.5" value="15" required></label></div><p class="small" id="nightCount">Tariffe 2027 · disponibilità in tempo reale</p></form><div id="status" class="status" role="status" aria-live="polite"></div><div id="occupancyPanel" hidden></div><div id="results"></div><p class="note">Solo uso interno. Bambini da 1 a 17 anni. Non crea prenotazioni. Prezzo pieno di riferimento Booking; eventuali promozioni personali non incluse. Prezzi comprensivi di colazione e tassa di soggiorno.</p></main>
 <div id="calendar" hidden role="dialog" aria-modal="true" aria-labelledby="calTitle"><div class="panel"><div class="calhead"><h2 id="calTitle">Scegli l’arrivo</h2><button class="close" id="closeDates" aria-label="Chiudi calendario" type="button">×</button></div><div class="calnav"><button type="button" id="prev" aria-label="Mese precedente">‹</button><select id="month" aria-label="Mese"></select><button type="button" id="next" aria-label="Mese successivo">›</button></div><div class="week"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div><div class="days" id="days"></div><p id="calrange" class="calrange"></p></div></div>
 <div id="compose" hidden role="dialog" aria-modal="true" aria-labelledby="composeTitle"><div class="panel"><div class="calhead"><h2 id="composeTitle">Prepara messaggio</h2><button class="close" id="closeCompose" aria-label="Chiudi messaggio" type="button">×</button></div><div id="composeAlert" class="warningText" hidden></div><div class="compose-mode" role="group" aria-label="Tipo di messaggio"><button type="button" id="modeOffer" aria-pressed="true">Offerta</button><button type="button" id="modeHold" aria-pressed="false">Conferma opzione</button></div><label id="deadlineRow" hidden>Bonifico entro il<input id="paymentDeadline" type="date"></label><p id="holdNote" class="small" hidden>Con «Copia e salva» registri l’opzione su Calendar. Ricorda di chiudere le camere su Pulse.</p><label>Nome del cliente (facoltativo)<input id="customerName" type="text" autocomplete="off" placeholder="Es. Mario Rossi" maxlength="100"></label><label for="composeText" style="margin-top:8px">Messaggio da inviare</label><textarea id="composeText" spellcheck="true" aria-label="Messaggio modificabile"></textarea><div id="composeActions"><button type="button" class="compose-trigger" id="regenerate">Rigenera</button><button type="button" class="button" id="copyMessage">Copia messaggio</button></div><p id="composeHint" class="small" role="status" aria-live="polite">Puoi modificare il testo prima di copiarlo.</p></div></div>
 <div id="holdsPanel" role="dialog" aria-modal="true" aria-labelledby="holdsTitle" hidden><div class="panel"><div class="calhead"><h2 id="holdsTitle">In attesa di bonifico</h2><button class="close" id="closeHolds" type="button" aria-label="Chiudi opzioni">×</button></div><div style="text-align:right"><button class="hold-refresh" id="refreshHolds" type="button">Aggiorna</button></div><div id="holdsStatus" class="status" role="status"></div><div id="holdsList"></div><p class="note">Le opzioni sono lette da Calendar. Per confermare o annullare, verifica l'acconto e aggiorna Calendar e Pulse.</p></div></div><script>
@@ -227,7 +228,7 @@ function pickDate(iso){
  if(!draft||iso<=draft){if(iso>maxArrival)return;draft=iso;renderCalendar();return;}
  arrival=draft;departure=iso;closeCalendar();updateDates();
 }
-function updateDates(){$('nightCount').hidden=false;for(const [id,date] of [['arrivalLabel',arrival],['departureLabel',departure]]){$(id).textContent=date?formatDate(date):'—';$(id).classList.toggle('empty',!date)}let n=(Date.parse(departure)-Date.parse(arrival))/dayMs;$('nightCount').textContent=Number.isFinite(n)&&n>0?n+' notti · disponibilità in tempo reale':'Tariffe 2027 · disponibilità in tempo reale';$('submit').disabled=!arrival||!departure;generation++;$('results').replaceChildren();$('status').textContent='';loadOcc()}
+function updateDates(){$('nightCount').hidden=false;for(const [id,date] of [['arrivalLabel',arrival],['departureLabel',departure]]){$(id).textContent=date?formatDate(date):'—';$(id).classList.toggle('empty',!date)}let n=(Date.parse(departure)-Date.parse(arrival))/dayMs;$('nightCount').textContent=Number.isFinite(n)&&n>0?n+' notti · disponibilità in tempo reale':'Tariffe 2027 · disponibilità in tempo reale';scheduleQuote()}
 function openCalendar(mode,trigger){
  draft='';dateMode=mode;dateTrigger=trigger;
  const anchor=(mode==='departure'?departure||arrival:arrival||departure)||minDate;
@@ -238,8 +239,10 @@ $('openDates').addEventListener('click',()=>openCalendar('range','openDates'));
 $('openArrival').addEventListener('click',()=>openCalendar('arrival','openArrival'));
 $('openDeparture').addEventListener('click',()=>openCalendar('departure','openDeparture'));
 $('closeDates').addEventListener('click',closeCalendar);$('calendar').addEventListener('click',e=>{if(e.target===$('calendar'))$('closeDates').click()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('calendar').hidden)$('closeDates').click()});$('month').addEventListener('change',()=>{selectedMonth=Number($('month').value);renderCalendar()});$('prev').addEventListener('click',()=>{if(selectedMonth>2)selectedMonth--;renderCalendar()});$('next').addEventListener('click',()=>{if(selectedMonth<9)selectedMonth++;renderCalendar()});
-for(const id of ['adults','kids','discount'])$(id).addEventListener('change',()=>{generation++;$('results').replaceChildren();$('status').textContent='';$('nightCount').hidden=false;$('submit').disabled=!arrival||!departure;resetOccQuote();loadOccPreview();});
-function render(data,gen,discount){if(gen!==generation)return;$('submit').disabled=false;$('results').replaceChildren();if(data.error){$('nightCount').hidden=false;$('status').textContent='';$('results').append(el('div',data.error,'error'));return;}
+for(const id of ['adults','kids'])$(id).addEventListener('change',()=>scheduleQuote());
+$('discount').addEventListener('input',()=>scheduleQuote(400));
+$('quoteForm').addEventListener('submit',e=>e.preventDefault());
+function render(data,gen,discount){if(gen!==generation)return;$('results').replaceChildren();if(data.error){$('nightCount').hidden=false;$('status').textContent='';$('results').append(el('div',data.error,'error'));return;}
 occSetQuote(data);
 const selectedRoutes=visualOffers(data);
 const segments=data.options.flatMap(op=>op.segments),first=segments[0],common=!!first&&segments.every(s=>s.plan===first.plan&&s.minimo===first.minimo);
@@ -253,8 +256,6 @@ if(data.trasferimento)$('results').append(el('p',data.gruppo?'Servono più camer
 data.options.forEach((op,i)=>{const card=el('section','','result');const route=selectedRoutes.indexOf(op);if(data.trasferimento&&route>=0)card.append(el('div','Percorso '+(route+1),'occ-route-label'+(route?' alt':'')));else if(!data.gruppo&&route===0)card.append(el('div','Più economica','occ-route-label'));card.append(el('div',op.deroghe?'⚠️ Deroga necessaria':op.chiusuraPrevista?'Prezzo ipotetico':op.speciale?'Configurazione speciale':data.trasferimento?'Soluzione con trasferimento':i===0?'Consigliata · disponibile':'Disponibile',(op.deroghe||op.chiusuraPrevista||op.speciale)?'tag warning':'tag'));card.append(el('h2',data.gruppo?(data.trasferimento?op.camere+' camere · trasferimenti':op.segments.map(s=>s.room).join(' + ')):op.segments.map(s=>s.room).join(' → ')));
 op.segments.forEach(s=>{const box=el('div','','segment');if(data.trasferimento||data.gruppo){const line=el('p','','transferRange');line.append(el('strong',s.room,'transferRoom'));if(data.trasferimento)line.append(el('strong',formatDate(s.arrivo)+' – '+formatDate(s.partenza),'transferDates'),el('span',s.notti+(s.notti===1?' notte':' notti'),'transferNights'));if(data.gruppo)line.append(el('span',s.adulti+(s.adulti===1?' adulto':' adulti')+(s.bambini?' + '+s.bambini+(s.bambini===1?' bambino':' bambini'):''),'transferOccupancy'));box.append(line);}if(!common)box.append(el('p',s.plan+' · minimo '+s.minimo+(s.minimo===1?' notte':' notti'),'muted'));if(data.trasferimento||data.gruppo)box.append(el('p','Booking '+euro(s.full)+' · Diretta '+euro(s.direct),'transferPrice'));if(s.configSpeciale)box.append(el('div','Perla: prezzo equivalente a 2 adulti + '+(s.bambini+1)+((s.bambini+1)===1?' bambino':' bambini')+'. Configurazione diretta, non prevista su Booking.','warningText'));if(s.warning)box.append(el('div',s.warning,'warningText'));if(s.chiusureTariffa?.length)box.append(el('div','Tariffa prevista chiusa: '+s.chiusureTariffa.map(rangeText).join('; ')+'. Da verificare se si decide di riaprire.','warningText'));if(box.childElementCount)card.append(box)});
 const row=el('div','','price'),left=el('div'),right=el('div');left.append(el('small','Totale Booking'),el('strong',euro(op.full)));right.append(el('small','Totale diretta (−'+Number(discount).toLocaleString('it-IT',{maximumFractionDigits:2})+'%)'),el('strong',euro(op.direct),'direct'));row.append(left,right);card.append(row);const prepare=el('button','Prepara messaggio','compose-trigger');prepare.type='button';const stay={a:arrival,b:departure};prepare.addEventListener('click',()=>openCompose(data,op,stay,prepare));card.append(prepare);$('results').append(card)});}
-$('quoteForm').addEventListener('submit',async e=>{e.preventDefault();if(!hasKey||!arrival||!departure)return;const gen=++generation;$('results').replaceChildren();$('submit').disabled=true;$('status').textContent='Sto verificando disponibilità e tariffe…';const req=occRequest();if(Number(req.adulti)+Number(req.bambini)>11){render({error:'Capienza complessiva: massimo undici ospiti.'},gen);return;}try{const data=await occQuoteRequest(req);render(data,gen,req.sconto)}catch(err){if(gen!==generation)return;occPending=false;if(occSnapshot)drawOcc();render({error:err.message||'Impossibile verificare i dati in tempo reale. Riprova tra poco.'},gen)}});
-
 if(hasKey)refreshHolds();
 /* Quadro disponibilità: non cambia né prezzi né prenotazioni. */
 const occNames=['1 Stella','2 Duna','3 Onda','4 Perla'];
@@ -268,10 +269,9 @@ function occRoomFits(room,adults,kids){
 const occStates=['Libera','Booking cancellabile','Booking definitiva','Diretta','In attesa di bonifico','Da verificare'];
 const occSVG='http://www.w3.org/2000/svg';
 const occNode=$('occupancyPanel');
-let occPreviewSequence=0,occSnapshot=null,occQuote=null,occPending=false,occDeferred=null;
+let occSnapshot=null,occQuote=null,quoteTimer=null;
 const occDay=s=>Math.round(Date.parse(s+'T00:00:00Z')/dayMs);
 const occIso=d=>new Date(d*dayMs).toISOString().slice(0,10);
-function resetOccQuote(){occQuote=null;if(occSnapshot)drawOcc();}
 function validOcc(o,a,b){
  return !!o&&o.first===occIso(occDay(a)-2)&&Array.isArray(o.rooms)&&o.rooms.length===4
    &&o.rooms.every(r=>Array.isArray(r)&&r.length===occDay(b)-occDay(a)+4&&r.every(k=>Number.isInteger(k)&&k>=0&&k<=5));
@@ -279,45 +279,52 @@ function validOcc(o,a,b){
 function occRequest(){
  return {token:key,withOccupancy:true,arrivo:arrival,partenza:departure,adulti:$('adults').value,bambini:$('kids').value,eta:Array(Number($('kids').value)).fill(10),sconto:$('discount').value};
 }
-function occRequestKey(req){
- return JSON.stringify([req.arrivo,req.partenza,req.adulti,req.bambini,req.sconto]);
-}
-function occQuoteRequest(req){
- const signature=occRequestKey(req);
- if(occDeferred?.signature===signature&&(occDeferred.readyAt===0||Date.now()-occDeferred.readyAt<=20000))return occDeferred.promise;
- const entry={signature,readyAt:0,promise:null};
- entry.promise=apiAction({action:'quote',...req}).then(data=>{entry.readyAt=Date.now();return data;},err=>{if(occDeferred===entry)occDeferred=null;throw err;});
- occDeferred=entry;
- return entry.promise;
-}
-async function loadOccPreview(){
- const seq=++occPreviewSequence,gen=generation;
- if(!hasKey||!arrival||!departure)return;
+function scheduleQuote(delay=0){
+ clearTimeout(quoteTimer);
+ const gen=++generation;
+ const at=arrival,bt=departure;
+ $('results').replaceChildren();$('status').textContent='';$('nightCount').hidden=false;
+ const sameDates=validOcc(occSnapshot,at,bt);
+ if(!sameDates)occSnapshot=null;
+ occQuote=null;
+ if(!hasKey||!at||!bt){occNode.hidden=true;return;}
+ occNode.hidden=false;
  const req=occRequest();
- const current=()=>seq===occPreviewSequence&&gen===generation&&req.arrivo===arrival&&req.partenza===departure;
- occPending=true;
- if(occSnapshot)drawOcc();
+ const cap=Number(req.adulti)+Number(req.bambini)>11;
+ if(cap||!$('discount').validity.valid){
+  if(occSnapshot)drawOcc();else occNode.replaceChildren();
+  $('status').append(el('p',cap?'Capienza complessiva: massimo undici ospiti.':'Inserisci uno sconto valido da 0 a 99%.','error'));
+  return;
+ }
+ if(occSnapshot)drawOcc();else occNode.replaceChildren();
+ occNode.append(el('p','Verifico disponibilità e tariffe…','occ-status'));
+ if(delay)quoteTimer=setTimeout(()=>runQuote(req,gen),delay);
+ else runQuote(req,gen);
+}
+async function runQuote(req,gen){
+ if(gen!==generation)return;
  try{
-  if(!req.sconto||Number(req.adulti)+Number(req.bambini)>11||!$('discount').validity.valid)throw Error('Controlla ospiti e sconto.');
-  const result=await occQuoteRequest(req);
-  if(!current())return;
-  if(!validOcc(result.availability,arrival,departure))throw Error('Disponibilità non verificata');
-  occSetQuote(result);
+  const result=await apiAction({action:'quote',...req});
+  if(gen!==generation)return;
+  if(!validOcc(result.availability,req.arrivo,req.partenza)||!Array.isArray(result.options))throw Error('Disponibilità non verificata');
+  render(result,gen,req.sconto);
  }catch(e){
-  if(!current())return;
+  if(gen!==generation)return;
+  occSnapshot=null;
+  occNode.replaceChildren(el('p','Il preventivo non è disponibile. Verifico se riesco a mostrare almeno il calendario…','occ-status'));
   try{
    const res=await apiAction({action:'availability',arrivo:req.arrivo,partenza:req.partenza});
-   if(!current())return;
-   if(!validOcc(res.availability,arrival,departure))throw Error('Disponibilità non verificata');
-   occSnapshot=res.availability;occPending=false;drawOcc();
-  }catch(e){if(current()){occPending=false;if(occSnapshot)drawOcc();else occNode.replaceChildren(el('p','Calendario non disponibile. Riprova con «Calcola preventivo».','occ-status'));}}
+   if(gen!==generation)return;
+   if(!validOcc(res.availability,req.arrivo,req.partenza))throw Error('Disponibilità non verificata');
+   occSnapshot=res.availability;drawOcc();
+  }catch(err){
+   if(gen!==generation)return;
+   occNode.replaceChildren();
+  }
+  $('status').append(el('p',occSnapshot?'Non sono riuscita a caricare i prezzi.':'Non sono riuscita a caricare disponibilità e prezzi.','error'));
+  const retry=el('button','Riprova','button quote-retry');retry.type='button';
+  retry.addEventListener('click',()=>scheduleQuote());$('status').append(retry);
  }
-}
-function loadOcc(){
- occSnapshot=occQuote=occDeferred=null;
- if(!hasKey||!arrival||!departure){occNode.hidden=true;return;}
- occNode.hidden=false;occNode.replaceChildren(el('p','Verifico quali camere sono prenotabili…','occ-status'));
- loadOccPreview();
 }
 function visualOffers(data){
  if(!data||!Array.isArray(data.options))return [];
@@ -327,7 +334,7 @@ function visualOffers(data){
 }
 function occSetQuote(data){
  if(validOcc(data.availability,arrival,departure))occSnapshot=data.availability;
- occPending=false;occQuote=data;if(occSnapshot)drawOcc();
+ occQuote=data;if(occSnapshot)drawOcc();
 }
 function occLine(svg,name,attrs){
  const node=document.createElementNS(occSVG,name);
@@ -389,9 +396,7 @@ function drawOcc(){
  entry.append(document.createTextNode(txt));legend.append(entry);
  });
  occNode.replaceChildren(sc,legend);
- if(occPending)occNode.append(el('p','Verifico quali camere sono prenotabili…','occ-status'));
- else if(occQuote&&!occQuote.gruppo&&!offers.length)occNode.append(el('p','Nessuna soluzione prenotabile per tutte le notti alle condizioni attuali.','occ-status'));
- else if(!occQuote)occNode.append(el('p','Camere prenotabili da verificare con «Calcola preventivo».','occ-status'));
+ if(occQuote&&!occQuote.gruppo&&!offers.length)occNode.append(el('p','Nessuna soluzione prenotabile per tutte le notti alle condizioni attuali.','occ-status'));
  if(previous)sc.scrollLeft=previous;
 }
 </script></body></html>
