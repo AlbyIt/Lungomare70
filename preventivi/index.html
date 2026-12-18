@@ -42,10 +42,10 @@ header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:7px;align-
 #occupancyPanel{margin:5px 0 7px;background:#fff;border:1px solid #dfe4ea;border-radius:7px;overflow:hidden;color:#20252e}
 #occupancyPanel[hidden]{display:none}
 #occupancyPanel .occ-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
-.occ-grid{display:grid;grid-template-columns:52px repeat(var(--days),minmax(14px,1fr));grid-template-rows:20px repeat(4,18px);min-width:calc(52px + 14px * var(--days));position:relative;font-size:10px;line-height:1;font-family:system-ui,sans-serif}
+.occ-grid{display:grid;grid-template-columns:52px repeat(var(--days),minmax(14px,1fr));grid-template-rows:27px repeat(4,18px);min-width:calc(52px + 14px * var(--days));position:relative;font-size:10px;line-height:1;font-family:system-ui,sans-serif}
 .occ-cell{grid-column:var(--col);grid-row:var(--row);border-right:1px solid #e6e9ee;border-bottom:1px solid #dce1e8;text-align:center;align-content:center;min-width:0}
 .occ-sticky{position:sticky;left:0;z-index:5;text-align:left;background:#fff;padding-left:4px;font-weight:650;white-space:nowrap;letter-spacing:-.25px}
-.occ-day.chosen{font-weight:750}.occ-break{border-left:1px solid #9aa8b7}
+.occ-day.chosen,.occ-day.occ-checkout{font-weight:750}.occ-checkout{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.occ-checkout-label{display:block;font:700 6px/1 system-ui,sans-serif;letter-spacing:-.25px;color:#3c5861;text-align:center;transform:scaleX(.86)} .occ-checkout-label span{display:block;white-space:nowrap}.occ-many-days .occ-checkout-label{transform:scaleX(.64)}.occ-break{border-left:1px solid #9aa8b7}
 .occ-frame{grid-column:var(--from)/var(--to);grid-row:2/6;border:1px solid #849287;border-radius:3px;z-index:2;pointer-events:none}.occ-frame.is-bookable{border-color:#24703c}
 .occ-track{grid-column:2/-1;grid-row:var(--row);position:relative;z-index:1;pointer-events:none}
 .occ-bar{position:absolute;left:calc(var(--left) + 1px);width:calc(var(--span) - 2px);top:2px;height:14px;border-radius:3px;white-space:nowrap}
@@ -363,13 +363,16 @@ function drawOcc(){
  const count=snap.rooms[0].length,first=occDay(snap.first),from=occDay(arrival)-first,to=occDay(departure)-first;
  const previous=occNode.querySelector('.occ-scroll')?.scrollLeft||0;
  const sc=el('div','','occ-scroll');sc.setAttribute('role','region');sc.setAttribute('aria-label','Disponibilità delle quattro camere');sc.tabIndex=0;
- const grid=el('div','','occ-grid');grid.style.setProperty('--days',count);sc.append(grid);
+ const grid=el('div','','occ-grid'+(count>=16?' occ-many-days':''));grid.style.setProperty('--days',count);sc.append(grid);
  const cell=(txt,cls,col,row)=>{const e=el('div',txt,'occ-cell '+cls);e.style.setProperty('--col',col);e.style.setProperty('--row',row);grid.append(e);return e;};
  const month=iso=>iso.slice(5,7)+'/'+iso.slice(0,4);
  const monthCell=cell(month(arrival),'occ-sticky',1,1);
  for(let d=0;d<count;d++){const iso=occIso(first+d),breakMonth=d>0&&iso.slice(5,7)!==occIso(first+d-1).slice(5,7);
- const day=cell(String(Number(iso.slice(8))),'occ-day'+(d>=from&&d<to?' chosen':'')+(breakMonth?' occ-break':''),d+2,1);
- day.title=formatDate(iso);if(breakMonth)day.setAttribute('aria-label',formatDate(iso));}
+ const checkout=d===to;
+ const day=cell(String(Number(iso.slice(8))),'occ-day'+(d>=from&&d<to?' chosen':'')+(checkout?' occ-checkout':'')+(breakMonth?' occ-break':''),d+2,1);
+ day.title=checkout?'Check-out: '+formatDate(iso):formatDate(iso);
+ if(checkout){const label=el('span','','occ-checkout-label');label.setAttribute('aria-hidden','true');label.append(el('span','check-'),el('span','out'));day.append(label);}
+ if(checkout||breakMonth)day.setAttribute('aria-label',day.title);}
  const tracks=[],adults=Number($('adults').value),kids=Number($('kids').value);
  const group=!!occQuote?.gruppo;
  const needsSeveral=adults>=2&&!occNames.some((_,r)=>occRoomFits(r,adults,kids));
