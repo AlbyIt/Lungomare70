@@ -256,7 +256,7 @@ const FOOD_TRIPADVISOR={
     "rating": 4.7,
     "reviews": 125,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g663828-d33229276-Reviews-Degusteria_sale_rosmarino-Marina_di_Montemarciano_Montemarciano_Province_of_Anco.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-19"
   },
   "Ristorante Da Carmen": {
     "rating": 4.5,
@@ -266,21 +266,21 @@ const FOOD_TRIPADVISOR={
   },
   "Ristorante Raggiazzurro": {
     "rating": 4.5,
-    "reviews": 1973,
+    "reviews": 1976,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d1377618-Reviews-Ristorante_Raggiazzurro-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-19"
   },
   "Ristorante Seta": {
     "rating": 4.4,
     "reviews": 849,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2160515-Reviews-Seta-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-19"
   },
   "O’ Sarracin": {
     "rating": 4.6,
     "reviews": 420,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d18591090-Reviews-O_Sarracin-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-19"
   },
   "Flavours of Punjab": {
     "rating": 4.9,
