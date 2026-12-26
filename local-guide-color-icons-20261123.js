@@ -179,120 +179,120 @@ const FOOD_PHONES={
   "Sloppy Joe": "071 698451"
 };
 const FOOD_TRIPADVISOR={
-  "Sloppy Joe": {"rating":3.5,"reviews":64,"url":"https://www.tripadvisor.it/Restaurant_Review-g194914-d8547232-Reviews-Sloppy_Joe-Senigallia_Province_of_Ancona_Marche.html","checked":"2026-12-12"},
+  "Sloppy Joe": {"rating":3.6,"reviews":65,"url":"https://www.tripadvisor.it/Restaurant_Review-g194914-d8547232-Reviews-Sloppy_Joe-Senigallia_Province_of_Ancona_Marche.html","checked":"2026-12-26"},
   "La Perla Grigia": {
     "rating": 4.6,
     "reviews": 279,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g3174758-d6892249-Reviews-La_Perla_Grigia-Marzocca_Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Il Tesoro dei Pirati": {
     "rating": 3.5,
     "reviews": 290,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2323817-Reviews-Il_Tesoro_Dei_Pirati-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Madonnina del Pescatore": {
     "rating": 4.8,
     "reviews": 1410,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d1011774-Reviews-Madonnina_del_Pescatore-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Mosquito BeachCafè & Bistrot": {
-    "rating": 3.6,
-    "reviews": 19,
+    "rating": 3.7,
+    "reviews": 20,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d16813089-Reviews-Mosquito_BeachCafe_Bistrot-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "PizzAB · Bottega Pizzeria": {
-    "rating": 4.5,
-    "reviews": 11,
+    "rating": 4.6,
+    "reviews": 12,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g3174758-d27169185-Reviews-Pizzab-Marzocca_Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Il Chioschetto di Marzocca": {
     "rating": 4.3,
     "reviews": 44,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g3174758-d15120926-Reviews-Il_Chioschetto-Marzocca_Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "La Bilancia": {
     "rating": 4.5,
     "reviews": 135,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d21347247-Reviews-La_Bilancia_L_equilibrio_Dei_Sapori-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Taverna dei Guelfi": {
     "rating": 4.1,
-    "reviews": 1098,
+    "reviews": 1101,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2420547-Reviews-La_Taverna_dei_Guelfi-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Acqua Salata · Beach & Restaurant": {
     "rating": 4.5,
-    "reviews": 562,
+    "reviews": 566,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g663828-d23442482-Reviews-Acqua_Salata_di_Andrea_Caracciolo_Beach_Restaurant-Marina_di_Montemarciano_Monte.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Birreria Lady Hamilton": {
     "rating": 4.6,
     "reviews": 85,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2219656-Reviews-Birreria_Lady_Hamilton-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Celestino Street Burger": {
     "rating": 4.6,
     "reviews": 74,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g663828-d15700419-Reviews-Celestino_Street_Burger-Marina_di_Montemarciano_Montemarciano_Province_of_Ancona.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Osteria Da Chì Ragazzi": {
     "rating": 4.7,
     "reviews": 406,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d23314785-Reviews-Osteria_Da_Chi_Ragazzi-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Degusteria Sale & Rosmarino": {
     "rating": 4.7,
     "reviews": 125,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g663828-d33229276-Reviews-Degusteria_sale_rosmarino-Marina_di_Montemarciano_Montemarciano_Province_of_Anco.html",
-    "checked": "2026-12-19"
+    "checked": "2026-12-26"
   },
   "Ristorante Da Carmen": {
     "rating": 4.5,
     "reviews": 1765,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d1863254-Reviews-Ristorante_Da_Carmen-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Ristorante Raggiazzurro": {
     "rating": 4.5,
     "reviews": 1976,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d1377618-Reviews-Ristorante_Raggiazzurro-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-19"
+    "checked": "2026-12-26"
   },
   "Ristorante Seta": {
     "rating": 4.4,
     "reviews": 849,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d2160515-Reviews-Seta-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-19"
+    "checked": "2026-12-26"
   },
   "O’ Sarracin": {
     "rating": 4.6,
     "reviews": 420,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d18591090-Reviews-O_Sarracin-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-19"
+    "checked": "2026-12-26"
   },
   "Flavours of Punjab": {
     "rating": 4.9,
     "reviews": 93,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d27701750-Reviews-Flavours_of_Punjab-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   },
   "Fish Ham Burger e Fry": {
     "rating": 4.6,
     "reviews": 675,
     "url": "https://www.tripadvisor.it/Restaurant_Review-g194914-d12378976-Reviews-Fish_Ham_Burger_Fry-Senigallia_Province_of_Ancona_Marche.html",
-    "checked": "2026-12-12"
+    "checked": "2026-12-26"
   }
 };
 function foodTripadvisorRating(place,lang){const r=FOOD_TRIPADVISOR[place.name];if(!r)return null;const p=document.createElement('p');p.className='place-tripadvisor';p.style.cssText='margin:.4em 0 .65em;line-height:1';const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';const value=new Intl.NumberFormat(lang,{minimumFractionDigits:1,maximumFractionDigits:1}).format(r.rating);a.setAttribute('aria-label','Tripadvisor: '+value+' / 5');a.title='Tripadvisor';a.style.cssText='display:inline-flex;align-items:center;gap:.45em;color:inherit;text-decoration:none;padding:.25em .15em;min-height:32px';const icon=document.createElement('span');icon.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#34e0a1;color:#000;flex-shrink:0';icon.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43a5.98 5.98 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.97 5.97 0 0 0 4.072 1.598a6 6 0 0 0 6-5.998a5.98 5.98 0 0 0-1.957-4.432L24 6.648h-4.35a13.57 13.57 0 0 0-7.644-2.353M12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.7 11.7 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118a4.059 4.059 0 0 1 0-8.118m11.992.002a4.057 4.057 0 1 1 .003 8.115a4.057 4.057 0 0 1-.003-8.115m-11.992 1.93a2.128 2.128 0 0 0 0 4.256a2.128 2.128 0 0 0 0-4.256m11.992 0a2.128 2.128 0 0 0 0 4.256a2.128 2.128 0 0 0 0-4.256"/></svg>';const b=document.createElement('strong');b.textContent=value;b.style.fontSize='1.02em';a.append(icon,b);p.append(a);return p;}
