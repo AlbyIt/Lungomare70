@@ -329,11 +329,13 @@ function renderWoodPostStay(lang,phase){
   const contacts=document.createElement('nav');contacts.className='post-stay-contacts';
   const call=document.createElement('a');call.href='tel:+393357739549';call.className='post-stay-call';
   const write=document.createElement('a');write.href='mailto:info@lungomare70.it';write.className='post-stay-write';
-  for(const [button,path] of [[call,'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>'],[write,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']]){
+  const whatsapp=document.createElement('a');whatsapp.href='https://wa.me/393780629947';whatsapp.className='post-stay-whatsapp';whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.setAttribute('aria-label','WhatsApp · +39 378 062 9947');
+  for(const [button,path] of [[call,'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>'],[write,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],[whatsapp,'<path d="M21 11.5a8.8 8.8 0 0 1-13.1 7.7L3 21l1.8-4.9A8.8 8.8 0 1 1 21 11.5Z"/><path d="M8 8.5c1 4 3 6 7.5 7"/>']]){
    const icon=document.createElement('span');icon.className='post-contact-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24" focusable="false">'+path+'</svg>';
    const label=document.createElement('span');label.className='post-contact-label';button.append(icon,label);
   }
-  contacts.append(call,write);panel.append(title,invite,signature,contacts);document.querySelector('main').append(panel);
+  whatsapp.querySelector('.post-contact-label').textContent='WhatsApp';
+  contacts.append(call,write,whatsapp);panel.append(title,invite,signature,contacts);document.querySelector('main').append(panel);
  }
  const text=woodPostStayText(guest,lang);
  for(const [selector,value] of [['h1',text.thanks],['.post-stay-invite',text.invite],['.post-stay-call .post-contact-label',text.call],['.post-stay-write .post-contact-label',text.write]]){
