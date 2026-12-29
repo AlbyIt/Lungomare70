@@ -2,6 +2,8 @@
  'use strict';
  const state=window.L70Offline,C=window.L70OfflineCore;
  const COPY={
+ sl:['Vaš vodnik je na voljo tudi brez internetne povezave','Za to vsebino je potrebna internetna povezava.','Izbor je shranjen v tej napravi. Za najnovejše programe in podatke o razpoložljivosti je potreben internet.'],
+ hr:['Vaš je vodič dostupan i bez internetske veze','Za ovaj je sadržaj potrebna internetska veza.','Odabir je spremljen na ovom uređaju. Za aktualne programe i podatke o dostupnosti potreban je internet.'],
  it:['La tua guida è disponibile anche senza connessione','Questo contenuto richiede una connessione Internet.','Selezione salvata sul dispositivo. Per programmi e disponibilità aggiornati serve Internet.'],
  en:['Your guide is also available offline','This content requires an Internet connection.','Selection saved on this device. Internet is needed for up-to-date schedules and availability.'],
  de:['Dein Reiseführer ist auch offline verfügbar','Für diesen Inhalt ist eine Internetverbindung erforderlich.','Auswahl auf diesem Gerät gespeichert. Für aktuelle Programme und Verfügbarkeit ist Internet erforderlich.'],

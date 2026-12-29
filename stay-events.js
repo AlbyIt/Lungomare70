@@ -2,6 +2,8 @@
 // Curated public events. Never store guest data or access codes here.
 const STAY_EVENTS_VERIFIED = '2026-11-24';
 const STAY_EVENTS_UI = {
+ sl:["Dogodki med tvojim bivanjem","Dogodki med tvojim bivanjem","Izbor dogodkov v Senigallii in okolici med tvojimi počitnicami.","Tvoje bivanje","Uradni program","Kako do tja","Več dogodkov v Senigallii","Za te datume še nismo izbrali potrjenih dogodkov. Preveri uradni koledar ali vprašaj Cinzio in Alberta.","Za izbor dogodkov morata biti v osebni povezavi navedena datum prihoda in odhoda.","Izbor preverjen dne","Pred odhodom preveri uradni program: termini, vstopnice in razpoložljivost se lahko spremenijo.","Termini posameznih dogodkov so v uradnem programu.","Potrebna je vstopnica; razpoložljivost preveri v uradnem programu.","Zgodovinsko središče in druga prizorišča · Senigallia","Božične luči, sejmi in dejavnosti po mestu.","Agatha Christie s Claudiem »Gregom« Gregorijem. Predstava v italijanščini.","I Virtuosi Italiani praznujejo trideseto obletnico ponovnega odprtja gledališča.","Oštevilčen sedež: 10 €."],
+ hr:["Događanja tijekom boravka","Događanja tijekom tvog boravka","Izbor događanja u Senigalliji i okolici u vrijeme tvog odmora.","Tvoj boravak","Službeni program","Kako doći","Više događanja u Senigalliji","Za ove datume još nismo odabrali potvrđena događanja. Provjeri službeni kalendar ili pitaj Cinziju i Alberta.","Za odabir događanja trebaju nam datumi dolaska i odlaska u osobnoj poveznici.","Odabir provjeren","Prije polaska provjeri službeni program: termini, ulaznice i dostupnost mogu se promijeniti.","Datumi i vremena pojedinih događanja navedeni su u službenom programu.","Potrebna je ulaznica; dostupnost provjeri u službenom programu.","Povijesno središte i druga mjesta · Senigallia","Božićne lampice, sajmovi i aktivnosti po gradu.","Agatha Christie s Claudiom »Gregom« Gregorijem. Predstava na talijanskom.","I Virtuosi Italiani obilježavaju tridesetu obljetnicu ponovnog otvaranja kazališta.","Numerirano sjedalo: 10 €."],
  it:['Eventi del tuo soggiorno','Eventi durante il tuo soggiorno','Una selezione di appuntamenti a Senigallia e nei dintorni, nelle date della tua vacanza.','Il tuo soggiorno','Programma ufficiale','Come arrivare','Altri eventi a Senigallia','Non abbiamo ancora selezionato eventi confermati per queste date. Consulta il calendario ufficiale o chiedi a Cinzia e Alberto.','Per scegliere gli eventi servono le date di arrivo e partenza nel link personale.','Selezione verificata il','Controlla il programma ufficiale prima di partire: orari, biglietti e disponibilità possono cambiare.','Appuntamenti e orari nel programma ufficiale.','Biglietto richiesto; disponibilità nel programma ufficiale.','Centro storico e altre sedi · Senigallia','Luci, mercatini e iniziative natalizie in città.','Teatro da Agatha Christie con Claudio “Greg” Gregori. Spettacolo in italiano.','Concerto con I Virtuosi Italiani per i trent’anni del teatro.','Posto unico numerato: 10 €.'],
  en:['Events during your stay','Events during your stay','Selected events in Senigallia and nearby during your holiday.','Your stay','Official programme','Directions','More events in Senigallia','We have not yet selected confirmed events for these dates. Check the official calendar or ask Cinzia and Alberto.','Arrival and departure dates are needed in your personal link to select events.','Selection checked on','Check the official programme before leaving: times, tickets and availability may change.','See the official programme for individual dates and times.','Ticket required; check availability in the official programme.','Historic centre and other venues · Senigallia','Christmas lights, markets and activities around town.','Agatha Christie on stage with Claudio “Greg” Gregori. Performed in Italian.','I Virtuosi Italiani celebrate the theatre’s thirtieth anniversary.','Numbered seat: €10.'],
  de:['Veranstaltungen im Urlaub','Veranstaltungen während deines Aufenthalts','Ausgewählte Veranstaltungen in Senigallia und Umgebung während deines Urlaubs.','Dein Aufenthalt','Offizielles Programm','Anfahrt','Weitere Veranstaltungen in Senigallia','Für diese Daten haben wir noch keine bestätigten Veranstaltungen ausgewählt. Schau im offiziellen Kalender nach oder frage Cinzia und Alberto.','Für die Auswahl werden Anreise- und Abreisedatum im persönlichen Link benötigt.','Auswahl geprüft am','Prüfe vor der Abfahrt das offizielle Programm: Zeiten, Tickets und Verfügbarkeit können sich ändern.','Einzelne Termine und Uhrzeiten stehen im offiziellen Programm.','Eintrittskarte erforderlich; Verfügbarkeit im offiziellen Programm prüfen.','Altstadt und weitere Veranstaltungsorte · Senigallia','Weihnachtsbeleuchtung, Märkte und Aktionen in der Stadt.','Agatha Christie mit Claudio „Greg“ Gregori. Aufführung auf Italienisch.','I Virtuosi Italiani feiern dreißig Jahre seit der Wiedereröffnung des Theaters.','Nummerierter Sitzplatz: 10 €.'],
@@ -17,6 +19,8 @@ const STAY_EVENTS_UI = {
 };
 // Approved short section titles, shared by menu buttons and dialog headings.
 const VISIT_EVENTS_TITLES = {
+ sl:['Kaj obiskati','Dogodki in predstave'],
+ hr:['Što posjetiti','Događanja i predstave'],
  "it": [
   "Da visitare",
   "Eventi e spettacoli"
@@ -73,6 +77,8 @@ for(const [lang,[visit,events]] of Object.entries(VISIT_EVENTS_TITLES)){
  STAY_EVENTS_UI[lang][1]=events;
 }
 const STAY_EVENTS_NEARBY_TEXT = {
+ sl:["Božične luči in okrasitev v središču Ancone.","Božični sejmi, luči in drsališče v središču Fana.","Božični sejmi in okrasitev v zgodovinskem kraju Corinaldo.","Sejmi v samostanskem križnem hodniku in jaslice v Mondolfu.","Vas Candelara zažari v soju sveč, božičnih sejmov in prazničnega vzdušja."],
+ hr:["Božićna rasvjeta i ukrasi u središtu Ancone.","Božićni sajmovi, svjetla i klizalište u središtu Fana.","Božićni sajmovi i ukrasi u povijesnom mjestu Corinaldo.","Sajmovi u klaustru i jaslice u Mondolfu.","Selo Candelara zasja u svjetlu svijeća, uz božićne sajmove i blagdansko ozračje."],
  "it": [
   "Luci e allestimenti natalizi nel centro di Ancona.",
   "Mercatini, luci e pista di pattinaggio nel centro di Fano.",
@@ -207,7 +213,7 @@ function stayEventDate(value,lang,weekday=false){
 }
 
 /* Internal navigation between event cards and the sightseeing guide. */
-const EVENT_VISIT_UI={
+const EVENT_VISIT_UI={sl:['Odkrij','Nazaj na dogodek'],hr:['Otkrij','Natrag na događanje'],
  it:['Scopri','Torna all’evento'],en:['Discover','Back to the event'],de:['Entdecke','Zurück zur Veranstaltung'],fr:['Découvrir','Retour à l’événement'],es:['Descubre','Volver al evento'],nl:['Ontdek','Terug naar het evenement'],pl:['Odkryj','Wróć do wydarzenia'],ro:['Descoperă','Înapoi la eveniment'],cs:['Objev','Zpět na akci'],hu:['Fedezd fel','Vissza az eseményhez'],bg:['Открий','Обратно към събитието'],ja:['観光情報：','イベントに戻る']
 };
 let stayEventVisitReturn=null;
